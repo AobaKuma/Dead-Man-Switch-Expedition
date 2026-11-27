@@ -3,14 +3,14 @@
   <!--
     與 DMSE.csproj 相同，只建置 RimWorld 1.7 → 1.7/GravshipExpanded/Assemblies（參考 1.7/Assemblies/DMSE.dll）。
     1.6 凍結在 Steam 創意工坊版，1.6/GravshipExpanded/Assemblies/DMSE_VGE_Patch.dll 不再由本專案產生。
-    VGE / VEF 目前只有 1.6 版（.NET Framework），1.7 下由遊戲的相容層載入。
-    VGE 預設找 <RimWorld>/Mods/VanillaGravshipExpanded，找不到時改用 Steam 創意工坊（3609835606）；
-    裝在別處時以 -p:VGEAssemblies=<VGE 的 1.6\Assemblies 資料夾>\ 覆寫。
+    VGE 預設找 <RimWorld>/Mods/VanillaGravshipExpanded，找不到時改用 Steam 創意工坊（3609835606，先 1.7 後 1.6）；
+    Fortified（3498575851）與 PipeSystem（VEF，2023507013）同樣先找 Mods 資料夾，再退回創意工坊的 1.7 資料夾；
+    裝在別處時以 -p:VGEAssemblies= / -p:FortifiedAssemblies= / -p:PipeSystemAssemblies=<Assemblies 資料夾>\ 覆寫。
     Like DMSE.csproj, builds RimWorld 1.7 only → 1.7/GravshipExpanded/Assemblies (references 1.7/Assemblies/DMSE.dll).
     1.6 is frozen at the Steam Workshop release; 1.6/GravshipExpanded/Assemblies/DMSE_VGE_Patch.dll is no longer produced here.
-    VGE / VEF only ship 1.6 (.NET Framework) builds so far, which 1.7 loads through its compatibility layer.
-    VGE is looked up in <RimWorld>/Mods/VanillaGravshipExpanded, then in the Steam Workshop folder (3609835606);
-    override with -p:VGEAssemblies=<VGE's 1.6\Assemblies folder>\ when it lives elsewhere.
+    VGE is looked up in <RimWorld>/Mods/VanillaGravshipExpanded, then in the Steam Workshop folder (3609835606, 1.7 then 1.6);
+    Fortified (3498575851) and PipeSystem (VEF, 2023507013) are looked up in the Mods folder first, then the Workshop 1.7 folders;
+    override with -p:VGEAssemblies= / -p:FortifiedAssemblies= / -p:PipeSystemAssemblies=<Assemblies folder>\ when they live elsewhere.
   -->
   <PropertyGroup>
     <OutputType>Library</OutputType>
@@ -31,7 +31,13 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
     <VGEAssemblies Condition="'$(VGEAssemblies)' == '' And Exists('$(RimWorldDir)Mods\VanillaGravshipExpanded\1.6\Assemblies\VanillaGravshipExpanded.dll')">$(RimWorldDir)Mods\VanillaGravshipExpanded\1.6\Assemblies\</VGEAssemblies>
+    <VGEAssemblies Condition="'$(VGEAssemblies)' == '' And Exists('$(RimWorldDir)..\..\workshop\content\294100\3609835606\1.7\Assemblies\VanillaGravshipExpanded.dll')">$(RimWorldDir)..\..\workshop\content\294100\3609835606\1.7\Assemblies\</VGEAssemblies>
     <VGEAssemblies Condition="'$(VGEAssemblies)' == ''">$(RimWorldDir)..\..\workshop\content\294100\3609835606\1.6\Assemblies\</VGEAssemblies>
+    <FortifiedAssemblies Condition="'$(FortifiedAssemblies)' == '' And Exists('$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll')">$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\</FortifiedAssemblies>
+    <FortifiedAssemblies Condition="'$(FortifiedAssemblies)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\..\Fortified-Framework\1.7\Assemblies\Fortified.dll')">$(MSBuildThisFileDirectory)..\..\..\Fortified-Framework\1.7\Assemblies\</FortifiedAssemblies>
+    <FortifiedAssemblies Condition="'$(FortifiedAssemblies)' == ''">$(RimWorldDir)..\..\workshop\content\294100\3498575851\1.7\Assemblies\</FortifiedAssemblies>
+    <PipeSystemAssemblies Condition="'$(PipeSystemAssemblies)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\..\VanillaExpandedFramework\1.7\Assemblies\PipeSystem.dll')">$(MSBuildThisFileDirectory)..\..\..\VanillaExpandedFramework\1.7\Assemblies\</PipeSystemAssemblies>
+    <PipeSystemAssemblies Condition="'$(PipeSystemAssemblies)' == ''">$(RimWorldDir)..\..\workshop\content\294100\2023507013\1.7\Assemblies\</PipeSystemAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
@@ -55,7 +61,7 @@
     <!-- 轉移燃料來源 API（ITransferFuelSource / TransferFuelSources）在 2026-11 隨轉移飛行移到 FFF。
          The transfer fuel source API moved to FFF with the transfer flight in 2026-11. -->
     <Reference Include="Fortified">
-      <HintPath>$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll</HintPath>
+      <HintPath>$(FortifiedAssemblies)Fortified.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="VanillaGravshipExpanded">
@@ -63,7 +69,7 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="PipeSystem">
-      <HintPath>$(MSBuildThisFileDirectory)..\..\..\VanillaExpandedFramework\1.6\Assemblies\PipeSystem.dll</HintPath>
+      <HintPath>$(PipeSystemAssemblies)PipeSystem.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
