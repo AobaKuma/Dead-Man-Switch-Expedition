@@ -23,7 +23,7 @@
   <!-- EN: GAU-4 “Wing-Back” -->
   <DMSE_Gun_Vulcan_WingBack.label>GAU-4「翼衛」</DMSE_Gun_Vulcan_WingBack.label>
   <!-- EN: This is a gravship-based variant of the GAU-4 rotary cannon, also utilizing 20x102mm NATO ammunition. The ship-mounted turret features a longer barrel to increase effective range, but it also introduces a larger blind spot for close-range engagements. -->
-  <DMSE_Gun_Vulcan_WingBack.description>這是GAU-4旋轉機炮的重力船搭載型，採用更長槍管以提升有效射程，但也帶來近距離交戰盲區較大的缺點。</DMSE_Gun_Vulcan_WingBack.description>
+  <DMSE_Gun_Vulcan_WingBack.description>這是GAU-4旋轉機炮的逆重船搭載型，採用更長槍管以提升有效射程，但也帶來近距離交戰盲區較大的缺點。</DMSE_Gun_Vulcan_WingBack.description>
   
   <!-- UNUSED -->
   <DMSE_Gun_Vulcan_WingBack.verbs.Verb_Shoot.label>GAU-4「翼衛」</DMSE_Gun_Vulcan_WingBack.verbs.Verb_Shoot.label>
@@ -40,7 +40,7 @@
     <!-- EN: Squall -->
   <DMSE_Turret_Squall.label>暴雨</DMSE_Turret_Squall.label>
   <!-- EN: A gravship-based caseless turret. -->
-  <DMSE_Turret_Squall.description>一種重力船艦載無殼砲防禦塔。</DMSE_Turret_Squall.description>
+  <DMSE_Turret_Squall.description>一種逆重船艦載無殼砲防禦塔。</DMSE_Turret_Squall.description>
   
   <!-- UNUSED -->
   <DMSE_Turret_Squall.comps.CompRefuelable.fuelGizmoLabel>槍管耐久度</DMSE_Turret_Squall.comps.CompRefuelable.fuelGizmoLabel>
@@ -49,7 +49,7 @@
     <!-- EN: GAU-4 “Wing-Back” -->
   <DMSE_Turret_Vulcan_WingBack.label>GAU-4「翼衛」</DMSE_Turret_Vulcan_WingBack.label>
   <!-- EN: This is a gravship-based variant of the GAU-4 rotary cannon, also utilizing 20x102mm NATO ammunition. The ship-mounted turret features a longer barrel to increase effective range, but it also introduces a larger blind spot for close-range engagements. -->
-  <DMSE_Turret_Vulcan_WingBack.description>這是GAU-4旋轉機炮的重力船搭載型，炮塔採用更長槍管以提升有效射程，但也帶來近距離交戰盲區較大的缺點。</DMSE_Turret_Vulcan_WingBack.description>
+  <DMSE_Turret_Vulcan_WingBack.description>這是GAU-4旋轉機炮的逆重船搭載型，炮塔採用更長槍管以提升有效射程，但也帶來近距離交戰盲區較大的缺點。</DMSE_Turret_Vulcan_WingBack.description>
   
   <!-- UNUSED -->
   <DMSE_Turret_Vulcan_WingBack.comps.CompRefuelable.fuelGizmoLabel>槍管耐久度</DMSE_Turret_Vulcan_WingBack.comps.CompRefuelable.fuelGizmoLabel>

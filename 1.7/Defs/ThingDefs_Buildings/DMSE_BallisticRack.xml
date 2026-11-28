@@ -14,7 +14,7 @@
            點燃可燃物；不傷建築（含塔本身）。
          - 預設彈體是老式彈道（V2，基本導彈工程）；圓點U、現役、民兵三型要各自的研究
            （MissileBodyDef.researchPrerequisites，ITab_MissileAssembly 的彈體選單顯示為鎖定）。
-         - 不可旋轉（垂直發射唯一朝向），禁止建於重力船 substructure（繼承自 DMSE_VerticalLauncherBase）。 -->
+         - 不可旋轉（垂直發射唯一朝向），禁止建於逆重船 substructure（繼承自 DMSE_VerticalLauncherBase）。 -->
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_BallisticRack</defName>
     <label>ballistic launch tower</label>

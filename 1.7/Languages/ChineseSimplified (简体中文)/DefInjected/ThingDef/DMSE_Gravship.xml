@@ -4,7 +4,7 @@
   <!-- EN: chemfuel silo -->
   <DMSE_FuelSiloTank.label>液态燃料筒仓</DMSE_FuelSiloTank.label>
   <!-- EN: A large storage tank for storing liquid fuels uses multiple layers of metal plates and special alloys to store pressurized liquefied fuel within the tank. It provides robust protection while also holding a large amount of fuel, and supplies it to the thrusters of a gravship or the transfer engines of a ship built from structural piles. -->
-  <DMSE_FuelSiloTank.description>一种用於储存液态燃料的大型储槽，采用多层金属板与特殊合金结构，可在槽体内安全存放加压液化燃料。它在提供良好防护的同时，也为重力船上的推进器或结构桩船舰上的转移引擎供应大量燃料。</DMSE_FuelSiloTank.description>
+  <DMSE_FuelSiloTank.description>一种用於储存液态燃料的大型储槽，采用多层金属板与特殊合金结构，可在槽体内安全存放加压液化燃料。它在提供良好防护的同时，也为逆重船上的推进器或结构桩船舰上的转移引擎供应大量燃料。</DMSE_FuelSiloTank.description>
   <!-- EN: Chemfuel -->
   <DMSE_FuelSiloTank.comps.CompRefuelable.fuelGizmoLabel>化合燃料</DMSE_FuelSiloTank.comps.CompRefuelable.fuelGizmoLabel>
   <!-- EN: Chemfuel -->
@@ -13,7 +13,7 @@
   <!-- EN: small chemfuel silo -->
   <DMSE_FuelTankSmall.label>小型液态燃料筒仓</DMSE_FuelTankSmall.label>
   <!-- EN: A compact storage tank for liquid fuels. Built from the same layered metal plates and special alloys as the larger silo, it stores pressurized liquefied fuel in a smaller footprint, and supplies it to the thrusters of a gravship or the transfer engines of a ship built from structural piles. -->
-  <DMSE_FuelTankSmall.description>一种用於储存液态燃料的小型储槽，采用与大型筒仓相同的多层金属板与特殊合金结构，以较小的占地安全存放加压液化燃料，并为重力船上的推进器或结构桩船舰上的转移引擎供应燃料。</DMSE_FuelTankSmall.description>
+  <DMSE_FuelTankSmall.description>一种用於储存液态燃料的小型储槽，采用与大型筒仓相同的多层金属板与特殊合金结构，以较小的占地安全存放加压液化燃料，并为逆重船上的推进器或结构桩船舰上的转移引擎供应燃料。</DMSE_FuelTankSmall.description>
   <!-- EN: Chemfuel -->
   <DMSE_FuelTankSmall.comps.CompRefuelable.fuelGizmoLabel>化合燃料</DMSE_FuelTankSmall.comps.CompRefuelable.fuelGizmoLabel>
   <!-- EN: Chemfuel -->

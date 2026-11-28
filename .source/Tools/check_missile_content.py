@@ -51,9 +51,7 @@ if not (fff / 'About/About.xml').is_file():
     sys.exit(2)
 
 # 1.7 load folders with Odyssey active (CE folders excluded).
-# Early-era content (V1, Rheintochter, rotary rail...) lives in the sibling Early Warfare mod since 2026-11-27.
-early = root.parent / '_Dead-Man-Switch-Expedition-EarlyWarfare'
-def_dirs = [root / '1.7/Defs', early / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
+def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
 language_dirs = [root / '1.7/Languages', fff / '1.7/Languages', fff / '1.7/Odyssey/Languages']
 errors = []
 
@@ -381,7 +379,7 @@ def inherited(node, path):
     return None
 
 
-texture_roots = [root / '1.7/Textures', early / '1.7/Textures', root / 'Textures', fff / 'Textures', fff / '1.6/Textures',
+texture_roots = [root / '1.7/Textures', root / 'Textures', fff / 'Textures', fff / '1.6/Textures',
                  fff / '1.7/Textures', fff / '1.7/Odyssey/Textures']
 launch_classes = ('Fortified.CompProperties_EffecterHotLaunch', 'Fortified.CompProperties_EffecterColdLaunch')
 for name, body in bodies.items():

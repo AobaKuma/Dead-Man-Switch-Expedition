@@ -51,33 +51,15 @@ namespace DMSE
                 return false;
             }
 
+            // 每次撞擊都是一筆獨立記錄：只用 recordId 去重。
+            // 以前會用 campaignId + 坑名或 seed + 坑名比對而覆蓋舊記錄；同 seed 的二周目用相同預設船名撞擊時會蓋掉一周目的坑（P4）。
             int idx = -1;
-
-            // 1) 優先用 recordId 精準匹配
             if (!record.recordId.NullOrEmpty())
             {
                 idx = settings.records.FindIndex(r =>
                     r != null &&
                     !r.recordId.NullOrEmpty() &&
                     string.Equals(r.recordId, record.recordId, StringComparison.Ordinal));
-            }
-
-            // 2) 新資料：campaignId + craterName
-            if (idx < 0 && !record.campaignId.NullOrEmpty())
-            {
-                idx = settings.records.FindIndex(r =>
-                    r != null &&
-                    string.Equals(r.campaignId, record.campaignId, StringComparison.Ordinal) &&
-                    string.Equals(r.craterName, record.craterName, StringComparison.Ordinal));
-            }
-
-            // 3) 舊資料 fallback：seed + craterName
-            if (idx < 0)
-            {
-                idx = settings.records.FindIndex(r =>
-                    r != null &&
-                    string.Equals(r.planetSeedString, record.planetSeedString, StringComparison.Ordinal) &&
-                    string.Equals(r.craterName, record.craterName, StringComparison.Ordinal));
             }
 
             if (idx >= 0) settings.records[idx] = record;
@@ -230,13 +212,45 @@ namespace DMSE
             Log.Message($"Added/Updated crater record: {record.planetSeedString} - {record.craterName}");
         }
 
-        public static string CurrentCampaignId
+        /// <summary>
+        /// 目前局的 ID（存在存檔裡的 Guid，見 <see cref="ImpactTimeline"/>）。
+        /// 舊格式 seed:persistentRandomValue 在同 seed 的每一局都相同，只留給舊存檔當後備。
+        /// </summary>
+        public static string CurrentCampaignId => ImpactTimeline.Current?.campaignId ?? string.Empty;
+
+        /// <summary>同 seed 下坑名重複時加羅馬數字序號（「X 撞擊坑 II」）。</summary>
+        public string MakeUniqueCraterName(string seed, string baseName)
         {
-            get
+            if (baseName.NullOrEmpty()) return baseName;
+
+            bool Taken(string name) => settings.records.Any(r =>
+                r != null &&
+                string.Equals(r.planetSeedString, seed, StringComparison.Ordinal) &&
+                string.Equals(r.craterName, name, StringComparison.Ordinal));
+
+            if (!Taken(baseName)) return baseName;
+            for (int n = 2; n < 1000; n++)
             {
-                if (Find.World?.info == null) return string.Empty;
-                return Find.World.info.seedString + ":" + Find.World.info.persistentRandomValue;
+                string candidate = baseName + " " + ToRoman(n);
+                if (!Taken(candidate)) return candidate;
             }
+            return baseName + " " + Guid.NewGuid().ToString("N").Substring(0, 6);
+        }
+
+        private static string ToRoman(int n)
+        {
+            int[] values = { 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 };
+            string[] symbols = { "M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I" };
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < values.Length; i++)
+            {
+                while (n >= values[i])
+                {
+                    n -= values[i];
+                    sb.Append(symbols[i]);
+                }
+            }
+            return sb.ToString();
         }
     }
 }

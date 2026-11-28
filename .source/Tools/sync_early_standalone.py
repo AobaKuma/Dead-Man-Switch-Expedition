@@ -1,15 +1,19 @@
-"""Mirror the DMSE infrastructure defs that "Expedition: Early Warfare" needs when DMSE is not active.
+"""Mirror DMSE content into "Fortification - Ballistic" for use when DMSE is not active.
 
-Early Warfare (sibling folder _Dead-Man-Switch-Expedition-EarlyWarfare) loads 1.7/Standalone only when DMSE is
-not active. That folder holds byte-for-byte copies of the DMSE defs listed in MIRRORED_DEFS (same defNames, so
-there is never a duplicate: exactly one of the two copies loads), plus the textures, sounds and DefInjected
-translations they use. Run this after changing any of those defs in DMSE:
+Fortification - Ballistic (sibling folder _Fortification-Ballistic) loads 1.7/Standalone only when DMSE is
+not active. All of its content lives in DMSE; that folder holds generated copies (same defNames, so there is
+never a duplicate: exactly one of the two copies loads):
+  * EARLY_FILES: whole DMSE files with the early-era content (acoustic mirror, early fire control radar, rotary
+    rail, Flak 43, heavy mortar, V1, Rheintochter, DMSE_RadarBasis, early launch site), their translations and
+    CE files. This content moved to Fortification - Ballistic on 2026-11-27 and back into DMSE on 2026-11-29.
+  * MIRRORED_DEFS: single DMSE infrastructure defs that the early content depends on,
+plus the textures, sounds and DefInjected translations they use. Run this after changing any of them in DMSE:
 
     python .source/Tools/sync_early_standalone.py          # rewrite the mirror
     python .source/Tools/sync_early_standalone.py --check  # exit 1 if the mirror is stale
 
 Adjustments for running without DMSE (research gates, list entries pointing at DMSE-only defs, DMSE.dll classes)
-are XML patches in Early Warfare's 1.7/Standalone/Patches, not edits to the mirrored files.
+are XML patches in Fortification - Ballistic's 1.7/Standalone/Patches, not edits to the mirrored files.
 DMSE CE patch operations that target only mirrored defs are copied to 1.7/Standalone/CE/Patches.
 """
 import copy
@@ -22,11 +26,36 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[2]
 DMSE = ROOT / '1.7'
-EARLY = ROOT.parent / '_Dead-Man-Switch-Expedition-EarlyWarfare'
+EARLY = ROOT.parent / '_Fortification-Ballistic'
 OUT = EARLY / '1.7' / 'Standalone'
 
-# Hard dependencies of Early Warfare on DMSE (parents and required single-value references), found 2026-11-27.
-# Add a def here when Early Warfare starts depending on another DMSE def.
+# Whole DMSE files (globs relative to DMSE 1.7/) copied to the same relative path under 1.7/Standalone.
+# CE/... lands in 1.7/Standalone/CE, which Fortification - Ballistic loads with CE active and DMSE not active.
+# Add new early-era files here (and keep their DefInjected file names containing "Early").
+EARLY_FILES = [
+    'Defs/ResearchProject_Early.xml',
+    'Defs/WorldObjects_EarlyLaunchSite.xml',
+    'Defs/Structures/LaunchSite_Early.xml',
+    'Defs/Missile/DMSE_EarlyMissileBodies.xml',
+    'Defs/ThingDefs_Buildings/DMSE_AcousticEarlyWarningRadar.xml',
+    'Defs/ThingDefs_Buildings/DMSE_EarlyFireControlRadar.xml',
+    'Defs/ThingDefs_Buildings/DMSE_EarlyPlatforms.xml',
+    'Defs/ThingDefs_Buildings/DMSE_EarlyTurrets.xml',
+    'Defs/ThingDefs_Buildings/DMSE_HeavyMortar.xml',
+    'Defs/ThingDefs_Items/DMSE_EarlyMissiles.xml',
+    'Languages/*/DefInjected/*/*Early*.xml',
+    'Languages/*/Keyed/DMSE_EarlyWarfare.xml',
+    'CE/Defs/Ammo/DMSE_37x250mmFlak.xml',
+    'CE/Languages/*/DefInjected/*/*Early*.xml',
+    'CE/Patches/EarlyMissiles_CE.xml',
+    'CE/Patches/EarlyTurrets_CE.xml',
+    'CE/Patches/HeavyMortar_CE.xml',
+]
+FILE_NOTE = ('<!-- Mirrored from DMSE 1.7/{rel} by DMSE .source/Tools/sync_early_standalone.py. Do not edit by hand; '
+             'loaded only when DMSE is not active. 由 DMSE 的同步工具複製，請勿手改；只在 DMSE 未啟用時載入。 -->')
+
+# Hard dependencies of the early content on other DMSE defs (parents and required single-value references), found 2026-11-27.
+# Add a def here when the early content starts depending on another DMSE def.
 MIRRORED_DEFS = [
     'DMSE_BVRCategory',
     'DMSE_ResourceBase',
@@ -40,8 +69,8 @@ MIRRORED_DEFS = [
     'DMSE_LaunchFx_Pulsejet', 'DMSE_LaunchFx_SolidBooster',
     'DMSE_Missile_Flight',
     'DMSE_WorldObject_IncomingMissile',
-    'DMSE_WorldObject_ArtilleryStrike',   # heavy mortar (moved to Early Warfare 2026-11-27)
-    # ballistic launch tower, V2 and the strike planning table: DMSE content that Early Warfare also needs on its own
+    'DMSE_WorldObject_ArtilleryStrike',   # heavy mortar (moved to Fortification - Ballistic 2026-11-27)
+    # ballistic launch tower, V2 and the strike planning table: DMSE content that Fortification - Ballistic also needs on its own
     'DMSE_Building_BallisticRack', 'DMSE_StrikePlanningTable',
     'DMSE_MissileBody_LegacyBallistic', 'DMSE_Launch_LegacyBallistic', 'DMSE_Incoming_LegacyBallisticMissile',
     'DMSE_Namer_LegacyBallistic', 'DMSE_NamerPack_LegacyBallistic',
@@ -100,11 +129,30 @@ def find_block(lines, name):
     return start, end
 
 
+def early_files():
+    out = []
+    for pattern in EARLY_FILES:
+        hits = sorted(DMSE.glob(pattern))
+        if not hits:
+            sys.exit(f'ERROR: EARLY_FILES entry {pattern} matches nothing')
+        out += [h for h in hits if h not in out]
+    return out
+
+
 def build():
     """Return {relative output path: bytes or source Path}."""
     files = {}
     found = {}
+    whole = early_files()
+    for path in whole:
+        rel = path.relative_to(DMSE).as_posix()
+        lines = read(path).split('\n')
+        at = 1 if lines[0].startswith('<?xml') else 0
+        lines.insert(at, FILE_NOTE.format(rel=rel))
+        files[rel] = '\n'.join(lines).encode('utf-8-sig')
     for path in sorted((DMSE / 'Defs').rglob('*.xml')):
+        if path in whole:
+            continue
         lines = read(path).split('\n')
         for name in MIRRORED_DEFS:
             block = find_block(lines, name)
@@ -123,18 +171,14 @@ def build():
         blocks.sort(key=lambda b: b[0])
         body = '\n\n'.join('\n'.join(lines[s:e + 1]) for s, e, lines in blocks)
         mirrored_text.append(body)
+        if f'Defs/{rel}' in files:
+            sys.exit(f'ERROR: MIRRORED_DEFS entries live in Defs/{rel}, which is already in EARLY_FILES')
         files[f'Defs/{rel}'] = (HEADER.format(rel=rel) + body + '\n\n</Defs>\n').encode('utf-8-sig')
-    text = '\n'.join(mirrored_text)
-    # Early Warfare's own defs may also use DMSE textures (e.g. shared turret bases); mirror those too.
-    early_text = '\n'.join(read(p) for p in sorted((EARLY / '1.7' / 'Defs').rglob('*.xml')))
+    text = '\n'.join(mirrored_text + [read(p) for p in whole if 'Languages' not in p.relative_to(DMSE).parts])
 
-    def in_early(p):
-        tex = EARLY / '1.7' / 'Textures' / p
-        return tex.is_dir() or any((tex.parent / (tex.name + s + '.png')).is_file() for s in TEX_SUFFIXES)
-
-    # textures and sounds referenced by the mirrored defs and by Early Warfare's defs
+    # textures and sounds referenced by the mirrored defs and files
     path_re = r'>\s*([A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-]+)+)\s*<'
-    paths = set(re.findall(path_re, text)) | {p for p in re.findall(path_re, early_text) if not in_early(p)}
+    paths = set(re.findall(path_re, text))
     for p in sorted(paths):
         tex = DMSE / 'Textures' / p
         candidates = [tex.parent / (tex.name + s + '.png') for s in TEX_SUFFIXES]
@@ -153,6 +197,8 @@ def build():
     ce_ops = []
     names_in = re.compile(r'defName\s*=\s*"([^"]+)"')
     for path in sorted((DMSE / 'CE' / 'Patches').rglob('*.xml')):
+        if path in whole:
+            continue
         tree = etree.parse(str(path))
         for op in tree.iter():
             if not isinstance(op.tag, str) or op.find('xpath') is None:
@@ -187,6 +233,8 @@ def build():
         for type_dir in sorted((lang_dir / 'DefInjected').glob('*')) if (lang_dir / 'DefInjected').is_dir() else []:
             picked = []
             for path in sorted(type_dir.glob('*.xml')):
+                if path in whole:
+                    continue
                 lines = read(path).split('\n')
                 i = 0
                 while i < len(lines):
@@ -217,7 +265,7 @@ def content(v):
 def main():
     check = '--check' in sys.argv
     if not EARLY.is_dir():
-        sys.exit(f'ERROR: Early Warfare not found at {EARLY}')
+        sys.exit(f'ERROR: Fortification - Ballistic not found at {EARLY}')
     want = build()
     managed = ('Defs', 'Textures', 'Sounds', 'Languages', 'CE')
     have = {p.relative_to(OUT).as_posix() for d in managed if (OUT / d).is_dir()

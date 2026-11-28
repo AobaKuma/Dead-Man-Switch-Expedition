@@ -20,7 +20,7 @@
 
   <!-- ==================== 戰略導彈發射井（3x3 垂發，小登）====================
        封閉抑爆：沒有 CompLaunchBackblast，發射不波及周圍（與 2x2 塔式發射架的取捨）。
-       不可旋轉（垂直朝向唯一），禁止建於重力船 substructure（繼承自 DMSE_VerticalLauncherBase）。
+       不可旋轉（垂直朝向唯一），禁止建於逆重船 substructure（繼承自 DMSE_VerticalLauncherBase）。
        建築本身持有 CompMissileConfig（直接在架上自定義、裝配）及 CompMissileLauncher_Ballistic（發射控制）。
        ITab_MissileAssembly 讓玩家選擇彈頭/導引/酬載，WorkGiver_AssembleBallisticSilo 分派小人裝配。
        需 DMSE_StrategicSystems 解鎖。 -->

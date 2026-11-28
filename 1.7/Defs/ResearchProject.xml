@@ -180,7 +180,7 @@
     <researchViewY>0.70</researchViewY>
   </ResearchProjectDef>
 
-  <!-- 相控陣與整合防空：高階軍事電子獨立於重力船材料線。 -->
+  <!-- 相控陣與整合防空：高階軍事電子獨立於逆重船材料線。 -->
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_IntegratedAirDefense</defName>
     <label>phased-array and integrated air defence</label>

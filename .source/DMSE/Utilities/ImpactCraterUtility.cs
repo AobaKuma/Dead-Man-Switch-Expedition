@@ -33,22 +33,23 @@ namespace DMSE
             if (Service is ImpactCraterService craterService)
             {
                 Vector2 lonhLat = Find.WorldGrid.LongLatOf(planetTile);
-                string currentCampaignId = Find.World?.info != null
-                    ? (Find.World.info.seedString + ":" + Find.World.info.persistentRandomValue)
-                    : string.Empty;
+                string seed = Find.World?.info?.seedString ?? string.Empty;
+                string recordId = Guid.NewGuid().ToString("N");
 
+                // 設定檔立即寫入（D2：沒存檔的撞擊也可被之後的周目繼承）；存檔端記進本時間線清單
                 craterService.AddRecord(new ImpactCraterRecord
                 {
-                    campaignId = currentCampaignId,
+                    campaignId = ImpactCraterService.CurrentCampaignId,
                     impactTick = GenTicks.TicksGame,
-                    recordId = Guid.NewGuid().ToString("N"),
-                    planetSeedString = Find.World?.info?.seedString ?? string.Empty,
-                    craterName = "DMSE_Crater".Translate(shipName),
+                    recordId = recordId,
+                    planetSeedString = seed,
+                    craterName = craterService.MakeUniqueCraterName(seed, "DMSE_Crater".Translate(shipName)),
                     longitude = lonhLat.x,
                     latitude = lonhLat.y,
                     radiusInTiles = 10 + level * 10,
                     enabled = true
                 });
+                ImpactTimeline.RegisterOwnImpact(recordId);
             }
 
             BiomeDef lavaBiome = DefDatabase<BiomeDef>.GetNamedSilentFail("LavaField");
@@ -177,8 +178,29 @@ namespace DMSE
 
             if (planetTile.Layer.IsRootSurface)
             {
-                HashSet<PlanetTile> craterSet = new HashSet<PlanetTile>(craterTiles);
+                ClearCraterLinks(new HashSet<PlanetTile>(craterTiles));
+            }
 
+            // 摧毀撞擊點 20~30 格環帶內的 Settlement
+            DestroySettlementsAround(planetTile);
+
+            Find.World.renderer.GetLayer<WorldDrawLayer_Terrain>(planetTile.Layer).RegenerateNow();
+            Find.World.renderer.GetLayer<WorldDrawLayer_Hills>(planetTile.Layer).RegenerateNow();
+            Find.World.renderer.GetLayer<WorldDrawLayer_Roads>(planetTile.Layer).RegenerateNow();
+            Find.World.renderer.GetLayer<WorldDrawLayer_Rivers>(planetTile.Layer).RegenerateNow();
+            Find.WorldPathGrid.RecalculateLayerPerceivedPathCosts(planetTile.Layer);
+            Find.WorldReachability.ClearCache();
+
+            MakeAllFactionsHostileToPlayerFromImpact();
+        }
+
+        /// <summary>
+        /// 清空坑內的道路、河流與 mutator，並清除外圈指向坑內的連結。即時撞擊與世界生成（舊坑）共用。
+        /// </summary>
+        public static void ClearCraterLinks(HashSet<PlanetTile> craterSet)
+        {
+            if (craterSet == null || craterSet.Count == 0) return;
+            {
                 // 1) 清空坑內道路/河流
                 foreach (PlanetTile t in craterSet)
                 {
@@ -226,8 +248,10 @@ namespace DMSE
                     neighbors.Clear();
                 }
             }
+        }
 
-            // 摧毀撞擊點 20~30 格環帶內的 Settlement
+        private static void DestroySettlementsAround(PlanetTile planetTile)
+        {
             List<Settlement> toDestroy = new List<Settlement>();
             List<Settlement> settlements = Find.WorldObjects.Settlements;
 
@@ -260,15 +284,6 @@ namespace DMSE
 
                 settlement.Destroy();
             }
-
-            Find.World.renderer.GetLayer<WorldDrawLayer_Terrain>(planetTile.Layer).RegenerateNow();
-            Find.World.renderer.GetLayer<WorldDrawLayer_Hills>(planetTile.Layer).RegenerateNow();
-            Find.World.renderer.GetLayer<WorldDrawLayer_Roads>(planetTile.Layer).RegenerateNow();
-            Find.World.renderer.GetLayer<WorldDrawLayer_Rivers>(planetTile.Layer).RegenerateNow();
-            Find.WorldPathGrid.RecalculateLayerPerceivedPathCosts(planetTile.Layer);
-            Find.WorldReachability.ClearCache();
-
-            MakeAllFactionsHostileToPlayerFromImpact();
         }
 
         private static void NormalizeSurfaceTileLinksAndMutators(Tile tileData)

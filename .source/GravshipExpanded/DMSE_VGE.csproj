@@ -52,6 +52,12 @@
       <HintPath>$(MSBuildThisFileDirectory)..\..\1.7\Assemblies\DMSE.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <!-- 轉移燃料來源 API（ITransferFuelSource / TransferFuelSources）在 2026-11 隨轉移飛行移到 FFF。
+         The transfer fuel source API moved to FFF with the transfer flight in 2026-11. -->
+    <Reference Include="Fortified">
+      <HintPath>$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="VanillaGravshipExpanded">
       <HintPath>$(VGEAssemblies)VanillaGravshipExpanded.dll</HintPath>
       <Private>False</Private>

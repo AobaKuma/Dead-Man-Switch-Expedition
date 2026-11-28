@@ -26,4 +26,8 @@
   <!-- EN: see 1.6/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
   <DMSE_TransferConsole.description>一個飛行控制終端，能夠控制所在船隻的轉移飛行：制定目的地、檢查燃料與整備狀態。</DMSE_TransferConsole.description>
 
+  <DMSE_DockingClamp.label>停泊夾具</DMSE_DockingClamp.label>
+  <!-- EN: see 1.7/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
+  <DMSE_DockingClamp.description>把逆重船鎖在轉移船上的通電夾具。要整個建在結構樁船體範圍內，位於逆重船底板上或緊鄰底板。夾持且通電時，整艘逆重船會隨轉移船轉移並計入質量。放開夾具後，逆重船即可再次自行飛行。</DMSE_DockingClamp.description>
+
 </LanguageData>

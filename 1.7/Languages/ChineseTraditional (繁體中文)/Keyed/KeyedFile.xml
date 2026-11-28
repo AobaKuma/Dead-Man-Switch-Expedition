@@ -63,17 +63,17 @@ Click to cycle through the remaining targets. -->
   <DMSE_ShipWarmUpBegin>聚變核心正在提升功率. 推進器點火倒數: 6</DMSE_ShipWarmUpBegin>
 
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
-  <DMSE.Impact.Ending.Intro>重力船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</DMSE.Impact.Ending.Intro>
+  <DMSE.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</DMSE.Impact.Ending.Intro>
   <!-- EN: Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world. -->
   <DMSE.Impact.Ending.Outro>所幸這並不是核熱引擎所能發揮得最大功率，在災害平息後地表上的大部分人類都得以倖存。無論其背後的目的如何，這顆星球的歷史都將永遠記住這一場撞擊。</DMSE.Impact.Ending.Outro>
   <!-- EN: We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact. -->
-  <DMSE.Impact.Ending.Aboard>我們無法得知重力船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊煙飛灰滅。</DMSE.Impact.Ending.Aboard>
+  <DMSE.Impact.Ending.Aboard>我們無法得知逆重船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊煙飛灰滅。</DMSE.Impact.Ending.Aboard>
 
   <!-- EN: After assessing the damage, colonial fleet command could only evacuate surface survivors. The projected terraforming cost forced the fleet to abandon development of this planet. Whatever the purpose behind it, both the fleet and this world will remember this impact forever. -->
   <DMSE.Impact.Ending.FleetFailed.Outro>殖民艦隊本部在評估災情後只能夠撤離地面上倖存的人員，可預估的星球改造成本使得殖民艦隊不得不中止對這顆星球的開發。無論其背後的目的如何，殖民艦隊與這顆星球的歷史都將永遠記住這一場撞擊。</DMSE.Impact.Ending.FleetFailed.Outro>
 
   <!-- EN: The gravship cut across the sky, every thermonuclear engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface. -->
-  <DMSE.Impact.Planetkiller.Ending.Intro>重力船拖著長長的軌跡劃過天際，每一具熱核引擎都在噴湧著蓬勃的推力，攜帶著巨大的質量沒入大地，在地平線上升起了一面由地殼升起的牆，隨之而來的是劇烈的高溫衝擊波化作火海席捲了整顆星球的地表。</DMSE.Impact.Planetkiller.Ending.Intro>
+  <DMSE.Impact.Planetkiller.Ending.Intro>逆重船拖著長長的軌跡劃過天際，每一具熱核引擎都在噴湧著蓬勃的推力，攜帶著巨大的質量沒入大地，在地平線上升起了一面由地殼升起的牆，隨之而來的是劇烈的高溫衝擊波化作火海席捲了整顆星球的地表。</DMSE.Impact.Planetkiller.Ending.Intro>
   <!-- EN: This was heavenly fire, a supreme judgment said in sacred texts to belong only to gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years. -->
   <DMSE.Impact.Planetkiller.Ending.Outro>這是天火，這是遠超神明的力量在這顆星球上降下的天災。\n\n無論其背後的目的如何，這顆星球或許在百年內都無法重現生機。</DMSE.Impact.Planetkiller.Ending.Outro>
   <!-- EN: No one could survive a cataclysm of this scale. -->
@@ -81,6 +81,7 @@ Click to cycle through the remaining targets. -->
 
   <!-- EN: {0} Crater -->
   <DMSE_Crater>{0}撞擊坑</DMSE_Crater>
+  <DMSE.Impact.TimelineDisturbed>記錄中曾有{0}，但在這條時間線上，那次撞擊從未發生。</DMSE.Impact.TimelineDisturbed>
   
   <!-- EN: Map visible countdown:{0} -->
   <DMS_Exist>地圖可見計時:{0}</DMS_Exist>

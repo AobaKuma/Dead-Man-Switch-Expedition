@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSE_MissileBody_LegacyLoiter.label>老式巡飛彈彈體</DMSE_MissileBody_LegacyLoiter.label>
+  <DMSE_MissileBody_LegacyLoiter.description>一種使用脈衝噴射推進的早期巡飛彈，由發條式自動駕駛儀沿預設航向飛行。速度慢、噪音大、精度差，但使用基本材料就能生產。\n\n其構型固定沒有改裝空間。</DMSE_MissileBody_LegacyLoiter.description>
+  <DMSE_MissileBody_LegacyInterceptor.label>老式攔截巡飛彈彈體</DMSE_MissileBody_LegacyInterceptor.label>
+  <DMSE_MissileBody_LegacyInterceptor.description>一種早期的導引攔截彈，配有四片超大尾翼與無線電指令鏈路。在發射升空後會在目標空域盤旋，直到操作員把它引向來襲目標。速度慢、射程短、命中率低。\n\n其構型固定沒有改裝空間。</DMSE_MissileBody_LegacyInterceptor.description>
+
+</LanguageData>

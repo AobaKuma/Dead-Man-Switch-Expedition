@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 老式巡飛彈「V1」==================== -->
+  <ThingDef ParentName="DMSE_ResourceBase">
+    <defName>DMSE_Missile_LegacyLoiter</defName>
+    <label>legacy loitering munition</label>
+    <description>An early pulsejet loitering munition flown along a preset heading by a clockwork autopilot. It is slow, loud and inaccurate, but simple enough to build from little more than steel and fuel.\n\nFired from a launch rail. Comes in a fixed configuration.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
+      <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
+      <ThingDef>DMSE_LoiteringRack</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Missile/V1/ammo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.65,4.65)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>700</MarketValue>
+      <Mass>120</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>10.0</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Chemfuel>75</Chemfuel>
+      <Steel>60</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <researchPrerequisite>DMSE_LoiteringMunitions</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Fortified.MissileItemExtension">
+        <body>DMSE_MissileBody_LegacyLoiter</body>
+      </li>
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Strike</role>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_DurabilityDecay">
+        <hitPointsPerDay>5</hitPointsPerDay>
+        <destroyWhenDepleted>true</destroyWhenDepleted>
+        <shelterBuildings>
+          <li>DMSE_LoiteringRack</li>
+          <li>DMSE_Building_LoiteringLauncher</li>
+          <li>DMSE_Building_RotaryLauncher</li>
+        </shelterBuildings>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 老式攔截巡飛彈「萊茵女兒」==================== -->
+  <ThingDef ParentName="DMSE_ResourceBase">
+    <defName>DMSE_Missile_Rheintochter</defName>
+    <label>legacy interceptor loitering munition</label>
+    <description>An early guided interceptor with four oversized fins and a radio command link. After launch it circles over the target area until an operator steers it onto an incoming threat. It is slow and rarely hits, but it is a true guided interceptor.\n\nFired by the fire-control network. Comes in a fixed configuration.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
+      <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
+      <ThingDef>DMSE_EarlyFireControlRadar</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Missile/Rheintochter/skyFaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.25,3.25)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>500</MarketValue>
+      <Mass>60</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>10.0</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Chemfuel>50</Chemfuel>
+      <Steel>40</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <researchPrerequisite>DMSE_LoiteringMunitions</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Fortified.MissileItemExtension">
+        <body>DMSE_MissileBody_LegacyInterceptor</body>
+      </li>
+      <!-- 只作攔截彈：發射軌的對地射擊不會取用它。 -->
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Interceptor</role>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_Renameable" />
+      <li Class="Fortified.CompProperties_DurabilityDecay">
+        <hitPointsPerDay>5</hitPointsPerDay>
+        <destroyWhenDepleted>true</destroyWhenDepleted>
+        <shelterBuildings>
+          <li>DMSE_LoiteringRack</li>
+          <li>DMSE_Building_LoiteringLauncher</li>
+          <li>DMSE_Building_RotaryLauncher</li>
+        </shelterBuildings>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

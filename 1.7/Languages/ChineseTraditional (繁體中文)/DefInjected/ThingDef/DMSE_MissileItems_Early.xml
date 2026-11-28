@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSE_Missile_LegacyLoiter.label>老式巡飛彈</DMSE_Missile_LegacyLoiter.label>
+  <DMSE_Missile_LegacyLoiter.description>一種早期的脈衝噴射巡飛彈，由發條式自動駕駛儀沿預設航向飛行。速度慢、噪音大、精度差，但結構簡單，幾乎只靠鋼材與燃料就能造出來。\n\n以發射軌發射，固定構型。</DMSE_Missile_LegacyLoiter.description>
+  <DMSE_Missile_Rheintochter.label>老式攔截巡飛彈</DMSE_Missile_Rheintochter.label>
+  <DMSE_Missile_Rheintochter.description>一種早期的導引攔截彈，配有四片超大尾翼與無線電指令鏈路。發射後會在目標空域盤旋，直到操作員把它引向來襲目標。速度慢、很少命中，但確實是一種導引攔截武器。\n\n由火控網發射，固定構型。</DMSE_Missile_Rheintochter.description>
+
+</LanguageData>

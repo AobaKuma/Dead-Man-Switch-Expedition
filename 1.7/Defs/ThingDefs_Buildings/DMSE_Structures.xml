@@ -79,7 +79,7 @@
     </comps>
   </ThingDef>
 
-  <!-- 平台用的重力船船體：沿用原版 GravshipHull 的貼圖與數值，改為只能蓋在本模組的平台上；
+  <!-- 平台用的逆重船船體：沿用原版 GravshipHull 的貼圖與數值，改為只能蓋在本模組的平台上；
        掛 AngledHullExtension，斜角補全沿用原版斜角船體貼圖（純繪製，見 Platform/SectionLayer_PlatformHull.cs） -->
   <ThingDef ParentName="Wall">
     <defName>DMSE_PlatformHull</defName>

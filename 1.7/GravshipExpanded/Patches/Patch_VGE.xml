@@ -6,6 +6,8 @@
 		<xpath>/Defs/ThingDef[defName="VGE_GravjumperEngine"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
 		<value>
 			<li>DMSE_SolidRocketThruster</li>
+			<li>DMSE_ChemicalTransferEngine</li>
+			<li>DMSE_NuclearThruster</li>
 			<li>DMSE_FuelSiloTank</li>
 			<li>DMSE_FuelTankSmall</li>
 		</value>
@@ -18,6 +20,8 @@
 			<li>DMSE_FuelSiloTank</li>
 			<li>DMSE_FuelTankSmall</li>
 			<li>DMSE_SolidRocketThruster</li>
+			<li>DMSE_ChemicalTransferEngine</li>
+			<li>DMSE_NuclearThruster</li>
 		</value>
 	</Operation>
 
@@ -28,7 +32,7 @@
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/ThingDef[defName="DMSE_FuelSiloTank"]/label</xpath>
 				<value>
-					<label>Astrofuel silo</label>
+					<label>astrofuel silo</label>
 				</value>
 			</li>
 			<li Class="PatchOperationReplace">
@@ -85,6 +89,7 @@
 					<li Class="PipeSystem.CompProperties_ExplosiveContent">
 						<explosiveMinRadius>1.1</explosiveMinRadius>
 						<explosiveMaxRadius>30.0</explosiveMaxRadius>
+						<radiusRequiredForExplosion>1.1</radiusRequiredForExplosion>
 						<explosiveDamageType>VGE_AstrofireDamage</explosiveDamageType>
 						<damageAmountBase>14</damageAmountBase>
 						<destroyThingOnExplosionSize>2</destroyThingOnExplosionSize>
@@ -106,12 +111,27 @@
 						<maxSimultaneous>9999</maxSimultaneous>
 						<maxDistance>500</maxDistance>
 					</li>
+					<!-- 比照 VGE 燃料槽（不繼承 comps 後要自己補上） -->
+					<li Class="CompProperties_Breakdownable" />
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="DMSE_FuelSiloTank" or defName="DMSE_FuelTankSmall"]/statBases</xpath>
+				<value>
+					<VGE_MaintenanceSensitivity>1</VGE_MaintenanceSensitivity>
 				</value>
 			</li>
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/ThingDef[defName="DMSE_FuelTankSmall"]/comps/li[@Class="PipeSystem.CompProperties_ResourceStorage"]/storageCapacity</xpath>
 				<value>
 					<storageCapacity>600</storageCapacity>
+				</value>
+			</li>
+			<!-- 爆炸半徑比照 VGE 燃料槽的比例（250→5.725、750→14.975，即 1.1 + 0.0185×容量）：600 → 12.2 -->
+			<li Class="PatchOperationReplace">
+				<xpath>/Defs/ThingDef[defName="DMSE_FuelTankSmall"]/comps/li[@Class="PipeSystem.CompProperties_ExplosiveContent"]/explosiveMaxRadius</xpath>
+				<value>
+					<explosiveMaxRadius>12.2</explosiveMaxRadius>
 				</value>
 			</li>
 
@@ -137,21 +157,64 @@
 		</operations>
 	</Operation>
 
-	<!-- 核热推进器：已改为转移引擎（不再是逆重船推进器），燃料直接取自同一艘船上的燃料筒仓，不需要接 Astrofuel 管线；只保留 VGE 维护系统 -->
+	<!-- 气动塞式引擎与核热推进器：转移引擎兼逆重船推进器。比照 VGE 对原版推进器的补丁：
+	     作为逆重船推进器时要接 Astrofuel 管线（CompResourceThruster），并加入 VGE 维护系统。
+	     转移飞行仍直接从同一艘船上的燃料筒仓扣燃料，不经过管线。 -->
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="DMSE_NuclearThruster"]/comps</xpath>
+		<xpath>/Defs/ThingDef[defName="DMSE_ChemicalTransferEngine" or defName="DMSE_NuclearThruster"]/comps</xpath>
 		<value>
+			<li Class="VanillaGravshipExpanded.CompProperties_ResourceThruster">
+				<pipeNet>VGE_AstrofuelNet</pipeNet>
+				<outOfFuelOverlay>VGE_NoAstrofuel</outOfFuelOverlay>
+			</li>
+			<li Class="VanillaGravshipExpanded.CompProperties_ConstantGravshipFacilityBonus">
+				<statOffsets>
+					<VGE_SubstructureSupportMultiplier>0.05</VGE_SubstructureSupportMultiplier>
+				</statOffsets>
+			</li>
+			<!-- 預設 maintenanceFallsOutsideSubstructure = true：蓋在小行星/平台的結構樁船上也會一直掉維護度，故關掉 -->
 			<li Class="VanillaGravshipExpanded.CompProperties_GravMaintainable">
 				<fleckEmissionRate>1</fleckEmissionRate>
+				<maintenanceFallsOutsideSubstructure>false</maintenanceFallsOutsideSubstructure>
 			</li>
 		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="DMSE_ChemicalTransferEngine" or defName="DMSE_NuclearThruster"]/statBases</xpath>
+		<value>
+			<VGE_MaintenanceSensitivity>2</VGE_MaintenanceSensitivity>
+		</value>
+	</Operation>
+
+	<!-- 管线建造指令（同燃料筒仓）；两者的 building 节点继承自 FFF_TransferEngineBase，子 Def 上没有，先补一个空节点 -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[(defName="DMSE_ChemicalTransferEngine" or defName="DMSE_NuclearThruster") and not(building)]</xpath>
+				<value>
+					<building />
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="DMSE_ChemicalTransferEngine" or defName="DMSE_NuclearThruster"]/building</xpath>
+				<value>
+					<relatedBuildCommands>
+						<li>VGE_AstrofuelPipe</li>
+					</relatedBuildCommands>
+				</value>
+			</li>
+		</operations>
 	</Operation>
 
 	<!-- 为聚变核心添加VGE维护系统 -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThingDef[defName="DMSE_FusionCore"]/comps</xpath>
 		<value>
-			<li Class="VanillaGravshipExpanded.CompProperties_GravMaintainable" />
+			<!-- 聚變核心也可蓋在結構樁船的岩地上：不在底板上時不掉維護度 -->
+			<li Class="VanillaGravshipExpanded.CompProperties_GravMaintainable">
+				<maintenanceFallsOutsideSubstructure>false</maintenanceFallsOutsideSubstructure>
+			</li>
 		</value>
 	</Operation>
 
@@ -159,6 +222,22 @@
 		<xpath>/Defs/ThingDef[defName="DMSE_FusionCore"]/statBases</xpath>
 		<value>
 			<VGE_MaintenanceSensitivity>2</VGE_MaintenanceSensitivity>
+		</value>
+	</Operation>
+
+	<!-- 只在 VGE 下於描述加上「也可作為逆重船推進器」；中文版在 1.7/GravshipExpanded/Languages，未啟用 VGE 時用 1.7/Languages 的原版描述（後載入的資料夾覆蓋同名鍵）。
+	     改動 Defs 中這兩個描述時要同步更新這裡。 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="DMSE_ChemicalTransferEngine"]/description</xpath>
+		<value>
+			<description>A chemfuel rocket engine for transfer flights. It only fires at departure and arrival. Keep the area behind the nozzle clear.\n\nIt also works as a gravship thruster: linked to a grav engine, it increases the gravship's range.</description>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="DMSE_NuclearThruster"]/description</xpath>
+		<value>
+			<description>A heavy nuclear-thermal rocket thruster that generates thrust by heating liquid hydrogen through nuclear Fusion. Its specific impulse is more than twice that of conventional chemical rockets. These high-thrust engines are commonly used on interstellar tugs to perform major orbital transfers for massive platforms. Because launch operation produces substantial radioactive contamination, this engine is designed for non-atmospheric use only.\n\nBefore the Tanaka-Johnson drive was introduced, humanity used this class of thruster to accelerate the first sublight ship to the Alpha Centauri system to 20% of light speed, and received the first selfie from outside the Solar System ten years later.\n\nTransfer engine: very high thrust and low fuel use, but it needs support from a working fusion reactor on the same ship (one reactor supports two thrusters).\n\nIt also works as a gravship thruster: linked to a grav engine, it greatly increases the gravship's range but raises its fuel use by 50%. It does not need fusion reactor support on a gravship.</description>
 		</value>
 	</Operation>
 

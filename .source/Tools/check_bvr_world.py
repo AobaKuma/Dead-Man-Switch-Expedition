@@ -32,10 +32,8 @@ if not (fff / 'About/About.xml').is_file():
     sys.exit(2)
 
 # Load folders for 1.7 with Odyssey active (CE folders excluded).
-# Early-era content (acoustic mirror, early fire control, V1...) lives in the sibling Early Warfare mod since 2026-11-27.
-early = root.parent / '_Dead-Man-Switch-Expedition-EarlyWarfare'
-def_dirs = [root / '1.7/Defs', early / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
-texture_dirs = [root / '1.7/Textures', early / '1.7/Textures', fff / 'Textures', fff / '1.6/Textures', fff / '1.7/Textures',
+def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
+texture_dirs = [root / '1.7/Textures', fff / 'Textures', fff / '1.6/Textures', fff / '1.7/Textures',
                 fff / '1.7/Odyssey/Textures']
 source_dirs = [root / '.source/DMSE', fff / '_Sources/Fortified']
 fff_languages = fff / '1.7/Odyssey/Languages'

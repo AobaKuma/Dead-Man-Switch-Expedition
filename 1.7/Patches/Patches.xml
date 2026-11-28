@@ -79,6 +79,8 @@
 			<li>DMSE_FuelSiloTank</li>
 			<li>DMSE_FuelTankSmall</li>
 			<li>DMSE_SolidRocketThruster</li>
+			<li>DMSE_ChemicalTransferEngine</li>
+			<li>DMSE_NuclearThruster</li>
 		</value>
 	</Operation>
 

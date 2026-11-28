@@ -257,6 +257,40 @@
           <scaleRange>3.0~5.0</scaleRange>
         </exhaustSettings>
       </li>
+      <!-- 同時是逆重船推進器（同火箭助推器的做法）：蓋在逆重船上、連到重力引擎時算作推進器並增加航程；尾焰區與轉移引擎相同 -->
+      <li Class="CompProperties_GravshipThruster">
+        <statOffsets>
+          <GravshipRange>10</GravshipRange>
+        </statOffsets>
+        <componentTypeDef>Thruster</componentTypeDef>
+        <exclusionAreaSize>(2, 0, 6)</exclusionAreaSize>
+        <exclusionAreaOffset>(0, 0, -7)</exclusionAreaOffset>
+        <directionInfluence>30</directionInfluence>
+        <flameSize>5.0</flameSize>
+        <flameOffsetsPerDirection>
+          <li>(0, 0, 0.5)</li>
+          <li>(0, 0, 0.5)</li>
+          <li>(0, 0, 0.5)</li>
+          <li>(0, 0, 0.5)</li>
+        </flameOffsetsPerDirection>
+        <flameShaderType>MoteGlow</flameShaderType>
+        <flameShaderParameters>
+          <_MainTex>/Things/Mote/LargeThruster_Burn</_MainTex>
+        </flameShaderParameters>
+        <requiresLOS>false</requiresLOS>
+        <maxSimultaneous>6</maxSimultaneous>
+        <maxDistance>500</maxDistance>
+        <exhaustSettings>
+          <exhaustFleckDef>GravshipThrusterExhaust</exhaustFleckDef>
+          <emissionsPerSecond>40.0</emissionsPerSecond>
+          <spawnRadiusRange>0.0~0.5</spawnRadiusRange>
+          <velocity>(0.0,0.0,-20.0)</velocity>
+          <velocityRotationRange>-10.0~10.0</velocityRotationRange>
+          <velocityMultiplierRange>0.8~1.2</velocityMultiplierRange>
+          <rotationOverTimeRange>-180.0~180.0</rotationOverTimeRange>
+          <scaleRange>3.0~5.0</scaleRange>
+        </exhaustSettings>
+      </li>
       <li Class="CompProperties_Breakdownable" />
     </comps>
     <uiOrder>2201</uiOrder>
@@ -311,6 +345,55 @@
       </li>
     </comps>
     <uiOrder>2199</uiOrder>
+  </ThingDef>
+
+  <!-- 停泊夾具：轉移船與逆重船的臨時連接。整個位於結構樁船體內、通電夾持時，把所在或相鄰底板所屬的逆重船整艘併入船體一起轉移
+       （Fortified.CompDockingClamp；每格底板的質量見 FFF_TransferFlightTuning.dockedSubstructureMassPerCell）。貼圖暫用小型結構樁著色 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_DockingClamp</defName>
+    <label>docking clamp</label>
+    <description>A powered clamp that locks a gravship onto a transfer ship. Build it fully inside the structural pile hull, on or next to the gravship's substructure. While engaged and powered, the whole gravship transfers with the ship and adds to its mass. Release the clamp to let the gravship fly on its own again.</description>
+    <graphicData>
+      <texPath>Things/Building/StructuralPile/building_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <color>(150,205,235)</color>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.2</staticSunShadowHeight>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Mass>30</Mass>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <designationCategory>Odyssey</designationCategory>
+    <researchPrerequisites>
+      <li>DMSE_OrbitalDynamics</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Fortified.CompProperties_DockingClamp" />
+    </comps>
+    <uiOrder>2206</uiOrder>
   </ThingDef>
 
 </Defs>

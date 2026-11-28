@@ -353,6 +353,41 @@
           <scaleRange>2.0~8.0</scaleRange>
         </exhaustSettings>
       </li>
+      <!-- 同時是逆重船推進器（數值沿用 1.6 版：航程 +30、燃耗 +50%）；逆重船上不需要核融合爐支援 -->
+      <li Class="CompProperties_GravshipThruster">
+        <statOffsets>
+          <GravshipRange>30</GravshipRange>
+        </statOffsets>
+        <fuelSavingsPercent>-0.5</fuelSavingsPercent>
+        <componentTypeDef>Thruster</componentTypeDef>
+        <exclusionAreaSize>(5, 0, 11)</exclusionAreaSize>
+        <exclusionAreaOffset>(-2, 0, -13)</exclusionAreaOffset>
+        <directionInfluence>90</directionInfluence>
+        <flameSize>15.0</flameSize>
+        <flameOffsetsPerDirection>
+          <li>(0, 0, 1)</li>
+          <li>(0, 0, 0.5)</li>
+          <li>(0, 0, 0.5)</li>
+          <li>(0, 0, 0.5)</li>
+        </flameOffsetsPerDirection>
+        <flameShaderType>MoteGlow</flameShaderType>
+        <flameShaderParameters>
+          <_MainTex>/Visual/NuclearThruster_Burn</_MainTex>
+        </flameShaderParameters>
+        <requiresLOS>false</requiresLOS>
+        <maxSimultaneous>4</maxSimultaneous>
+        <maxDistance>500</maxDistance>
+        <exhaustSettings>
+          <exhaustFleckDef>GravshipThrusterExhaust</exhaustFleckDef>
+          <emissionsPerSecond>40.0</emissionsPerSecond>
+          <spawnRadiusRange>-1.5~1.5</spawnRadiusRange>
+          <velocity>(0.0,0.0,-30.0)</velocity>
+          <velocityRotationRange>-5.0~5.0</velocityRotationRange>
+          <velocityMultiplierRange>0.8~1.2</velocityMultiplierRange>
+          <rotationOverTimeRange>-180.0~180.0</rotationOverTimeRange>
+          <scaleRange>2.0~8.0</scaleRange>
+        </exhaustSettings>
+      </li>
       <li Class="CompProperties_Breakdownable" />
     </comps>
     <uiOrder>2206</uiOrder>

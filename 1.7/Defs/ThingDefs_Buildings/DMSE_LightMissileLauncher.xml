@@ -169,7 +169,7 @@
 
   <!-- ==================== 小型垂直發射井（1x1，四單元，小登）====================
        單格四單元 VLS，適合密集部署或空間受限場合；垂直發射一律吃電（200 W）。
-       不可旋轉（垂直朝向），禁止建於重力船 substructure。需 DMSE_IntegratedCircuits。 -->
+       不可旋轉（垂直朝向），禁止建於逆重船 substructure。需 DMSE_IntegratedCircuits。 -->
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_LightMissileVLS</defName>
     <label>light vertical launch cell</label>

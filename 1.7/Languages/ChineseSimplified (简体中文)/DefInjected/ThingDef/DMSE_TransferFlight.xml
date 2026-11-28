@@ -26,4 +26,8 @@
   <!-- EN: see 1.6/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
   <DMSE_TransferConsole.description>一个飞行控制终端，能够控制所在船只的转移飞行：制定目的地、检查燃料与整备状态。</DMSE_TransferConsole.description>
 
+  <DMSE_DockingClamp.label>停泊夹具</DMSE_DockingClamp.label>
+  <!-- EN: see 1.7/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
+  <DMSE_DockingClamp.description>把逆重船锁在转移船上的通电夹具。要整个建在结构桩船体范围内，位于逆重船底板上或紧邻底板。夹持且通电时，整艘逆重船会随转移船转移并计入质量。松开夹具后，逆重船即可再次自行飞行。</DMSE_DockingClamp.description>
+
 </LanguageData>

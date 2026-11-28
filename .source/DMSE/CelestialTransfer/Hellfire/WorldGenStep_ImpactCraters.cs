@@ -11,27 +11,73 @@ namespace DMSE
     {
         public override int SeedPart => 918273645;
 
+        /// <summary>
+        /// 新局：設定檔裡同 seed 的記錄必然屬於別局（新世界還不可能有自己的撞擊），
+        /// 一律以氣候舊坑版套用，並記進存檔的繼承清單（docs/Hellfire撞擊坑_跨周目與回退梳理.md §7 R2）。
+        /// </summary>
         public override void GenerateFresh(string seed, PlanetLayer layer)
         {
-            GenerateInternal(seed, layer);
+            if (!IsUsable(seed, layer)) return;
+            ImpactTimelineData timeline = ImpactTimeline.Current;
+
+            foreach (ImpactCraterRecord rec in MatchingRecords(seed))
+            {
+                if (ApplyCraterTerrainFromRecord(layer, seed, rec, isCurrentCampaign: false)
+                    && timeline != null && !rec.recordId.NullOrEmpty() && !timeline.inheritedRecordIds.Contains(rec.recordId))
+                {
+                    timeline.inheritedRecordIds.Add(rec.recordId);
+                }
+            }
+            RepairNullBiomes(layer, seed);
         }
+
+        /// <summary>
+        /// 存檔沒有 tile 資料（世界從 seed 重建）：只套用這份存檔記載的撞擊，
+        /// 本時間線的用岩漿版、繼承的用氣候舊坑版。沒有清單的舊存檔退回舊做法（同 seed 全套，依舊 campaignId 分版本）。
+        /// </summary>
         public override void GenerateWithoutWorldData(string seed, PlanetLayer layer)
         {
-            GenerateInternal(seed, layer);
+            if (!IsUsable(seed, layer)) return;
+            ImpactTimelineData timeline = ImpactTimeline.Current;
+
+            foreach (ImpactCraterRecord rec in MatchingRecords(seed))
+            {
+                if (timeline == null || timeline.legacyCampaignId)
+                {
+                    bool sameCampaign = timeline != null
+                        && !rec.campaignId.NullOrEmpty()
+                        && string.Equals(rec.campaignId, timeline.campaignId, StringComparison.Ordinal);
+                    ApplyCraterTerrainFromRecord(layer, seed, rec, sameCampaign);
+                }
+                else if (timeline.ownRecordIds.Contains(rec.recordId))
+                {
+                    ApplyCraterTerrainFromRecord(layer, seed, rec, isCurrentCampaign: true);
+                }
+                else if (timeline.inheritedRecordIds.Contains(rec.recordId))
+                {
+                    ApplyCraterTerrainFromRecord(layer, seed, rec, isCurrentCampaign: false);
+                }
+            }
+            RepairNullBiomes(layer, seed);
         }
+
+        /// <summary>
+        /// 一般讀檔：不做事。原版存檔已保存 biome、海拔、道路、河流與 mutator（§3.2），
+        /// 這時 tile 已還原成存檔當下的樣子；再套一次會重複挖坑，也會帶進別條時間線或別局的坑（P1、P2）。
+        /// </summary>
         public override void GenerateFromScribe(string seed, PlanetLayer layer)
         {
-            GenerateInternal(seed, layer);
         }
-        private static void GenerateInternal(string seed, PlanetLayer layer)
+
+        private static bool IsUsable(string seed, PlanetLayer layer)
         {
-            if (layer == null || seed.NullOrEmpty()) return;
-            if (ImpactCraterUtility.Service == null) return;
+            return layer != null && layer.IsRootSurface && !seed.NullOrEmpty() && ImpactCraterUtility.Service != null;
+        }
 
+        private static IEnumerable<ImpactCraterRecord> MatchingRecords(string seed)
+        {
             var records = ImpactCraterUtility.Service.GetRecords();
-            if (records == null || records.Count == 0) return;
-
-            string currentCampaignId = ImpactCraterService.CurrentCampaignId; // 請改成你的 GUID 來源
+            if (records == null) yield break;
 
             for (int i = 0; i < records.Count; i++)
             {
@@ -45,16 +91,8 @@ namespace DMSE
                 if (rec.radiusInTiles < 0) continue;
                 if (!string.Equals(rec.planetSeedString, seed, StringComparison.Ordinal)) continue;
 
-                // 沒有 campaignId 的舊資料 -> climate 版
-                bool isCurrentCampaign =
-                    !currentCampaignId.NullOrEmpty() &&
-                    !rec.campaignId.NullOrEmpty() &&
-                    string.Equals(rec.campaignId, currentCampaignId, StringComparison.Ordinal);
-
-                ApplyCraterTerrainFromRecord(layer, seed, rec, isCurrentCampaign);
+                yield return rec;
             }
-
-            RepairNullBiomes(layer, seed);
         }
 
         private static PlanetTile FindClosestTileByLongLat(PlanetLayer layer, float targetLon, float targetLat)
@@ -91,12 +129,13 @@ namespace DMSE
             return c * Mathf.Rad2Deg;
         }
 
-        private static void ApplyCraterTerrainFromRecord(PlanetLayer layer, string worldSeed, ImpactCraterRecord rec, bool isCurrentCampaign)
+        /// <returns>是否有套用（找得到中心 tile）。</returns>
+        private static bool ApplyCraterTerrainFromRecord(PlanetLayer layer, string worldSeed, ImpactCraterRecord rec, bool isCurrentCampaign)
         {
-            if (!layer.IsRootSurface) return;
+            if (!layer.IsRootSurface) return false;
 
             PlanetTile center = FindClosestTileByLongLat(layer, rec.longitude, rec.latitude);
-            if (!center.Valid) return;
+            if (!center.Valid) return false;
 
             // 與 ApplyImpactCraterAtTile 一致
             int craterRadius = Mathf.Max(1, rec.radiusInTiles);
@@ -110,6 +149,7 @@ namespace DMSE
             const float maxElevation = 5000f;
 
             var visited = new HashSet<PlanetTile>();
+            var craterSet = new HashSet<PlanetTile>();
             var q = new Queue<(PlanetTile tile, int dist)>();
             var neighbors = new List<PlanetTile>(8);
 
@@ -124,6 +164,7 @@ namespace DMSE
                 float radial = Find.WorldGrid.ApproxDistanceInTiles(center, cur);
                 if (radial <= craterRadius)
                 {
+                    craterSet.Add(cur);
                     Tile t = cur.Tile;
 
                     float n = Mathf.Clamp01(radial / craterRadius); // 0..1
@@ -246,6 +287,11 @@ namespace DMSE
                     }
                 }
             }
+
+            // 與即時撞擊一致：清掉坑內與指向坑內的道路/河流連結（P7）。
+            // 新局時本步驟（order 210）在河流（200）之後、道路（600）與 mutator（700）之前，後兩者會依清過的 tile 生成。
+            ImpactCraterUtility.ClearCraterLinks(craterSet);
+            return true;
         }
 
         private static void RepairNullBiomes(PlanetLayer layer, string seed)

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <DMSE_Turret_LegacyFlak.label>老式防空砲</DMSE_Turret_LegacyFlak.label>
+  <DMSE_Turret_LegacyFlak.description>一門以 3.7 cm Flak 43 為原型的 37 毫米防空機砲。氣動式自動機構由 8 發彈夾供彈，砲手以手輪轉向並透過光學瞄準具計算提前量。小型高爆彈配合快速連射，適合對付低空慢速目標；沒有雷達、電動驅動或自動火控。\n\n需要砲手操作。以鋼補充 37 毫米砲彈，可射擊地面目標與進入最後進場階段的來襲導彈。需要雷達與氣動作用科技。</DMSE_Turret_LegacyFlak.description>
+  <DMSE_Turret_LegacyFlak.comps.CompRefuelable.fuelLabel>37毫米砲彈</DMSE_Turret_LegacyFlak.comps.CompRefuelable.fuelLabel>
+  <DMSE_Turret_LegacyFlak.comps.CompRefuelable.fuelGizmoLabel>37毫米砲彈</DMSE_Turret_LegacyFlak.comps.CompRefuelable.fuelGizmoLabel>
+  <DMSE_Turret_LegacyFlak.comps.CompRefuelable.outOfFuelMessage>無法開火：沒有砲彈。</DMSE_Turret_LegacyFlak.comps.CompRefuelable.outOfFuelMessage>
+  <DMSE_Gun_LegacyFlak.label>37毫米防空機砲</DMSE_Gun_LegacyFlak.label>
+  <DMSE_Gun_LegacyFlak.description>一門以 3.7 cm Flak 43 為原型、由 8 發彈夾供彈的氣動式 37 毫米防空機砲，需要砲手操作。</DMSE_Gun_LegacyFlak.description>
+  <DMSE_Bullet_LegacyFlak.label>37毫米高爆彈</DMSE_Bullet_LegacyFlak.label>
+  <DMSE_Bullet_LegacyFlak_CIWS.label>37毫米曳光彈</DMSE_Bullet_LegacyFlak_CIWS.label>
+  <!-- EN: 37 mm flak autocannon -->
+  <DMSE_Gun_LegacyFlak.verbs.Verb_Shoot.label>37 毫米高射機砲</DMSE_Gun_LegacyFlak.verbs.Verb_Shoot.label>
+
+</LanguageData>

@@ -242,7 +242,7 @@
 					</li>
 				</value>
 			</li>
-			<!-- 分開寫：彈道版會被 Early Warfare 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
+			<!-- 分開寫：彈道版會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvCruise_Warhead_Penetrator"]</xpath>
 				<value>
@@ -263,7 +263,7 @@
 					</li>
 				</value>
 			</li>
-			<!-- 分開寫：上面這筆的 def 會被 Early Warfare 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
+			<!-- 分開寫：上面這筆的 def 會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_Payload_BunkerBuster" or defName="DMSE_AdvCruise_Payload_BunkerBuster"]</xpath>
 				<value>
@@ -283,7 +283,7 @@
 					</li>
 				</value>
 			</li>
-			<!-- 分開寫：上面這筆的 def 會被 Early Warfare 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
+			<!-- 分開寫：上面這筆的 def 會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvCruise_Payload_Submunition"]</xpath>
 				<value>
@@ -312,7 +312,7 @@
 					</li>
 				</value>
 			</li>
-			<!-- V2 的特里亞倫戰鬥部：同上（分開寫：彈道零件會被 Early Warfare 單獨載入時的複本帶走）。 -->
+			<!-- V2 的特里亞倫戰鬥部：同上（分開寫：彈道零件會被 Fortification - Ballistic 單獨載入時的複本帶走）。 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_LegacyBallistic_Warhead_Trialen"]</xpath>
 				<value>
@@ -362,7 +362,7 @@
 					<armorPenetrationBase>62</armorPenetrationBase>
 				</value>
 			</li>
-			<!-- 分開寫：上面這筆的 def 會被 Early Warfare 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
+			<!-- 分開寫：上面這筆的 def 會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThingDef[defName="DMSE_Projectile_Stinger" or defName="DMSE_Projectile_Sabre"]/projectile</xpath>
 				<value>

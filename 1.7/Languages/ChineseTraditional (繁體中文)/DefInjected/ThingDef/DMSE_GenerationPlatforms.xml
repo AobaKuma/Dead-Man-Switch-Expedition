@@ -14,11 +14,11 @@
   <DMSE_FireControlRadar.label>火控雷達</DMSE_FireControlRadar.label>
   <DMSE_FireControlRadar.description>一座用於鎖定目標的火控雷達。能引導防空導彈升空攔截目標。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_FireControlRadar.description>
   <DMSE_Building_MediumVLS.label>垂直發射井</DMSE_Building_MediumVLS.label>
-  <DMSE_Building_MediumVLS.description>一座能裝載四枚中型導彈的垂直發射單元。導彈會先被高壓氣體推出發射管後點火，內建的導焰槽可承受反覆發射。\n\n無法建造在重力船上。</DMSE_Building_MediumVLS.description>
+  <DMSE_Building_MediumVLS.description>一座能裝載四枚中型導彈的垂直發射單元。導彈會先被高壓氣體推出發射管後點火，內建的導焰槽可承受反覆發射。\n\n無法建造在逆重船上。</DMSE_Building_MediumVLS.description>
 
   <!-- EN: twin 30 mm cannon -->
   <DMSE_Gun_FieldAirDefense.verbs.Verb_Shoot.label>雙聯 30 毫米機砲</DMSE_Gun_FieldAirDefense.verbs.Verb_Shoot.label>
 
   <DMSE_Building_MediumSurfaceVLS.label>地面垂直發射架</DMSE_Building_MediumSurfaceVLS.label>
-  <DMSE_Building_MediumSurfaceVLS.description>一座能裝載四枚中型導彈的垂直發射單元。豎立在地面因此占地較大也更容易被打壞。所需研究與高級材料都比垂直發射井少。\n\n無法建造在重力船上。</DMSE_Building_MediumSurfaceVLS.description>
+  <DMSE_Building_MediumSurfaceVLS.description>一座能裝載四枚中型導彈的垂直發射單元。豎立在地面因此占地較大也更容易被打壞。所需研究與高級材料都比垂直發射井少。\n\n無法建造在逆重船上。</DMSE_Building_MediumSurfaceVLS.description>
 </LanguageData>
