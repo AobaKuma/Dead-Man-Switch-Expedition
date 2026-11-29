@@ -2782,4 +2782,3917 @@
       </li>
     </elements>
   </Fortified.Structures.FFF_StructureDef>
+
+  <Fortified.Structures.FFF_StructureDef>
+    <defName>DMSE_Shipyard</defName>
+    <size>(158, 112)</size>
+    <disableSuggestedRoof>True</disableSuggestedRoof>
+    <elements>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(95, 0, 1)</pos>
+        <size>(3, 28)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(113, 0, 1)</pos>
+        <size>(3, 28)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(113, 0, 80)</pos>
+        <size>(3, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(124, 0, 26)</pos>
+        <size>(30, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(124, 0, 34)</pos>
+        <size>(30, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(34, 0, 28)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(34, 0, 34)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(63, 0, 28)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(63, 0, 87)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(34, 0, 29)</pos>
+        <size>(89, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(34, 0, 75)</pos>
+        <size>(89, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(139, 0, 29)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(139, 0, 32)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(20, 0, 30)</pos>
+        <size>(14, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(20, 0, 76)</pos>
+        <size>(14, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(123, 0, 31)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(28, 0, 33)</pos>
+        <size>(3, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(28, 0, 74)</pos>
+        <size>(3, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(26, 0, 34)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(31, 0, 34)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(50, 0, 34)</pos>
+        <size>(11, 11)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(50, 0, 64)</pos>
+        <size>(11, 11)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(81, 0, 34)</pos>
+        <size>(3, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(81, 0, 67)</pos>
+        <size>(3, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(26, 0, 35)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(26, 0, 44)</pos>
+        <size>(7, 20)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(26, 0, 72)</pos>
+        <size>(7, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(64, 0, 35)</pos>
+        <size>(3, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(64, 0, 71)</pos>
+        <size>(3, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(71, 0, 35)</pos>
+        <size>(3, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(71, 0, 71)</pos>
+        <size>(3, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(1, 0, 36)</pos>
+        <size>(42, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(1, 0, 64)</pos>
+        <size>(42, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 37)</pos>
+        <size>(3, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 42)</pos>
+        <size>(3, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 63)</pos>
+        <size>(3, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 68)</pos>
+        <size>(3, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(67, 0, 37)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(67, 0, 71)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(63, 0, 38)</pos>
+        <size>(12, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(63, 0, 70)</pos>
+        <size>(12, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(62, 0, 39)</pos>
+        <size>(14, 9)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(62, 0, 61)</pos>
+        <size>(14, 9)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 41)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(45, 0, 67)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(95, 0, 42)</pos>
+        <size>(39, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(95, 0, 64)</pos>
+        <size>(39, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(78, 0, 43)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(78, 0, 65)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 44)</pos>
+        <size>(11, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 64)</pos>
+        <size>(11, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 45)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 63)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(41, 0, 46)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(41, 0, 62)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 46)</pos>
+        <size>(24, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 62)</pos>
+        <size>(24, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 47)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 61)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 47)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 61)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 47)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 61)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 48)</pos>
+        <size>(25, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 59)</pos>
+        <size>(25, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(60, 0, 48)</pos>
+        <size>(16, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(60, 0, 59)</pos>
+        <size>(16, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 48)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 60)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 48)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 60)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 49)</pos>
+        <size>(36, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(77, 0, 59)</pos>
+        <size>(36, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 49)</pos>
+        <size>(6, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 59)</pos>
+        <size>(6, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(40, 0, 50)</pos>
+        <size>(20, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(40, 0, 58)</pos>
+        <size>(20, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(60, 0, 50)</pos>
+        <size>(55, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(60, 0, 58)</pos>
+        <size>(55, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 50)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 58)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 51)</pos>
+        <size>(83, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 57)</pos>
+        <size>(83, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 51)</pos>
+        <size>(13, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 57)</pos>
+        <size>(13, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 52)</pos>
+        <size>(59, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(35, 0, 55)</pos>
+        <size>(59, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(97, 0, 52)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(97, 0, 56)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(104, 0, 52)</pos>
+        <size>(16, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(104, 0, 56)</pos>
+        <size>(16, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(94, 0, 52)</pos>
+        <size>(3, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(102, 0, 52)</pos>
+        <size>(2, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 52)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(120, 0, 56)</pos>
+        <size>(15, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(104, 0, 53)</pos>
+        <size>(3, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(113, 0, 53)</pos>
+        <size>(8, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(107, 0, 53)</pos>
+        <size>(6, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(121, 0, 53)</pos>
+        <size>(16, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(121, 0, 55)</pos>
+        <size>(16, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(40, 0, 54)</pos>
+        <size>(54, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>Substructure</def>
+        <pos>(121, 0, 54)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(125, 0, 74)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(125, 0, 80)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(124, 0, 75)</pos>
+        <size>(29, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(124, 0, 79)</pos>
+        <size>(29, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(123, 0, 76)</pos>
+        <size>(30, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(62, 0, 80)</pos>
+        <size>(32, 7)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(112, 0, 82)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(112, 0, 110)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainRect">
+        <def>DMS_LightPlatform</def>
+        <pos>(111, 0, 83)</pos>
+        <size>(7, 27)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_TerrainScatter">
+        <def>DMS_LightPlatform</def>
+        <posList>
+          <li>(53, 0, 47)</li>
+          <li>(53, 0, 61)</li>
+          <li>(94, 0, 56)</li>
+          <li>(96, 0, 56)</li>
+          <li>(33, 0, 75)</li>
+          <li>(33, 0, 79)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Terrain">
+        <def>DMS_OrbitalPlatform</def>
+        <pos>(95, 0, 56)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(34, 0, 28)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(34, 0, 34)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(63, 0, 28)</pos>
+        <size>(30, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(63, 0, 87)</pos>
+        <size>(30, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(34, 0, 29)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(34, 0, 32)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(40, 0, 29)</pos>
+        <size>(21, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(62, 0, 29)</pos>
+        <size>(61, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(139, 0, 29)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(139, 0, 32)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(34, 0, 29)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(34, 0, 32)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(40, 0, 29)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(40, 0, 32)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 29)</pos>
+        <size>(11, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 64)</pos>
+        <size>(11, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 79)</pos>
+        <size>(11, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 29)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 39)</pos>
+        <size>(1, 9)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 61)</pos>
+        <size>(1, 9)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 79)</pos>
+        <size>(1, 8)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 29)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 77)</pos>
+        <size>(1, 10)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(78, 0, 29)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(78, 0, 77)</pos>
+        <size>(1, 10)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(86, 0, 29)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(93, 0, 29)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(93, 0, 79)</pos>
+        <size>(1, 8)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(99, 0, 29)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(99, 0, 33)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Sandbags</def>
+        <pos>(118, 0, 29)</pos>
+        <size>(5, 1)</size>
+        <stuff>Polyester</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Sandbags</def>
+        <pos>(118, 0, 33)</pos>
+        <size>(5, 1)</size>
+        <stuff>Polyester</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(29, 0, 32)</pos>
+        <size>(1, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(29, 0, 72)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 32)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 65)</pos>
+        <size>(1, 9)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 75)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(60, 0, 32)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(60, 0, 51)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(60, 0, 65)</pos>
+        <size>(1, 9)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(60, 0, 75)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(111, 0, 83)</pos>
+        <size>(1, 27)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Sandbags</def>
+        <pos>(118, 0, 30)</pos>
+        <size>(1, 3)</size>
+        <stuff>Polyester</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Sandbags</def>
+        <pos>(122, 0, 30)</pos>
+        <size>(1, 3)</size>
+        <stuff>Polyester</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(29, 0, 31)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(39, 0, 31)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(122, 0, 31)</pos>
+        <size>(18, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Battery</def>
+        <pos>(101, 0, 32)</pos>
+        <size>(9, 1)</size>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 32)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(67, 0, 32)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(75, 0, 32)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(75, 0, 76)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 32)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(90, 0, 32)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(40, 0, 33)</pos>
+        <size>(83, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(26, 0, 34)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(26, 0, 73)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(31, 0, 34)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Fence</def>
+        <pos>(31, 0, 73)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(82, 0, 34)</pos>
+        <size>(1, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(82, 0, 67)</pos>
+        <size>(1, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 34)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 48)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 60)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(50, 0, 74)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 34)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 74)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(64, 0, 35)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(64, 0, 73)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(71, 0, 35)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(71, 0, 73)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 36)</pos>
+        <size>(28, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 43)</pos>
+        <size>(28, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 64)</pos>
+        <size>(28, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 71)</pos>
+        <size>(28, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(30, 0, 36)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(30, 0, 43)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(30, 0, 64)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(30, 0, 71)</pos>
+        <size>(13, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 36)</pos>
+        <size>(42, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 43)</pos>
+        <size>(42, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 64)</pos>
+        <size>(42, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 71)</pos>
+        <size>(42, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(64, 0, 36)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(64, 0, 71)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(73, 0, 36)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Barricade</def>
+        <pos>(73, 0, 71)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 37)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(1, 0, 65)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(18, 0, 37)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(18, 0, 40)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(42, 0, 37)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(42, 0, 65)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(67, 0, 37)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(67, 0, 71)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 37)</pos>
+        <size>(1, 6)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(1, 0, 65)</pos>
+        <size>(1, 6)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(42, 0, 37)</pos>
+        <size>(1, 6)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(42, 0, 65)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(42, 0, 68)</pos>
+        <size>(1, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(63, 0, 38)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(63, 0, 70)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 38)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 70)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(65, 0, 38)</pos>
+        <size>(8, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(65, 0, 70)</pos>
+        <size>(8, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 39)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 43)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 65)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(70, 0, 69)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(65, 0, 39)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(65, 0, 42)</pos>
+        <size>(1, 9)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(65, 0, 58)</pos>
+        <size>(1, 12)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(72, 0, 39)</pos>
+        <size>(1, 12)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(72, 0, 58)</pos>
+        <size>(1, 12)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_Building_Scorer</def>
+        <pos>(73, 0, 40)</pos>
+        <size>(1, 3)</size>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_Building_Scorer</def>
+        <pos>(73, 0, 66)</pos>
+        <size>(1, 3)</size>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(78, 0, 43)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(78, 0, 65)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 43)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 65)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(26, 0, 44)</pos>
+        <size>(1, 20)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(75, 0, 44)</pos>
+        <size>(1, 5)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(75, 0, 60)</pos>
+        <size>(1, 5)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(77, 0, 44)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(77, 0, 59)</pos>
+        <size>(1, 6)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(79, 0, 53)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 44)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 53)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 62)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(85, 0, 44)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(85, 0, 48)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(85, 0, 59)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(85, 0, 62)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(85, 0, 77)</pos>
+        <size>(1, 10)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 48)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 59)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 45)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 63)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(41, 0, 46)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(41, 0, 62)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(94, 0, 46)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(94, 0, 62)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(44, 0, 47)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(44, 0, 61)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(81, 0, 47)</pos>
+        <size>(1, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(81, 0, 52)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(81, 0, 58)</pos>
+        <size>(1, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(40, 0, 47)</pos>
+        <size>(1, 15)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(46, 0, 47)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(46, 0, 61)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(79, 0, 47)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(79, 0, 61)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(94, 0, 47)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(94, 0, 52)</pos>
+        <size>(1, 5)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(94, 0, 59)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(101, 0, 47)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(101, 0, 61)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMS_CrateSmall_Ration</def>
+        <pos>(44, 0, 47)</pos>
+        <size>(2, 1)</size>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 48)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 50)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 54)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 58)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 60)</pos>
+        <size>(3, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(120, 0, 48)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(120, 0, 56)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 48)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 60)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(102, 0, 48)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(102, 0, 60)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Bed</def>
+        <pos>(90, 0, 49)</pos>
+        <size>(2, 1)</size>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(123, 0, 48)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(123, 0, 60)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(125, 0, 56)</pos>
+        <size>(1, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(53, 0, 49)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(53, 0, 59)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 49)</pos>
+        <size>(8, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(56, 0, 59)</pos>
+        <size>(8, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(65, 0, 49)</pos>
+        <size>(8, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(65, 0, 59)</pos>
+        <size>(8, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(74, 0, 49)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(74, 0, 59)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(102, 0, 53)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(107, 0, 49)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMS_CrateSmall_Ration</def>
+        <pos>(45, 0, 49)</pos>
+        <size>(1, 2)</size>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(54, 0, 50)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(54, 0, 56)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(74, 0, 50)</pos>
+        <size>(12, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(74, 0, 58)</pos>
+        <size>(12, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 50)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(87, 0, 58)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(91, 0, 50)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(91, 0, 58)</pos>
+        <size>(5, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(97, 0, 50)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(101, 0, 50)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(107, 0, 52)</pos>
+        <size>(1, 4)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(113, 0, 50)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(113, 0, 58)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(120, 0, 50)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(120, 0, 56)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(126, 0, 50)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(126, 0, 58)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(44, 0, 51)</pos>
+        <size>(69, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(62, 0, 51)</pos>
+        <size>(6, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(129, 0, 51)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(59, 0, 52)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(69, 0, 52)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(95, 0, 52)</pos>
+        <size>(1, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(112, 0, 52)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(112, 0, 55)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(68, 0, 52)</pos>
+        <size>(16, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(96, 0, 52)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(96, 0, 56)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(112, 0, 52)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(112, 0, 56)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(133, 0, 52)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(133, 0, 56)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(121, 0, 53)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(121, 0, 55)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(96, 0, 53)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(121, 0, 53)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(121, 0, 55)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(130, 0, 53)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(135, 0, 53)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(135, 0, 55)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(112, 0, 54)</pos>
+        <size>(8, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(122, 0, 54)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(130, 0, 54)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(68, 0, 56)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(72, 0, 56)</pos>
+        <size>(12, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(104, 0, 56)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_Graphene</def>
+        <pos>(47, 0, 56)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_Graphene</def>
+        <pos>(48, 0, 56)</pos>
+        <size>(1, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(44, 0, 57)</pos>
+        <size>(64, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(111, 0, 57)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(60, 0, 57)</pos>
+        <size>(8, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(106, 0, 57)</pos>
+        <size>(2, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>GravshipHull</def>
+        <pos>(130, 0, 57)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(97, 0, 58)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(100, 0, 58)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(106, 0, 59)</pos>
+        <size>(7, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>MealSurvivalPack</def>
+        <pos>(93, 0, 61)</pos>
+        <size>(1, 2)</size>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(55, 0, 64)</pos>
+        <size>(1, 11)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(41, 0, 67)</pos>
+        <size>(2, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(125, 0, 74)</pos>
+        <size>(27, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(125, 0, 80)</pos>
+        <size>(27, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(34, 0, 75)</pos>
+        <size>(89, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(34, 0, 79)</pos>
+        <size>(89, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(124, 0, 75)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(124, 0, 78)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(152, 0, 75)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(126, 0, 75)</pos>
+        <size>(1, 4)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(132, 0, 75)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(138, 0, 75)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(144, 0, 75)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(150, 0, 75)</pos>
+        <size>(1, 3)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(63, 0, 76)</pos>
+        <size>(11, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(83, 0, 76)</pos>
+        <size>(10, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(29, 0, 77)</pos>
+        <size>(6, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(122, 0, 77)</pos>
+        <size>(31, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(130, 0, 78)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(136, 0, 78)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(142, 0, 78)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(148, 0, 78)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>HiddenConduit</def>
+        <pos>(114, 0, 80)</pos>
+        <size>(1, 31)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(112, 0, 82)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(115, 0, 82)</pos>
+        <size>(2, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(117, 0, 83)</pos>
+        <size>(1, 27)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DiningChair</def>
+        <pos>(116, 0, 85)</pos>
+        <size>(1, 2)</size>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 90)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 96)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 102)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 108)</pos>
+        <size>(4, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 91)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 94)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 97)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 100)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 103)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>Wall</def>
+        <pos>(113, 0, 106)</pos>
+        <size>(1, 2)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingRect">
+        <def>DMSE_PlatformHull</def>
+        <pos>(112, 0, 110)</pos>
+        <size>(3, 1)</size>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_PhotovoltaicPanel</def>
+        <posList>
+          <li>(96, 0, 2)</li>
+          <li>(96, 0, 5)</li>
+          <li>(96, 0, 8)</li>
+          <li>(96, 0, 11)</li>
+          <li>(96, 0, 14)</li>
+          <li>(96, 0, 17)</li>
+          <li>(96, 0, 20)</li>
+          <li>(96, 0, 23)</li>
+          <li>(96, 0, 26)</li>
+          <li>(114, 0, 2)</li>
+          <li>(114, 0, 5)</li>
+          <li>(114, 0, 8)</li>
+          <li>(114, 0, 11)</li>
+          <li>(114, 0, 14)</li>
+          <li>(114, 0, 17)</li>
+          <li>(114, 0, 20)</li>
+          <li>(114, 0, 23)</li>
+          <li>(114, 0, 26)</li>
+          <li>(125, 0, 27)</li>
+          <li>(125, 0, 35)</li>
+          <li>(128, 0, 27)</li>
+          <li>(128, 0, 35)</li>
+          <li>(131, 0, 27)</li>
+          <li>(131, 0, 35)</li>
+          <li>(134, 0, 27)</li>
+          <li>(134, 0, 35)</li>
+          <li>(137, 0, 27)</li>
+          <li>(137, 0, 35)</li>
+          <li>(140, 0, 27)</li>
+          <li>(140, 0, 35)</li>
+          <li>(143, 0, 27)</li>
+          <li>(143, 0, 35)</li>
+          <li>(146, 0, 27)</li>
+          <li>(146, 0, 35)</li>
+          <li>(149, 0, 27)</li>
+          <li>(149, 0, 35)</li>
+          <li>(152, 0, 27)</li>
+          <li>(152, 0, 35)</li>
+          <li>(21, 0, 31)</li>
+          <li>(21, 0, 77)</li>
+          <li>(24, 0, 31)</li>
+          <li>(24, 0, 77)</li>
+          <li>(27, 0, 31)</li>
+          <li>(27, 0, 77)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Battery</def>
+        <rot>3</rot>
+        <posList>
+          <li>(96, 0, 28)</li>
+          <li>(114, 0, 28)</li>
+          <li>(42, 0, 49)</li>
+          <li>(42, 0, 59)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>HiddenConduit</def>
+        <posList>
+          <li>(34, 0, 76)</li>
+          <li>(34, 0, 78)</li>
+          <li>(29, 0, 30)</li>
+          <li>(29, 0, 67)</li>
+          <li>(40, 0, 30)</li>
+          <li>(40, 0, 32)</li>
+          <li>(122, 0, 30)</li>
+          <li>(122, 0, 32)</li>
+          <li>(122, 0, 76)</li>
+          <li>(122, 0, 78)</li>
+          <li>(65, 0, 52)</li>
+          <li>(65, 0, 56)</li>
+          <li>(72, 0, 52)</li>
+          <li>(72, 0, 56)</li>
+          <li>(46, 0, 46)</li>
+          <li>(46, 0, 62)</li>
+          <li>(123, 0, 48)</li>
+          <li>(123, 0, 60)</li>
+          <li>(125, 0, 49)</li>
+          <li>(125, 0, 52)</li>
+          <li>(25, 0, 67)</li>
+          <li>(33, 0, 67)</li>
+          <li>(37, 0, 67)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_PlatformHull</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(62, 0, 52)</li>
+          <li>(62, 0, 77)</li>
+          <li>(70, 0, 40)</li>
+          <li>(70, 0, 42)</li>
+          <li>(70, 0, 66)</li>
+          <li>(70, 0, 68)</li>
+          <li>(93, 0, 77)</li>
+          <li>(50, 0, 30)</li>
+          <li>(50, 0, 78)</li>
+          <li>(60, 0, 30)</li>
+          <li>(60, 0, 78)</li>
+          <li>(99, 0, 30)</li>
+          <li>(99, 0, 32)</li>
+          <li>(111, 0, 30)</li>
+          <li>(111, 0, 32)</li>
+          <li>(79, 0, 44)</li>
+          <li>(79, 0, 46)</li>
+          <li>(79, 0, 62)</li>
+          <li>(79, 0, 64)</li>
+          <li>(87, 0, 44)</li>
+          <li>(87, 0, 46)</li>
+          <li>(87, 0, 62)</li>
+          <li>(87, 0, 64)</li>
+          <li>(102, 0, 49)</li>
+          <li>(102, 0, 57)</li>
+          <li>(102, 0, 59)</li>
+          <li>(107, 0, 50)</li>
+          <li>(115, 0, 51)</li>
+          <li>(115, 0, 57)</li>
+          <li>(53, 0, 53)</li>
+          <li>(53, 0, 55)</li>
+          <li>(112, 0, 53)</li>
+          <li>(112, 0, 55)</li>
+          <li>(152, 0, 79)</li>
+          <li>(116, 0, 110)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_MechGestatorSmall</def>
+        <pos>(64, 0, 30)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_EmergencyLamp</def>
+        <rot>2</rot>
+        <posList>
+          <li>(66, 0, 29)</li>
+          <li>(74, 0, 29)</li>
+          <li>(82, 0, 29)</li>
+          <li>(89, 0, 29)</li>
+          <li>(55, 0, 30)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_MechGestatorSmall</def>
+        <rot>3</rot>
+        <posList>
+          <li>(68, 0, 30)</li>
+          <li>(91, 0, 30)</li>
+          <li>(77, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_TableStampManual</def>
+        <rot>3</rot>
+        <posList>
+          <li>(71, 0, 30)</li>
+          <li>(95, 0, 48)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>ToolCabinet</def>
+        <posList>
+          <li>(72, 0, 29)</li>
+          <li>(75, 0, 31)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_MachineCabinet</def>
+        <posList>
+          <li>(75, 0, 29)</li>
+          <li>(72, 0, 31)</li>
+          <li>(44, 0, 48)</li>
+          <li>(128, 0, 57)</li>
+          <li>(7, 0, 70)</li>
+          <li>(9, 0, 70)</li>
+          <li>(14, 0, 70)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_TableStampManual</def>
+        <pos>(77, 0, 30)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_PhaseArrayRadar</def>
+        <pos>(37, 0, 31)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_FuelSiloTank</def>
+        <posList>
+          <li>(43, 0, 31)</li>
+          <li>(43, 0, 77)</li>
+          <li>(47, 0, 31)</li>
+          <li>(47, 0, 77)</li>
+          <li>(52, 0, 51)</li>
+          <li>(52, 0, 57)</li>
+          <li>(57, 0, 51)</li>
+          <li>(57, 0, 57)</li>
+          <li>(35, 0, 77)</li>
+          <li>(39, 0, 77)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_Benches</def>
+        <posList>
+          <li>(51, 0, 30)</li>
+          <li>(53, 0, 30)</li>
+          <li>(56, 0, 30)</li>
+          <li>(58, 0, 30)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_Waterdispenser</def>
+        <posList>
+          <li>(55, 0, 30)</li>
+          <li>(125, 0, 75)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralPile</def>
+        <posList>
+          <li>(96, 0, 31)</li>
+          <li>(96, 0, 43)</li>
+          <li>(96, 0, 65)</li>
+          <li>(96, 0, 77)</li>
+          <li>(114, 0, 31)</li>
+          <li>(114, 0, 43)</li>
+          <li>(114, 0, 65)</li>
+          <li>(114, 0, 77)</li>
+          <li>(132, 0, 43)</li>
+          <li>(132, 0, 65)</li>
+          <li>(46, 0, 54)</li>
+          <li>(69, 0, 54)</li>
+          <li>(81, 0, 54)</li>
+          <li>(92, 0, 54)</li>
+          <li>(105, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_Turret_Millennium</def>
+        <pos>(120, 0, 31)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Autodoor</def>
+        <rot>1</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(50, 0, 31)</li>
+          <li>(50, 0, 77)</li>
+          <li>(60, 0, 31)</li>
+          <li>(60, 0, 50)</li>
+          <li>(60, 0, 58)</li>
+          <li>(60, 0, 77)</li>
+          <li>(99, 0, 31)</li>
+          <li>(111, 0, 31)</li>
+          <li>(18, 0, 39)</li>
+          <li>(70, 0, 41)</li>
+          <li>(70, 0, 67)</li>
+          <li>(79, 0, 45)</li>
+          <li>(79, 0, 63)</li>
+          <li>(85, 0, 47)</li>
+          <li>(85, 0, 61)</li>
+          <li>(87, 0, 47)</li>
+          <li>(87, 0, 61)</li>
+          <li>(67, 0, 50)</li>
+          <li>(67, 0, 58)</li>
+          <li>(74, 0, 51)</li>
+          <li>(74, 0, 57)</li>
+          <li>(83, 0, 51)</li>
+          <li>(83, 0, 57)</li>
+          <li>(94, 0, 51)</li>
+          <li>(94, 0, 57)</li>
+          <li>(102, 0, 51)</li>
+          <li>(107, 0, 51)</li>
+          <li>(130, 0, 52)</li>
+          <li>(130, 0, 56)</li>
+          <li>(53, 0, 54)</li>
+          <li>(112, 0, 54)</li>
+          <li>(122, 0, 54)</li>
+          <li>(124, 0, 77)</li>
+          <li>(62, 0, 78)</li>
+          <li>(93, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Autodoor</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(66, 0, 32)</li>
+          <li>(74, 0, 32)</li>
+          <li>(74, 0, 76)</li>
+          <li>(82, 0, 32)</li>
+          <li>(82, 0, 76)</li>
+          <li>(89, 0, 32)</li>
+          <li>(55, 0, 34)</li>
+          <li>(55, 0, 49)</li>
+          <li>(55, 0, 59)</li>
+          <li>(55, 0, 74)</li>
+          <li>(29, 0, 36)</li>
+          <li>(29, 0, 43)</li>
+          <li>(29, 0, 64)</li>
+          <li>(29, 0, 71)</li>
+          <li>(86, 0, 44)</li>
+          <li>(86, 0, 46)</li>
+          <li>(86, 0, 50)</li>
+          <li>(86, 0, 58)</li>
+          <li>(86, 0, 62)</li>
+          <li>(86, 0, 64)</li>
+          <li>(64, 0, 49)</li>
+          <li>(64, 0, 59)</li>
+          <li>(73, 0, 49)</li>
+          <li>(73, 0, 59)</li>
+          <li>(96, 0, 50)</li>
+          <li>(61, 0, 52)</li>
+          <li>(95, 0, 54)</li>
+          <li>(71, 0, 56)</li>
+          <li>(103, 0, 56)</li>
+          <li>(99, 0, 58)</li>
+          <li>(114, 0, 82)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_EmergencyLamp</def>
+        <posList>
+          <li>(105, 0, 32)</li>
+          <li>(14, 0, 70)</li>
+          <li>(25, 0, 70)</li>
+          <li>(37, 0, 70)</li>
+          <li>(136, 0, 79)</li>
+          <li>(148, 0, 79)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_Benches</def>
+        <rot>2</rot>
+        <posList>
+          <li>(52, 0, 33)</li>
+          <li>(54, 0, 33)</li>
+          <li>(57, 0, 33)</li>
+          <li>(59, 0, 33)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>OxygenPump</def>
+        <posList>
+          <li>(57, 0, 33)</li>
+          <li>(81, 0, 49)</li>
+          <li>(81, 0, 57)</li>
+          <li>(91, 0, 49)</li>
+          <li>(91, 0, 57)</li>
+          <li>(98, 0, 49)</li>
+          <li>(98, 0, 57)</li>
+          <li>(69, 0, 51)</li>
+          <li>(74, 0, 55)</li>
+          <li>(55, 0, 78)</li>
+          <li>(128, 0, 79)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_End</def>
+        <rot>2</rot>
+        <posList>
+          <li>(81, 0, 34)</li>
+          <li>(81, 0, 67)</li>
+          <li>(83, 0, 34)</li>
+          <li>(83, 0, 67)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Fence</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(26, 0, 35)</li>
+          <li>(26, 0, 72)</li>
+          <li>(32, 0, 35)</li>
+          <li>(32, 0, 72)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_Section</def>
+        <posList>
+          <li>(81, 0, 35)</li>
+          <li>(81, 0, 39)</li>
+          <li>(81, 0, 68)</li>
+          <li>(81, 0, 72)</li>
+          <li>(83, 0, 35)</li>
+          <li>(83, 0, 39)</li>
+          <li>(83, 0, 68)</li>
+          <li>(83, 0, 72)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_MobileCrewLifter</def>
+        <posList>
+          <li>(52, 0, 37)</li>
+          <li>(52, 0, 42)</li>
+          <li>(58, 0, 37)</li>
+          <li>(58, 0, 42)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Turret_Vulcan_WingBack</def>
+        <rot>3</rot>
+        <posList>
+          <li>(66, 0, 36)</li>
+          <li>(66, 0, 71)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Turret_Vulcan_WingBack</def>
+        <rot>1</rot>
+        <posList>
+          <li>(71, 0, 37)</li>
+          <li>(71, 0, 72)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Shelf</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(19, 0, 37)</li>
+          <li>(21, 0, 37)</li>
+          <li>(23, 0, 37)</li>
+          <li>(25, 0, 37)</li>
+          <li>(27, 0, 37)</li>
+          <li>(20, 0, 40)</li>
+          <li>(22, 0, 40)</li>
+          <li>(24, 0, 40)</li>
+          <li>(26, 0, 40)</li>
+          <li>(90, 0, 46)</li>
+          <li>(92, 0, 46)</li>
+          <li>(48, 0, 55)</li>
+          <li>(96, 0, 59)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_PhotovoltaicPanel</def>
+        <rot>1</rot>
+        <posList>
+          <li>(46, 0, 38)</li>
+          <li>(46, 0, 41)</li>
+          <li>(46, 0, 44)</li>
+          <li>(46, 0, 64)</li>
+          <li>(46, 0, 67)</li>
+          <li>(46, 0, 70)</li>
+          <li>(99, 0, 77)</li>
+          <li>(102, 0, 77)</li>
+          <li>(105, 0, 77)</li>
+          <li>(108, 0, 77)</li>
+          <li>(111, 0, 77)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Battery</def>
+        <posList>
+          <li>(81, 0, 37)</li>
+          <li>(81, 0, 70)</li>
+          <li>(83, 0, 37)</li>
+          <li>(83, 0, 70)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_FacilityDataRack</def>
+        <posList>
+          <li>(3, 0, 38)</li>
+          <li>(3, 0, 41)</li>
+          <li>(6, 0, 38)</li>
+          <li>(6, 0, 41)</li>
+          <li>(12, 0, 38)</li>
+          <li>(12, 0, 41)</li>
+          <li>(15, 0, 38)</li>
+          <li>(15, 0, 41)</li>
+          <li>(9, 0, 41)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_FacilityServerCore</def>
+        <pos>(9, 0, 38)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_MechGestatorLarge</def>
+        <rot>2</rot>
+        <posList>
+          <li>(32, 0, 40)</li>
+          <li>(38, 0, 40)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Shelf</def>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(21, 0, 39)</li>
+          <li>(23, 0, 39)</li>
+          <li>(23, 0, 70)</li>
+          <li>(25, 0, 39)</li>
+          <li>(25, 0, 70)</li>
+          <li>(27, 0, 39)</li>
+          <li>(27, 0, 70)</li>
+          <li>(20, 0, 42)</li>
+          <li>(20, 0, 70)</li>
+          <li>(22, 0, 42)</li>
+          <li>(24, 0, 42)</li>
+          <li>(26, 0, 42)</li>
+          <li>(28, 0, 42)</li>
+          <li>(70, 0, 51)</li>
+          <li>(72, 0, 51)</li>
+          <li>(71, 0, 58)</li>
+          <li>(97, 0, 61)</li>
+          <li>(100, 0, 61)</li>
+          <li>(92, 0, 62)</li>
+          <li>(18, 0, 70)</li>
+          <li>(32, 0, 70)</li>
+          <li>(34, 0, 70)</li>
+          <li>(36, 0, 70)</li>
+          <li>(39, 0, 70)</li>
+          <li>(41, 0, 70)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_CrateSmall_Material</def>
+        <rot>2</rot>
+        <posList>
+          <li>(54, 0, 39)</li>
+          <li>(143, 0, 75)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_CrateSmall_Parts</def>
+        <pos>(55, 0, 39)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>WallLamp</def>
+        <rot>2</rot>
+        <posList>
+          <li>(67, 0, 39)</li>
+          <li>(47, 0, 48)</li>
+          <li>(73, 0, 57)</li>
+          <li>(80, 0, 59)</li>
+          <li>(89, 0, 59)</li>
+          <li>(97, 0, 59)</li>
+          <li>(68, 0, 60)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_CrateSmall_Prosthetic</def>
+        <rot>2</rot>
+        <posList>
+          <li>(54, 0, 40)</li>
+          <li>(149, 0, 75)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_CruiseMissileRack</def>
+        <rot>1</rot>
+        <posList>
+          <li>(64, 0, 41)</li>
+          <li>(64, 0, 44)</li>
+          <li>(64, 0, 47)</li>
+          <li>(64, 0, 62)</li>
+          <li>(64, 0, 65)</li>
+          <li>(64, 0, 68)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralPileSmall</def>
+        <posList>
+          <li>(69, 0, 40)</li>
+          <li>(69, 0, 68)</li>
+          <li>(48, 0, 41)</li>
+          <li>(48, 0, 67)</li>
+          <li>(41, 0, 54)</li>
+          <li>(56, 0, 54)</li>
+          <li>(116, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_End</def>
+        <posList>
+          <li>(81, 0, 41)</li>
+          <li>(81, 0, 74)</li>
+          <li>(83, 0, 41)</li>
+          <li>(83, 0, 74)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_Building_LightMissileLauncher</def>
+        <pos>(81, 0, 44)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_Section</def>
+        <rot>3</rot>
+        <posList>
+          <li>(99, 0, 43)</li>
+          <li>(99, 0, 65)</li>
+          <li>(101, 0, 43)</li>
+          <li>(101, 0, 65)</li>
+          <li>(103, 0, 43)</li>
+          <li>(103, 0, 65)</li>
+          <li>(108, 0, 43)</li>
+          <li>(108, 0, 65)</li>
+          <li>(110, 0, 43)</li>
+          <li>(110, 0, 65)</li>
+          <li>(112, 0, 43)</li>
+          <li>(112, 0, 65)</li>
+          <li>(117, 0, 43)</li>
+          <li>(117, 0, 65)</li>
+          <li>(119, 0, 43)</li>
+          <li>(119, 0, 65)</li>
+          <li>(121, 0, 43)</li>
+          <li>(121, 0, 65)</li>
+          <li>(126, 0, 43)</li>
+          <li>(126, 0, 65)</li>
+          <li>(128, 0, 43)</li>
+          <li>(128, 0, 65)</li>
+          <li>(130, 0, 43)</li>
+          <li>(130, 0, 65)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_End</def>
+        <rot>1</rot>
+        <posList>
+          <li>(104, 0, 43)</li>
+          <li>(104, 0, 65)</li>
+          <li>(122, 0, 43)</li>
+          <li>(122, 0, 65)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_StructuralFrame_End</def>
+        <rot>3</rot>
+        <posList>
+          <li>(106, 0, 43)</li>
+          <li>(106, 0, 65)</li>
+          <li>(124, 0, 43)</li>
+          <li>(124, 0, 65)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_CruiseMissileRack</def>
+        <posList>
+          <li>(70, 0, 45)</li>
+          <li>(73, 0, 45)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Heater</def>
+        <targetTemperature>21</targetTemperature>
+        <posList>
+          <li>(78, 0, 44)</li>
+          <li>(78, 0, 64)</li>
+          <li>(93, 0, 47)</li>
+          <li>(63, 0, 48)</li>
+          <li>(63, 0, 60)</li>
+          <li>(74, 0, 48)</li>
+          <li>(74, 0, 60)</li>
+          <li>(52, 0, 49)</li>
+          <li>(103, 0, 49)</li>
+          <li>(103, 0, 59)</li>
+          <li>(108, 0, 50)</li>
+          <li>(92, 0, 59)</li>
+          <li>(95, 0, 61)</li>
+          <li>(151, 0, 75)</li>
+          <li>(112, 0, 109)</li>
+          <li>(116, 0, 109)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_MissileRack</def>
+        <pos>(84, 0, 45)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>OxygenPump</def>
+        <rot>1</rot>
+        <posList>
+          <li>(74, 0, 45)</li>
+          <li>(74, 0, 63)</li>
+          <li>(86, 0, 48)</li>
+          <li>(86, 0, 60)</li>
+          <li>(52, 0, 53)</li>
+          <li>(52, 0, 55)</li>
+          <li>(59, 0, 69)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Building_LightMissileLauncher</def>
+        <rot>1</rot>
+        <posList>
+          <li>(54, 0, 46)</li>
+          <li>(54, 0, 62)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Dresser</def>
+        <pos>(88, 0, 46)</pos>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Steel</def>
+        <posList>
+          <li>(90, 0, 46)</li>
+          <li>(90, 0, 46)</li>
+          <li>(90, 0, 46)</li>
+          <li>(92, 0, 46)</li>
+          <li>(70, 0, 58)</li>
+          <li>(91, 0, 62)</li>
+          <li>(91, 0, 62)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>ComponentIndustrial</def>
+        <posList>
+          <li>(91, 0, 46)</li>
+          <li>(91, 0, 62)</li>
+          <li>(70, 0, 51)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_NuclearThruster</def>
+        <rot>1</rot>
+        <posList>
+          <li>(37, 0, 48)</li>
+          <li>(37, 0, 52)</li>
+          <li>(37, 0, 56)</li>
+          <li>(37, 0, 60)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Battery</def>
+        <rot>1</rot>
+        <posList>
+          <li>(42, 0, 47)</li>
+          <li>(42, 0, 61)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DiningChair</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(100, 0, 47)</li>
+          <li>(128, 0, 76)</li>
+          <li>(134, 0, 76)</li>
+          <li>(140, 0, 76)</li>
+          <li>(146, 0, 76)</li>
+          <li>(115, 0, 84)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_SolidRocketThruster</def>
+        <rot>1</rot>
+        <posList>
+          <li>(121, 0, 47)</li>
+          <li>(121, 0, 61)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_Building_Machine_Medium</def>
+        <posList>
+          <li>(42, 0, 48)</li>
+          <li>(42, 0, 60)</li>
+          <li>(52, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_GrapheneBioreactor</def>
+        <pos>(48, 0, 49)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>VacBarrier</def>
+        <posList>
+          <li>(55, 0, 48)</li>
+          <li>(55, 0, 60)</li>
+          <li>(61, 0, 51)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>WallLamp</def>
+        <posList>
+          <li>(68, 0, 48)</li>
+          <li>(80, 0, 49)</li>
+          <li>(99, 0, 49)</li>
+          <li>(73, 0, 51)</li>
+          <li>(47, 0, 60)</li>
+          <li>(67, 0, 69)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Bed</def>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(88, 0, 49)</li>
+          <li>(93, 0, 49)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DiningChair</def>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(96, 0, 48)</li>
+          <li>(116, 0, 88)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Shelf</def>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(97, 0, 48)</li>
+          <li>(93, 0, 59)</li>
+          <li>(93, 0, 61)</li>
+          <li>(101, 0, 59)</li>
+          <li>(77, 0, 77)</li>
+          <li>(77, 0, 79)</li>
+          <li>(77, 0, 81)</li>
+          <li>(77, 0, 83)</li>
+          <li>(77, 0, 85)</li>
+          <li>(84, 0, 77)</li>
+          <li>(84, 0, 79)</li>
+          <li>(84, 0, 81)</li>
+          <li>(84, 0, 83)</li>
+          <li>(84, 0, 85)</li>
+          <li>(73, 0, 78)</li>
+          <li>(73, 0, 80)</li>
+          <li>(73, 0, 82)</li>
+          <li>(73, 0, 84)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_MachineCabinet</def>
+        <rot>1</rot>
+        <posList>
+          <li>(98, 0, 49)</li>
+          <li>(73, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_MicrogravityFacility</def>
+        <pos>(100, 0, 48)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_ChemicalTransferEngine</def>
+        <rot>1</rot>
+        <posList>
+          <li>(121, 0, 49)</li>
+          <li>(121, 0, 60)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_MissileRack</def>
+        <rot>1</rot>
+        <posList>
+          <li>(79, 0, 49)</li>
+          <li>(79, 0, 59)</li>
+          <li>(83, 0, 49)</li>
+          <li>(83, 0, 59)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>EndTable</def>
+        <rot>3</rot>
+        <stuff>WoodLog</stuff>
+        <posList>
+          <li>(89, 0, 49)</li>
+          <li>(92, 0, 49)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_WarRoomConsole</def>
+        <pos>(105, 0, 50)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Battery</def>
+        <rot>3</rot>
+        <posList>
+          <li>(124, 0, 49)</li>
+          <li>(124, 0, 59)</li>
+          <li>(122, 0, 52)</li>
+          <li>(122, 0, 56)</li>
+          <li>(136, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>GravshipHull</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(125, 0, 49)</li>
+          <li>(125, 0, 59)</li>
+          <li>(137, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_Building_Machine_Medium</def>
+        <rot>2</rot>
+        <posList>
+          <li>(42, 0, 50)</li>
+          <li>(42, 0, 58)</li>
+          <li>(58, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Vent</def>
+        <posList>
+          <li>(90, 0, 50)</li>
+          <li>(90, 0, 58)</li>
+          <li>(100, 0, 50)</li>
+          <li>(96, 0, 58)</li>
+          <li>(127, 0, 78)</li>
+          <li>(133, 0, 78)</li>
+          <li>(139, 0, 78)</li>
+          <li>(145, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>OxygenPump</def>
+        <rot>2</rot>
+        <posList>
+          <li>(110, 0, 50)</li>
+          <li>(81, 0, 51)</li>
+          <li>(81, 0, 59)</li>
+          <li>(91, 0, 51)</li>
+          <li>(91, 0, 59)</li>
+          <li>(98, 0, 51)</li>
+          <li>(98, 0, 59)</li>
+          <li>(69, 0, 57)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_FuelTankSmall</def>
+        <posList>
+          <li>(121, 0, 50)</li>
+          <li>(121, 0, 57)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>ChemfuelPoweredGenerator</def>
+        <pos>(124, 0, 50)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_FusionCore</def>
+        <posList>
+          <li>(42, 0, 52)</li>
+          <li>(42, 0, 56)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Pallet_SurvivalMeals</def>
+        <posList>
+          <li>(44, 0, 51)</li>
+          <li>(109, 0, 52)</li>
+          <li>(109, 0, 54)</li>
+          <li>(49, 0, 57)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DiningChair</def>
+        <pos>(105, 0, 51)</pos>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_TableStampManual</def>
+        <pos>(127, 0, 51)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>WallLamp</def>
+        <rot>1</rot>
+        <posList>
+          <li>(106, 0, 52)</li>
+          <li>(59, 0, 54)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>TubeTelevision</def>
+        <pos>(132, 0, 52)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_LogisticContainer</def>
+        <pos>(48, 0, 53)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_Shuttle_Player</def>
+        <pos>(64, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_LabReactor</def>
+        <pos>(72, 0, 54)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_LabFurnace</def>
+        <pos>(75, 0, 53)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_OccultTechFont</def>
+        <pos>(86, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_Turret_Millennium</def>
+        <pos>(114, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_Battery</def>
+        <pos>(124, 0, 54)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>GravEngine</def>
+        <pos>(126, 0, 54)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_ZeroPointReactor</def>
+        <pos>(129, 0, 54)</pos>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_Recharger</def>
+        <pos>(131, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>PilotConsole</def>
+        <pos>(133, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>OxygenPump</def>
+        <rot>3</rot>
+        <posList>
+          <li>(103, 0, 54)</li>
+          <li>(112, 0, 86)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_DockingClamp</def>
+        <pos>(120, 0, 54)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>VacBarrier</def>
+        <pos>(121, 0, 54)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Armchair</def>
+        <pos>(132, 0, 54)</pos>
+        <rot>1</rot>
+        <stuff>Cloth</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>GravAnchor</def>
+        <pos>(45, 0, 57)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_Graphene</def>
+        <posList>
+          <li>(48, 0, 57)</li>
+          <li>(46, 0, 57)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Shelf</def>
+        <rot>1</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(48, 0, 57)</li>
+          <li>(48, 0, 59)</li>
+          <li>(95, 0, 60)</li>
+          <li>(71, 0, 78)</li>
+          <li>(71, 0, 80)</li>
+          <li>(71, 0, 82)</li>
+          <li>(71, 0, 84)</li>
+          <li>(71, 0, 86)</li>
+          <li>(79, 0, 78)</li>
+          <li>(79, 0, 80)</li>
+          <li>(79, 0, 82)</li>
+          <li>(79, 0, 84)</li>
+          <li>(79, 0, 86)</li>
+          <li>(75, 0, 79)</li>
+          <li>(75, 0, 81)</li>
+          <li>(75, 0, 83)</li>
+          <li>(75, 0, 85)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_PhaseArrayRadar</def>
+        <pos>(109, 0, 57)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Chemfuel</def>
+        <pos>(47, 0, 57)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_TransferConsole</def>
+        <pos>(104, 0, 58)</pos>
+        <rot>1</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_LabReactor</def>
+        <pos>(124, 0, 57)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_LabFurnace</def>
+        <pos>(126, 0, 57)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>WallLamp</def>
+        <pos>(103, 0, 58)</pos>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DiningChair</def>
+        <rot>1</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(103, 0, 58)</li>
+          <li>(114, 0, 85)</li>
+          <li>(114, 0, 87)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Table1x2c</def>
+        <rot>1</rot>
+        <stuff>WoodLog</stuff>
+        <posList>
+          <li>(88, 0, 59)</li>
+          <li>(90, 0, 59)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_MachineCabinet</def>
+        <pos>(45, 0, 60)</pos>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DiningChair</def>
+        <rot>2</rot>
+        <stuff>WoodLog</stuff>
+        <posList>
+          <li>(88, 0, 60)</li>
+          <li>(90, 0, 60)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>MealSurvivalPack</def>
+        <pos>(90, 0, 60)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_CruiseMissileRack</def>
+        <rot>2</rot>
+        <posList>
+          <li>(71, 0, 63)</li>
+          <li>(74, 0, 63)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DiningChair</def>
+        <pos>(89, 0, 61)</pos>
+        <stuff>WoodLog</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>MealSurvivalPack</def>
+        <rot>1</rot>
+        <posList>
+          <li>(93, 0, 61)</li>
+          <li>(93, 0, 62)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_MissileRack</def>
+        <pos>(84, 0, 63)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>ElectricStove</def>
+        <pos>(89, 0, 62)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_Building_LightMissileLauncher</def>
+        <pos>(81, 0, 64)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>ShipChunk</def>
+        <pos>(2, 0, 65)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_ReactionChamber</def>
+        <posList>
+          <li>(5, 0, 67)</li>
+          <li>(9, 0, 67)</li>
+          <li>(13, 0, 67)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_EngineeringBay</def>
+        <pos>(18, 0, 67)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMSE_GrapheneBioreactor</def>
+        <posList>
+          <li>(23, 0, 67)</li>
+          <li>(27, 0, 67)</li>
+          <li>(31, 0, 67)</li>
+          <li>(35, 0, 67)</li>
+          <li>(39, 0, 67)</li>
+          <li>(53, 0, 67)</li>
+          <li>(53, 0, 71)</li>
+          <li>(57, 0, 67)</li>
+          <li>(57, 0, 71)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Dresser</def>
+        <rot>1</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(127, 0, 76)</li>
+          <li>(133, 0, 76)</li>
+          <li>(139, 0, 76)</li>
+          <li>(145, 0, 76)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_CrateSmall_Ration</def>
+        <pos>(134, 0, 75)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_Building_VentSmall</def>
+        <pos>(53, 0, 76)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_Building_VentSmall</def>
+        <pos>(57, 0, 76)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMSE_JammerStation</def>
+        <pos>(120, 0, 77)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Bed</def>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(131, 0, 76)</li>
+          <li>(137, 0, 76)</li>
+          <li>(143, 0, 76)</li>
+          <li>(149, 0, 76)</li>
+          <li>(115, 0, 91)</li>
+          <li>(115, 0, 95)</li>
+          <li>(115, 0, 97)</li>
+          <li>(115, 0, 101)</li>
+          <li>(115, 0, 103)</li>
+          <li>(115, 0, 107)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Table1x2c</def>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(128, 0, 77)</li>
+          <li>(134, 0, 77)</li>
+          <li>(140, 0, 77)</li>
+          <li>(146, 0, 77)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>EndTable</def>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(131, 0, 77)</li>
+          <li>(137, 0, 77)</li>
+          <li>(143, 0, 77)</li>
+          <li>(149, 0, 77)</li>
+          <li>(116, 0, 91)</li>
+          <li>(116, 0, 95)</li>
+          <li>(116, 0, 97)</li>
+          <li>(116, 0, 101)</li>
+          <li>(116, 0, 103)</li>
+          <li>(116, 0, 107)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Wall</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(128, 0, 78)</li>
+          <li>(134, 0, 78)</li>
+          <li>(140, 0, 78)</li>
+          <li>(146, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Door</def>
+        <stuff>WoodLog</stuff>
+        <posList>
+          <li>(129, 0, 78)</li>
+          <li>(135, 0, 78)</li>
+          <li>(141, 0, 78)</li>
+          <li>(147, 0, 78)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Cooler</def>
+        <pos>(152, 0, 78)</pos>
+        <rot>1</rot>
+        <targetTemperature>21</targetTemperature>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Table1x2c</def>
+        <stuff>Steel</stuff>
+        <posList>
+          <li>(115, 0, 85)</li>
+          <li>(115, 0, 87)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>DMS_EmergencyLamp</def>
+        <rot>3</rot>
+        <posList>
+          <li>(112, 0, 93)</li>
+          <li>(112, 0, 105)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingScatter">
+        <def>Door</def>
+        <rot>1</rot>
+        <stuff>WoodLog</stuff>
+        <posList>
+          <li>(113, 0, 93)</li>
+          <li>(113, 0, 99)</li>
+          <li>(113, 0, 105)</li>
+        </posList>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Dresser</def>
+        <pos>(116, 0, 93)</pos>
+        <rot>3</rot>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Dresser</def>
+        <pos>(116, 0, 99)</pos>
+        <rot>2</rot>
+        <stuff>Steel</stuff>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>DMS_CrateSmall_Ration</def>
+        <pos>(116, 0, 106)</pos>
+        <rot>3</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>Cooler</def>
+        <pos>(115, 0, 110)</pos>
+        <targetTemperature>21</targetTemperature>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_ThingLinks">
+        <links>
+          <li>
+            <a>(96, 0, 31)</a>
+            <b>(96, 0, 43)</b>
+          </li>
+          <li>
+            <a>(114, 0, 31)</a>
+            <b>(114, 0, 43)</b>
+          </li>
+          <li>
+            <a>(69, 0, 40)</a>
+            <b>(69, 0, 54)</b>
+          </li>
+          <li>
+            <a>(48, 0, 41)</a>
+            <b>(46, 0, 54)</b>
+          </li>
+          <li>
+            <a>(96, 0, 43)</a>
+            <b>(96, 0, 65)</b>
+          </li>
+          <li>
+            <a>(96, 0, 43)</a>
+            <b>(114, 0, 43)</b>
+          </li>
+          <li>
+            <a>(114, 0, 43)</a>
+            <b>(114, 0, 65)</b>
+          </li>
+          <li>
+            <a>(114, 0, 43)</a>
+            <b>(132, 0, 43)</b>
+          </li>
+          <li>
+            <a>(132, 0, 43)</a>
+            <b>(132, 0, 65)</b>
+          </li>
+          <li>
+            <a>(46, 0, 54)</a>
+            <b>(41, 0, 54)</b>
+          </li>
+          <li>
+            <a>(46, 0, 54)</a>
+            <b>(56, 0, 54)</b>
+          </li>
+          <li>
+            <a>(46, 0, 54)</a>
+            <b>(48, 0, 67)</b>
+          </li>
+          <li>
+            <a>(69, 0, 54)</a>
+            <b>(56, 0, 54)</b>
+          </li>
+          <li>
+            <a>(69, 0, 54)</a>
+            <b>(69, 0, 68)</b>
+          </li>
+          <li>
+            <a>(69, 0, 54)</a>
+            <b>(81, 0, 54)</b>
+          </li>
+          <li>
+            <a>(81, 0, 54)</a>
+            <b>(92, 0, 54)</b>
+          </li>
+          <li>
+            <a>(92, 0, 54)</a>
+            <b>(105, 0, 54)</b>
+          </li>
+          <li>
+            <a>(105, 0, 54)</a>
+            <b>(116, 0, 54)</b>
+          </li>
+          <li>
+            <a>(96, 0, 65)</a>
+            <b>(114, 0, 65)</b>
+          </li>
+          <li>
+            <a>(96, 0, 65)</a>
+            <b>(96, 0, 77)</b>
+          </li>
+          <li>
+            <a>(114, 0, 65)</a>
+            <b>(132, 0, 65)</b>
+          </li>
+          <li>
+            <a>(114, 0, 65)</a>
+            <b>(114, 0, 77)</b>
+          </li>
+        </links>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(63, 0, 28)</pos>
+        <size>(8, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(85, 0, 28)</pos>
+        <size>(8, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(50, 0, 29)</pos>
+        <size>(11, 6)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(50, 0, 64)</pos>
+        <size>(11, 16)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(62, 0, 29)</pos>
+        <size>(32, 4)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(62, 0, 76)</pos>
+        <size>(32, 11)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(99, 0, 29)</pos>
+        <size>(13, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(1, 0, 36)</pos>
+        <size>(42, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(1, 0, 64)</pos>
+        <size>(42, 8)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(67, 0, 37)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(67, 0, 71)</pos>
+        <size>(4, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(63, 0, 38)</pos>
+        <size>(12, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(63, 0, 70)</pos>
+        <size>(12, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(62, 0, 39)</pos>
+        <size>(14, 9)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(62, 0, 61)</pos>
+        <size>(14, 9)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(78, 0, 43)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(78, 0, 65)</pos>
+        <size>(7, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 44)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 64)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 45)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 63)</pos>
+        <size>(17, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(41, 0, 46)</pos>
+        <size>(6, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(41, 0, 62)</pos>
+        <size>(6, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 46)</pos>
+        <size>(24, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 62)</pos>
+        <size>(24, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 47)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 61)</pos>
+        <size>(10, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 47)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 61)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 48)</pos>
+        <size>(36, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 59)</pos>
+        <size>(36, 2)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 48)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 60)</pos>
+        <size>(30, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 49)</pos>
+        <size>(73, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 50)</pos>
+        <size>(75, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 58)</pos>
+        <size>(75, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 51)</pos>
+        <size>(76, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 57)</pos>
+        <size>(76, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(40, 0, 52)</pos>
+        <size>(21, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(67, 0, 52)</pos>
+        <size>(49, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(67, 0, 56)</pos>
+        <size>(49, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(67, 0, 53)</pos>
+        <size>(30, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(102, 0, 53)</pos>
+        <size>(11, 3)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(77, 0, 59)</pos>
+        <size>(36, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(125, 0, 74)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(125, 0, 80)</pos>
+        <size>(27, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(124, 0, 75)</pos>
+        <size>(29, 5)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(112, 0, 82)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(112, 0, 110)</pos>
+        <size>(5, 1)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(111, 0, 83)</pos>
+        <size>(7, 27)</size>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_RoofRect">
+        <def>RoofConstructed</def>
+        <pos>(63, 0, 87)</pos>
+        <size>(30, 1)</size>
+      </li>
+    </elements>
+  </Fortified.Structures.FFF_StructureDef>
 </Defs>

@@ -46,10 +46,10 @@
           </requiredSkills>
         </li>
 
-        <!-- TODO: create a dedicated dock map -->
+        <!-- Empty orbit map: no vanilla orbital-relay mech platforms, the shipyard is the only structure -->
         <li Class="ScenPart_ForcedMap">
           <def>ForcedMap</def>
-          <mapGenerator>OrbitalRelay</mapGenerator>
+          <mapGenerator>DMSE_ShipyardOrbit</mapGenerator>
           <layerDef>Orbit</layerDef>
         </li>
 
@@ -57,7 +57,7 @@
         <!-- Player starting stuff spawn method-->
         <li Class="Fortified.ScenPart_PlayerPawnsArriveGravship">
           <def>FFF_PlayerPawnsArriveGravship</def>
-          <gravshipStructure>DMSE_Vessel_Eagle</gravshipStructure>
+          <gravshipStructure>DMSE_Shipyard</gravshipStructure>
         </li>
 
         <li Class="DMSE.ScenPart_Huntdown">
@@ -88,6 +88,13 @@
       </parts>
     </scenario>
   </ScenarioDef>
+
+  <!-- Same as vanilla OrbitalRelay but without its GenStep_OrbitalRelay mech platforms and junk clusters. -->
+  <MapGeneratorDef ParentName="SpaceMapGenerator">
+    <defName>DMSE_ShipyardOrbit</defName>
+    <label>orbital shipyard</label>
+    <validScenarioMap>true</validScenarioMap>
+  </MapGeneratorDef>
 
   <ScenPartDef>
     <defName>DMSE_Huntdown</defName>
