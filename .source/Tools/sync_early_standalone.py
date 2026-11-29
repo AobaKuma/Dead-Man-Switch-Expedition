@@ -83,6 +83,7 @@ MIRRORED_DEFS = [
     'DMSE_Ballistic_Guidance_Inertial', 'DMSE_Ballistic_Payload_None', 'DMSE_Ballistic_Payload_Cluster',
     'DMSE_Ballistic_Payload_BunkerBuster', 'DMSE_Ballistic_Warhead_Airburst', 'DMSE_Ballistic_Warhead_TungstenPenetrator',
     'DMSE_Ballistic_Warhead_ClusterBomblet', 'DMSE_Bullet_AirburstFrag',
+    'DMSE_Bullet_ClusterBomblet',  # cluster payload bomblet (2026-11-30)
     'DMSE_MissileBase_GS_ScatterLumps', 'DMSE_MissileBase_GS_ScatterSlag',
     'DMSE_FieldLaunchSite_GS_RackFill', 'DMSE_FieldLaunchSite_GS_Roads',
 ]

@@ -274,21 +274,14 @@
 				</value>
 			</li>
 
-			<!-- 子母酬載：一次打出很多次小爆炸，每次的彈片減半，避免投射物數量爆量。 -->
+			<!-- 子母酬載（2026-11-30 起）撒的是實體子彈藥 DMSE_Bullet_ClusterBomblet，穿甲在本檔末段的投射物區塊設定。 -->
+
+			<!-- 核彈與反粒子酬載：分段爆炸半徑很大，彈片數壓低，避免一次生成上千枚投射物。 -->
 			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_Ballistic_Payload_Cluster"]</xpath>
+				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_Ballistic_Payload_Nuclear" or defName="DMSE_Ballistic_Payload_Antiparticle"]</xpath>
 				<value>
 					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<fragmentScale>0.5</fragmentScale>
-					</li>
-				</value>
-			</li>
-			<!-- 分開寫：上面這筆的 def 會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvCruise_Payload_Submunition"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<fragmentScale>0.5</fragmentScale>
+						<fragmentScale>0.25</fragmentScale>
 					</li>
 				</value>
 			</li>
@@ -358,6 +351,13 @@
 			     穿甲讀 def 的 armorPenetrationBase：給 CE Bomb 的預設 62 MPa。不丟 CE 彈片。 -->
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThingDef[defName="DMSE_Bullet_AirburstFrag"]/projectile</xpath>
+				<value>
+					<armorPenetrationBase>62</armorPenetrationBase>
+				</value>
+			</li>
+			<!-- 子母酬載的雙用途子炸彈：已有原版 armorPenetrationBase，換成 CE 刻度。 -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="DMSE_Bullet_ClusterBomblet"]/projectile/armorPenetrationBase</xpath>
 				<value>
 					<armorPenetrationBase>62</armorPenetrationBase>
 				</value>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 戰略酬載的支援 Defs（2026-11-30） ====================
+       核彈酬載（Fortified.PayloadEffect_Nuclear）觸發的地圖狀態，與子母彈酬載（Fortified.PayloadEffect_ClusterBomblets）
+       撒出的實體子彈藥。部件本身在 DMSE_BallisticMissile.xml、DMSE_MissileAssembly.xml、DMSE_MissileParts_AdvancedCruise.xml。 -->
+
+  <!-- 核落塵：原版毒性落塵的機制（室外生物累積毒素、露天物品腐蝕）。 -->
+  <GameConditionDef>
+    <defName>DMSE_NuclearFallout</defName>
+    <conditionClass>GameCondition_ToxicFallout</conditionClass>
+    <label>nuclear fallout</label>
+    <description>Radioactive dust from a nuclear detonation is settling over this region. Any living thing not under a roof will slowly sicken, and items left outside will corrode.</description>
+    <descriptionFuture>radioactive fallout will blanket the area around [map_definite] for [gameConditionDuration_duration], killing outdoor plant and animal life</descriptionFuture>
+    <endMessage>The worst of the nuclear fallout has settled.</endMessage>
+    <letterText>A nuclear detonation has thrown a plume of radioactive dust into the sky over this region.\n\nAny person or creature not under a roof will be slowly sickened by the fallout settling out of the atmosphere.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+    <canBePermanent>false</canBePermanent>
+    <allowUnderground>false</allowUnderground>
+    <pennedAnimalsSeekShelter>true</pennedAnimalsSeekShelter>
+  </GameConditionDef>
+
+  <!-- 核冬天：原版火山冬天的機制（日照減少、氣溫下降、植物生長變慢）。 -->
+  <GameConditionDef>
+    <defName>DMSE_NuclearWinter</defName>
+    <conditionClass>GameCondition_VolcanicWinter</conditionClass>
+    <label>nuclear winter</label>
+    <description>Soot from nuclear fires is choking the upper atmosphere, cutting the sunlight that reaches the surface. Temperatures will be colder and plants will grow slower.</description>
+    <descriptionFuture>soot from nuclear fires will darken the sky around [map_definite] for [gameConditionDuration_duration], seriously harming the local ecosystem</descriptionFuture>
+    <endMessage>The soot in the upper atmosphere has mostly cleared.</endMessage>
+    <letterText>Firestorms from a nuclear detonation have lifted massive amounts of soot into the upper atmosphere.\n\nThe sky will darken, temperatures will drop and plants will suffer for lack of sunlight.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+    <canBePermanent>false</canBePermanent>
+    <allowUnderground>false</allowUnderground>
+  </GameConditionDef>
+
+  <!-- 核電磁脈衝：原版太陽閃焰的機制（大部分電器停擺）。 -->
+  <GameConditionDef>
+    <defName>DMSE_NuclearEMP</defName>
+    <conditionClass>GameCondition_DisableElectricity</conditionClass>
+    <label>nuclear electromagnetic pulse</label>
+    <description>The electromagnetic pulse of a nuclear detonation has overloaded the electrical grid in this area. Most electrical devices will not work until it passes.</description>
+    <endMessage>The electromagnetic interference is fading.</endMessage>
+    <letterText>A nuclear detonation has released a powerful electromagnetic pulse.\n\nMost electrical devices in the area will stop working for a while.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+    <canBePermanent>false</canBePermanent>
+    <allowUnderground>false</allowUnderground>
+  </GameConditionDef>
+
+  <!-- 子母彈酬載的子彈藥：高空撒出、從上方落下（flyOverhead：越過牆壁，打穿薄屋頂，被厚岩頂擋下），
+       落地以 1.9 格的雙用途（破甲＋破片）爆炸引爆。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>DMSE_Bullet_ClusterBomblet</defName>
+    <label>dual-purpose bomblet</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <armorPenetrationBase>0.45</armorPenetrationBase>
+      <explosionRadius>1.9</explosionRadius>
+      <speed>24</speed>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+    </projectile>
+  </ThingDef>
+
+</Defs>

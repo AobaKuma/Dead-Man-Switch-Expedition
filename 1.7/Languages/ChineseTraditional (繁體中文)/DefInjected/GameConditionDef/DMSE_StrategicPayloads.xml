@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: nuclear fallout -->
+  <DMSE_NuclearFallout.label>核落塵</DMSE_NuclearFallout.label>
+  <DMSE_NuclearFallout.description>核爆揚起的放射性塵埃正落在這個地區。所有不在屋頂下的生物都會逐漸生病，露天放置的物品也會腐蝕。</DMSE_NuclearFallout.description>
+  <DMSE_NuclearFallout.descriptionFuture>放射性落塵將籠罩[map_definite]周圍[gameConditionDuration_duration]，殺死戶外的動植物</DMSE_NuclearFallout.descriptionFuture>
+  <DMSE_NuclearFallout.endMessage>最嚴重的核落塵已經沉降。</DMSE_NuclearFallout.endMessage>
+  <DMSE_NuclearFallout.letterText>一場核爆把一團放射性塵埃送上了這個地區的天空。\n\n所有不在屋頂下的人或生物，都會因為從大氣中沉降的落塵而逐漸生病。</DMSE_NuclearFallout.letterText>
+
+  <!-- EN: nuclear winter -->
+  <DMSE_NuclearWinter.label>核冬天</DMSE_NuclearWinter.label>
+  <DMSE_NuclearWinter.description>核火災的煙塵正充斥高層大氣，削減照到地面的陽光。氣溫會降低，植物也會長得更慢。</DMSE_NuclearWinter.description>
+  <DMSE_NuclearWinter.descriptionFuture>核火災的煙塵將使[map_definite]周圍的天空變暗[gameConditionDuration_duration]，嚴重危害當地生態</DMSE_NuclearWinter.descriptionFuture>
+  <DMSE_NuclearWinter.endMessage>高層大氣中的煙塵大多已經散去。</DMSE_NuclearWinter.endMessage>
+  <DMSE_NuclearWinter.letterText>核爆引發的火風暴把大量煙塵捲入高層大氣。\n\n天空會變暗，氣溫下降，植物也會因缺乏陽光而受損。</DMSE_NuclearWinter.letterText>
+
+  <!-- EN: nuclear electromagnetic pulse -->
+  <DMSE_NuclearEMP.label>核電磁脈衝</DMSE_NuclearEMP.label>
+  <DMSE_NuclearEMP.description>核爆的電磁脈衝使這一帶的電網過載。在它消退之前，大部分電器都無法運作。</DMSE_NuclearEMP.description>
+  <DMSE_NuclearEMP.endMessage>電磁干擾正在減弱。</DMSE_NuclearEMP.endMessage>
+  <DMSE_NuclearEMP.letterText>一場核爆釋放出強烈的電磁脈衝。\n\n這一帶的大部分電器會暫時停止運作。</DMSE_NuclearEMP.letterText>
+
+</LanguageData>

@@ -157,16 +157,21 @@
     <payloadEffect Class="Fortified.PayloadEffect_None" />
   </Fortified.MissilePartDef>
 
-  <!-- 子母彈酬載：N 半徑多個子爆炸，覆蓋廣大區域。 -->
+  <!-- 子母彈酬載：真的撒出實體子彈藥（DMSE_Bullet_ClusterBomblet），逐枚從上方落地引爆；
+       12 + 2N 枚（N=9 → 30、V2 N=5 → 22），撒佈半徑 10 格。2026-11-30 前是 PayloadEffect_Cluster 的「多點爆炸」。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_Ballistic_Payload_Cluster</defName>
     <label>cluster payload</label>
     <designWord>Cluster</designWord>
-    <description>Scatters submunitions across a wide area, trading concentrated blast for coverage.</description>
+    <description>A dispenser that opens high over the target and releases dozens of dual-purpose bomblets. Each one falls on its own and detonates where it lands, blanketing a wide area. Bomblets punch through thin roofs but are stopped by thick rock.</description>
     <category>Payload</category>
     <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
-    <payloadEffect Class="Fortified.PayloadEffect_Cluster">
-      <subDamageAmount>80</subDamageAmount>
+    <payloadEffect Class="Fortified.PayloadEffect_ClusterBomblets">
+      <projectile>DMSE_Bullet_ClusterBomblet</projectile>
+      <clusterBurstCount>12</clusterBurstCount>
+      <countPerCapacity>2</countPerCapacity>
+      <forceMissingRange>10</forceMissingRange>
+      <maxCount>40</maxCount>
     </payloadEffect>
     <costList>
       <Steel>50</Steel>
@@ -193,19 +198,127 @@
     </costList>
   </Fortified.MissilePartDef>
 
-  <!-- 反粒子酬載：N 半徑 BombSuper 爆炸，毀傷力極強。 -->
+  <!-- 反粒子酬載：裝進一枚原版反物質彈頭（Shell_AntigrainWarhead），效果與原版完全相同（Bullet_Shell_AntigrainWarhead）：
+       14.9 格 BombSuper（預設 550 點、有衰減、22% 起火）、GiantExplosion、Explosion_GiantBomb、中型彈坑。半徑固定、不隨 N 縮放；
+       不穿透厚岩頂（原版砲彈同樣會被厚岩頂擋下）。2026-11-30 前是單純的 N 半徑汽化爆炸。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_Ballistic_Payload_Antiparticle</defName>
     <label>antiparticle payload</label>
     <designWord>Antiparticle</designWord>
-    <description>A secondary antiparticle burst that destroys almost everything in range. The most destructive payload available.</description>
+    <description>A full antigrain warhead carried as a secondary charge. On impact it releases the same huge antimatter explosion as the original warhead and starts fires around the target.\n\nIt has to be built around a real antigrain warhead.</description>
     <category>Payload</category>
     <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
-    <payloadEffect Class="Fortified.PayloadEffect_Antiparticle">
-      <damageAmount>300</damageAmount>
+    <payloadEffect Class="Fortified.PayloadEffect_StagedDetonation">
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterMedium</craterDef>
+      <flashIntensity>0</flashIntensity>
+      <stages>
+        <li>
+          <countdown>0</countdown>
+          <radius>14.9</radius>
+          <damamgeDef>BombSuper</damamgeDef>
+          <chanceToStartFire>0.22</chanceToStartFire>
+          <damageFalloff>true</damageFalloff>
+          <explosionSound>Explosion_GiantBomb</explosionSound>
+        </li>
+      </stages>
     </payloadEffect>
     <costList>
-      <DMSE_TantastenAlloy>30</DMSE_TantastenAlloy>
+      <Shell_AntigrainWarhead>1</Shell_AntigrainWarhead>
+      <DMSE_TantastenAlloy>20</DMSE_TantastenAlloy>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_StrategicSystems</li>
+    </researchPrerequisites>
+  </Fortified.MissilePartDef>
+
+  <!-- 核彈酬載（2026-11-30）：Fortified.PayloadEffect_Nuclear。半徑以 N/9 縮放：先進彈道 N=9 為 1 倍，先進巡航（戰術核巡航飛彈）N=6 約 0.67 倍。
+       前置：熱閃光（22 格，視線內露天生物最多 40 點燒傷、空地起火）、瞬發輻射（16 格，最多 80% 毒素累積，屋頂減半、厚岩頂遮蔽）。
+       分段：0 tick 火球（6.9 格 450 點）＋ EMP（18.9 格）→ 20 tick 衝擊波（14.9 格）→ 60 tick 熱輻射延燒（11.9 格）。
+       地圖狀態：核落塵 100%（4–10 天）、核電磁脈衝 100%（半天–1 天）、核冬天 25%（15–30 天）。NPC 裝配清單沒有它。 -->
+  <Fortified.MissilePartDef>
+    <defName>DMSE_Ballistic_Payload_Nuclear</defName>
+    <label>nuclear payload</label>
+    <designWord>Nuclear</designWord>
+    <description>A fission-fusion device. The detonation starts with a thermal flash that burns anyone in the open and in line of sight and sets the ground alight, and a burst of prompt radiation that poisons living tissue. Roofs halve the radiation; thick rock stops it. Then come the fireball, an electromagnetic pulse, the blast wave and the firestorm.\n\nThe target map is left under radioactive fallout and an electromagnetic blackout, and the soot may bring on a nuclear winter.</description>
+    <category>Payload</category>
+    <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_AdvancedCruise</li></compatibleBodies>
+    <payloadEffect Class="Fortified.PayloadEffect_Nuclear">
+      <referenceCapacity>9</referenceCapacity>
+      <flashRadius>22</flashRadius>
+      <flashBurnDamage>40</flashBurnDamage>
+      <flashIgniteChance>0.12</flashIgniteChance>
+      <radiationRadius>16</radiationRadius>
+      <radiationSeverity>0.8</radiationSeverity>
+      <roofShielding>0.5</roofShielding>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <stages>
+        <li>
+          <!-- 火球 -->
+          <countdown>0</countdown>
+          <radius>6.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>450</amount>
+          <armorPenetration>2</armorPenetration>
+          <chanceToStartFire>0.5</chanceToStartFire>
+          <damageFalloff>false</damageFalloff>
+          <explosionSound>Explosion_GiantBomb</explosionSound>
+        </li>
+        <li>
+          <!-- 電磁脈衝 -->
+          <countdown>0</countdown>
+          <radius>18.9</radius>
+          <damamgeDef>EMP</damamgeDef>
+          <amount>80</amount>
+        </li>
+        <li>
+          <!-- 衝擊波 -->
+          <countdown>20</countdown>
+          <radius>14.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>70</amount>
+          <armorPenetration>0.5</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <postExplosionSpawnThingDef>Filth_RubbleRock</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.15</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+        <li>
+          <!-- 熱輻射延燒 -->
+          <countdown>60</countdown>
+          <radius>11.9</radius>
+          <damamgeDef>Flame</damamgeDef>
+          <amount>15</amount>
+          <chanceToStartFire>0.35</chanceToStartFire>
+          <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.3</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+      <conditions>
+        <li>
+          <conditionDef>DMSE_NuclearFallout</conditionDef>
+          <percent>100</percent>
+          <duration>240000~600000</duration>
+        </li>
+        <li>
+          <conditionDef>DMSE_NuclearEMP</conditionDef>
+          <percent>100</percent>
+          <duration>30000~60000</duration>
+        </li>
+        <li>
+          <conditionDef>DMSE_NuclearWinter</conditionDef>
+          <percent>25</percent>
+          <duration>900000~1800000</duration>
+        </li>
+      </conditions>
+    </payloadEffect>
+    <costList>
+      <Uranium>60</Uranium>
+      <Plasteel>40</Plasteel>
+      <Chemfuel>50</Chemfuel>
       <ComponentSpacer>4</ComponentSpacer>
     </costList>
     <researchPrerequisites>

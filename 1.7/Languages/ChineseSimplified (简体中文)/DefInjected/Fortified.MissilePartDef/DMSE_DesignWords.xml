@@ -51,6 +51,7 @@
   <DMSE_Ballistic_Payload_Cluster.designWord>集束</DMSE_Ballistic_Payload_Cluster.designWord>
   <DMSE_Ballistic_Payload_BunkerBuster.designWord>反碉堡</DMSE_Ballistic_Payload_BunkerBuster.designWord>
   <DMSE_Ballistic_Payload_Antiparticle.designWord>反物质</DMSE_Ballistic_Payload_Antiparticle.designWord>
+  <DMSE_Ballistic_Payload_Nuclear.designWord>核弹</DMSE_Ballistic_Payload_Nuclear.designWord>
   <DMSE_AdvBallistic_Warhead_LowYield.designWord>低当量</DMSE_AdvBallistic_Warhead_LowYield.designWord>
   <DMSE_AdvBallistic_Guidance_Stellar.designWord>星光</DMSE_AdvBallistic_Guidance_Stellar.designWord>
   <DMSE_AdvBallistic_Payload_Penaids.designWord>突防</DMSE_AdvBallistic_Payload_Penaids.designWord>

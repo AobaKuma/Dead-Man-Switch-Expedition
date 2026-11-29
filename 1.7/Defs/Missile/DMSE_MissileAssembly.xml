@@ -242,11 +242,13 @@
   </Fortified.MissilePartDef>
 
   <!-- ==================== 特殊酬載 Payload ==================== -->
+  <!-- 子母彈酬載：實體子彈藥（DMSE_Bullet_ClusterBomblet）6 + N 枚（Moskit N=5 → 11、Yj N=15 → 21），撒佈半徑 6 格。
+       2026-11-30 前是舊式數值欄位的 4 格二次爆炸。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_Payload_Cluster</defName>
     <label>cluster submunitions</label>
     <designWord>Cluster</designWord>
-    <description>Releases submunitions that cause a second blast across the impact area.</description>
+    <description>Opens over the target and releases a cloud of dual-purpose bomblets that fall and detonate one by one around the impact point. Bomblets punch through thin roofs but are stopped by thick rock.</description>
     <category>Payload</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Moskit</li>
@@ -254,9 +256,13 @@
       <li>DMSE_MissileBody_Yj</li>
       <li>DMSE_MissileBody_Tochka</li>
     </compatibleBodies>
-    <payloadExplosionRadius>4</payloadExplosionRadius>
-    <payloadDamageDef>Bomb</payloadDamageDef>
-    <payloadDamageAmount>40</payloadDamageAmount>
+    <payloadEffect Class="Fortified.PayloadEffect_ClusterBomblets">
+      <projectile>DMSE_Bullet_ClusterBomblet</projectile>
+      <clusterBurstCount>6</clusterBurstCount>
+      <countPerCapacity>1</countPerCapacity>
+      <forceMissingRange>6</forceMissingRange>
+      <maxCount>24</maxCount>
+    </payloadEffect>
     <costList>
       <Steel>25</Steel>
       <Chemfuel>15</Chemfuel>

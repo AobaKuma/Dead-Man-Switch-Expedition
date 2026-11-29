@@ -154,12 +154,11 @@
           <max>2</max>
         </missilesPerSalvo>
         <missileBody>DMSE_MissileBody_AdvancedBallistic</missileBody>
-        <!-- 基本彈：低當量／空爆／子母，慣性或星光導引，有時帶突防載荷。不用熱核：一發清空殖民地不是好的威脅。 -->
+        <!-- 基本彈：空爆／子母，慣性或星光導引，有時帶突防載荷。不用熱核：一發清空殖民地不是好的威脅。低當量彈頭 2026-11-30 改成分段爆炸後移出 NPC 清單（只給玩家）。 -->
         <partOptions>
           <li>
             <category>Warhead</category>
             <parts>
-              <li>DMSE_AdvBallistic_Warhead_LowYield</li>
               <li>DMSE_Ballistic_Warhead_Airburst</li>
               <li>DMSE_Ballistic_Warhead_ClusterBomblet</li>
             </parts>
@@ -193,7 +192,6 @@
                 <li>
                   <category>Warhead</category>
                   <parts>
-                    <li>DMSE_AdvBallistic_Warhead_LowYield</li>
                     <li>DMSE_Ballistic_Warhead_Airburst</li>
                     <li>DMSE_Ballistic_Warhead_ClusterBomblet</li>
                   </parts>
@@ -221,7 +219,6 @@
                 <li>
                   <category>Warhead</category>
                   <parts>
-                    <li>DMSE_AdvBallistic_Warhead_LowYield</li>
                     <li>DMSE_Ballistic_Warhead_Airburst</li>
                     <li>DMSE_Ballistic_Warhead_ClusterBomblet</li>
                   </parts>
@@ -249,7 +246,6 @@
                 <li>
                   <category>Warhead</category>
                   <parts>
-                    <li>DMSE_AdvBallistic_Warhead_LowYield</li>
                     <li>DMSE_Ballistic_Warhead_Airburst</li>
                     <li>DMSE_Ballistic_Warhead_ClusterBomblet</li>
                   </parts>

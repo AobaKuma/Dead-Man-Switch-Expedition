@@ -15,12 +15,14 @@
        一、先進彈道（民兵三型）專屬部件
        ══════════════════════════════════════════════════════════════ -->
 
-  <!-- 低當量彈頭：W78／W87 級戰略彈頭的戰術縮小版；爆炸半徑與傷害小於全當量，但便宜、安全性高。 -->
+  <!-- 低當量彈頭：W78／W87 級戰略彈頭的戰術縮小版，純爆炸、無輻射無落塵（2026-11-30 起 Fortified.WarheadEffect_StagedDetonation）。
+       主彈體爆炸（9−3 = 6 格、240−80 = 160 點）當作火球，之後 15 tick 衝擊波（10.9 格、45 點）、40 tick 延燒（7.9 格火焰、25% 起火）。
+       半徑以 N/9 縮放：先進彈道 1 倍，MIRV 重返載具（N=4）約 0.44 倍。2026-11-30 起不在 NPC 部件清單裡。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_AdvBallistic_Warhead_LowYield</defName>
     <label>low-yield warhead</label>
     <designWord>Low Yield</designWord>
-    <description>A smaller strategic warhead scaled down for tactical use.</description>
+    <description>A strategic-class warhead scaled down for tactical use. A compact fireball is followed by a blast wave that flattens the surrounding area and a short afterburn that sets it alight. It is a purely explosive charge, with no radiation and no fallout.</description>
     <category>Warhead</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_AdvancedBallistic</li>
@@ -28,6 +30,37 @@
     <explosionRadiusOffset>-3</explosionRadiusOffset>
     <damageAmountOffset>-80</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>9</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterMedium</craterDef>
+      <flashIntensity>0.7</flashIntensity>
+      <stages>
+        <li>
+          <!-- 衝擊波 -->
+          <countdown>15</countdown>
+          <radius>10.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>45</amount>
+          <armorPenetration>0.4</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <postExplosionSpawnThingDef>Filth_RubbleRock</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.12</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+        <li>
+          <!-- 延燒 -->
+          <countdown>40</countdown>
+          <radius>7.9</radius>
+          <damamgeDef>Flame</damamgeDef>
+          <amount>10</amount>
+          <chanceToStartFire>0.25</chanceToStartFire>
+          <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.2</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
     <costList>
       <Steel>50</Steel>
       <Chemfuel>40</Chemfuel>

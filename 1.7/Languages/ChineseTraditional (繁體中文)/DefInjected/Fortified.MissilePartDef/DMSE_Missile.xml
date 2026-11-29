@@ -20,7 +20,7 @@
   <DMSE_Propulsion_Booster.label>增推發動機</DMSE_Propulsion_Booster.label>
   <DMSE_Propulsion_Booster.description>推力更強的發動機，能更快抵達目標也飛得更遠。</DMSE_Propulsion_Booster.description>
   <DMSE_Payload_Cluster.label>集束子彈藥</DMSE_Payload_Cluster.label>
-  <DMSE_Payload_Cluster.description>釋放子彈藥，在落點周圍造成第二波爆炸。</DMSE_Payload_Cluster.description>
+  <DMSE_Payload_Cluster.description>在目標上空開啟，放出一團雙用途子炸彈，在落點周圍逐一落下引爆。子炸彈能打穿薄屋頂，但會被厚岩頂擋下。</DMSE_Payload_Cluster.description>
   <DMSE_Payload_EMP.label>EMP 子彈藥</DMSE_Payload_EMP.label>
   <DMSE_Payload_EMP.description>在落點周圍釋放第二波電磁脈衝，能夠癱瘓電子設備。</DMSE_Payload_EMP.description>
   <DMSE_Light_Warhead_HE.label>輕型高爆彈頭</DMSE_Light_Warhead_HE.label>
@@ -54,9 +54,11 @@
   <DMSE_Ballistic_Payload_None.label>無酬載</DMSE_Ballistic_Payload_None.label>
   <DMSE_Ballistic_Payload_None.description>沒有二次裝藥，全靠彈頭本身。</DMSE_Ballistic_Payload_None.description>
   <DMSE_Ballistic_Payload_Cluster.label>集束酬載</DMSE_Ballistic_Payload_Cluster.label>
-  <DMSE_Ballistic_Payload_Cluster.description>把子彈藥灑向大範圍，以集中的爆炸威力換取覆蓋面積。</DMSE_Ballistic_Payload_Cluster.description>
+  <DMSE_Ballistic_Payload_Cluster.description>在目標高空開啟的撒布器，放出數十枚雙用途子炸彈。每枚各自落下、在著地處引爆，覆蓋大片區域。子炸彈能打穿薄屋頂，但會被厚岩頂擋下。</DMSE_Ballistic_Payload_Cluster.description>
   <DMSE_Ballistic_Payload_Antiparticle.label>反粒子酬載</DMSE_Ballistic_Payload_Antiparticle.label>
-  <DMSE_Ballistic_Payload_Antiparticle.description>二次釋放的反粒子爆發，幾乎摧毀範圍內的一切。是威力最大的酬載。</DMSE_Ballistic_Payload_Antiparticle.description>
+  <DMSE_Ballistic_Payload_Antiparticle.description>作為二次裝藥攜帶的一整枚反物質彈頭。命中時釋放與原版彈頭相同的巨大反物質爆炸，並在目標周圍引發火災。\n\n必須以一枚真正的反物質彈頭製作。</DMSE_Ballistic_Payload_Antiparticle.description>
+  <DMSE_Ballistic_Payload_Nuclear.label>核彈酬載</DMSE_Ballistic_Payload_Nuclear.label>
+  <DMSE_Ballistic_Payload_Nuclear.description>一枚裂變—聚變裝置。引爆時先是熱閃光，燒傷所有位於露天且在視線內的人並點燃地面；同時釋放瞬發輻射毒害活體組織，屋頂能減半，厚岩頂能完全擋住。接著是火球、電磁脈衝、衝擊波與隨之而來的火風暴。\n\n目標地圖會籠罩在放射性落塵與電磁停擺之下，煙塵還可能帶來核冬天。</DMSE_Ballistic_Payload_Nuclear.description>
   <DMSE_AdvLight_Warhead_HEAT.label>串聯成型裝藥彈頭</DMSE_AdvLight_Warhead_HEAT.label>
   <DMSE_AdvLight_Warhead_HEAT.description>一枚串聯聚能彈頭。前置的小裝藥先破除反應裝甲，主裝藥再把傷害送進目標內部。爆炸範圍小，但傷害集中。</DMSE_AdvLight_Warhead_HEAT.description>
   <DMSE_AdvLight_Warhead_BlastFrag.label>破片殺傷彈頭</DMSE_AdvLight_Warhead_BlastFrag.label>
@@ -92,11 +94,11 @@
   <DMSE_AdvCruise_Propulsion_Booster.label>固態火箭助推器</DMSE_AdvCruise_Propulsion_Booster.label>
   <DMSE_AdvCruise_Propulsion_Booster.description>一具把導彈推到高速後燒盡的固態火箭助推器。速度極快、也極容易被發現，而且它的重量會縮短導彈射程。</DMSE_AdvCruise_Propulsion_Booster.description>
   <DMSE_AdvCruise_Payload_Submunition.label>子彈藥投放器</DMSE_AdvCruise_Payload_Submunition.label>
-  <DMSE_AdvCruise_Payload_Submunition.description>一具在目標上空開啟的子母彈撒布器，把小型子彈灑向整片區域來進行有效的面殺傷攻擊。</DMSE_AdvCruise_Payload_Submunition.description>
+  <DMSE_AdvCruise_Payload_Submunition.description>在目標上空開啟的撒布器，連續放出雙用途子炸彈。每枚各自落下引爆，覆蓋整片區域。子炸彈能打穿薄屋頂，但會被厚岩頂擋下。</DMSE_AdvCruise_Payload_Submunition.description>
   <DMSE_AdvCruise_Payload_Graphite.label>石墨纖維酬載</DMSE_AdvCruise_Payload_Graphite.label>
   <DMSE_AdvCruise_Payload_Graphite.description>一種空爆石墨纖維酬載，透過接觸短路來讓大範圍的通電建築與機械體發生癱瘓。</DMSE_AdvCruise_Payload_Graphite.description>
   <DMSE_AdvBallistic_Warhead_LowYield.label>低當量彈頭</DMSE_AdvBallistic_Warhead_LowYield.label>
-  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚縮小成戰術用途的戰略彈頭。</DMSE_AdvBallistic_Warhead_LowYield.description>
+  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚縮小成戰術用途的戰略級彈頭。小型火球之後，衝擊波會夷平周圍區域，短暫的延燒再把它點燃。這是純爆炸裝藥，沒有輻射，也沒有落塵。</DMSE_AdvBallistic_Warhead_LowYield.description>
   <DMSE_AdvBallistic_Guidance_Stellar.label>星光慣性導引</DMSE_AdvBallistic_Guidance_Stellar.label>
   <DMSE_AdvBallistic_Guidance_Stellar.description>飛行途中以觀星修正的慣性導引，幾乎沒有落點散布。但沒有末端尋標器，目標一旦移動仍會落空。落點散布在目標地圖中央附近，不會鎖定建築或生物。</DMSE_AdvBallistic_Guidance_Stellar.description>
   <DMSE_AdvBallistic_Payload_Penaids.label>突防誘餌</DMSE_AdvBallistic_Payload_Penaids.label>

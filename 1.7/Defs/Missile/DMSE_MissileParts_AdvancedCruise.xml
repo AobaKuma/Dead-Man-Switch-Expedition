@@ -202,18 +202,23 @@
     <payloadEffect Class="Fortified.PayloadEffect_None" />
   </Fortified.MissilePartDef>
 
+  <!-- 子母彈撒佈器：實體子彈藥（DMSE_Bullet_ClusterBomblet）10 + 2N 枚（N=6 → 22），撒佈半徑 8 格。
+       2026-11-30 前是 PayloadEffect_Cluster 固定 6 個子爆炸。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_AdvCruise_Payload_Submunition</defName>
     <label>submunition dispenser</label>
     <designWord>Cluster</designWord>
-    <description>A dispenser that opens over the target and scatters small bomblets across the whole area for an effective area attack.</description>
+    <description>A dispenser that opens over the target and releases a stream of dual-purpose bomblets. Each one falls and detonates on its own, covering the whole area. Bomblets punch through thin roofs but are stopped by thick rock.</description>
     <category>Payload</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_AdvancedCruise</li>
     </compatibleBodies>
-    <payloadEffect Class="Fortified.PayloadEffect_Cluster">
-      <subDamageAmount>90</subDamageAmount>
-      <countOverride>6</countOverride>
+    <payloadEffect Class="Fortified.PayloadEffect_ClusterBomblets">
+      <projectile>DMSE_Bullet_ClusterBomblet</projectile>
+      <clusterBurstCount>10</clusterBurstCount>
+      <countPerCapacity>2</countPerCapacity>
+      <forceMissingRange>8</forceMissingRange>
+      <maxCount>30</maxCount>
     </payloadEffect>
     <costList>
       <Steel>40</Steel>
