@@ -40,7 +40,7 @@
   <DMSE_Light_Payload_ToxicGas.label>毒气酬载</DMSE_Light_Payload_ToxicGas.label>
   <DMSE_Light_Payload_ToxicGas.description>在触地引爆后释放一团有毒气体。</DMSE_Light_Payload_ToxicGas.description>
   <DMSE_Ballistic_Warhead_Thermonuclear.label>热核弹头</DMSE_Ballistic_Warhead_Thermonuclear.label>
-  <DMSE_Ballistic_Warhead_Thermonuclear.description>一枚热核弹头。没有任何特殊效果。</DMSE_Ballistic_Warhead_Thermonuclear.description>
+  <DMSE_Ballistic_Warhead_Thermonuclear.description>一枚全当量热核弹头。巨大的火球之后，冲击波会夷平大范围内的一切，延烧再把废墟点燃，最后留下一个大型弹坑。它只追求爆炸威力，没有辐射，也没有落尘。</DMSE_Ballistic_Warhead_Thermonuclear.description>
   <DMSE_Ballistic_Warhead_Airburst.label>空爆弹头</DMSE_Ballistic_Warhead_Airburst.label>
   <DMSE_Ballistic_Warhead_Airburst.description>在目标上空引爆、把破片洒向大范围的弹头。装配在防空拦截弹上时，能够一次对多个拦截目标生效。</DMSE_Ballistic_Warhead_Airburst.description>
   <DMSE_Ballistic_Warhead_ClusterBomblet.label>子母弹弹头</DMSE_Ballistic_Warhead_ClusterBomblet.label>
@@ -55,8 +55,8 @@
   <DMSE_Ballistic_Payload_None.description>没有二次装药，全靠弹头本身。</DMSE_Ballistic_Payload_None.description>
   <DMSE_Ballistic_Payload_Cluster.label>集束酬载</DMSE_Ballistic_Payload_Cluster.label>
   <DMSE_Ballistic_Payload_Cluster.description>在目标高空开启的撒布器，放出数十枚双用途子炸弹。每枚各自落下、在着地处引爆，覆盖大片区域。子炸弹能打穿薄屋顶，但会被厚岩顶挡下。</DMSE_Ballistic_Payload_Cluster.description>
-  <DMSE_Ballistic_Payload_Antiparticle.label>反粒子酬载</DMSE_Ballistic_Payload_Antiparticle.label>
-  <DMSE_Ballistic_Payload_Antiparticle.description>作为二次装药携带的一整枚反物质弹头。命中时释放与原版弹头相同的巨大反物质爆炸，并在目标周围引发火灾。\n\n必须以一枚真正的反物质弹头制作。</DMSE_Ballistic_Payload_Antiparticle.description>
+  <DMSE_Ballistic_Payload_Antigrain.label>反粒子酬载</DMSE_Ballistic_Payload_Antigrain.label>
+  <DMSE_Ballistic_Payload_Antigrain.description>作为二次装药携带的一整枚反物质弹头。命中时释放与原版弹头相同的巨大反物质爆炸，并在目标周围引发火灾。\n\n必须以一枚真正的反物质弹头制作。</DMSE_Ballistic_Payload_Antigrain.description>
   <DMSE_Ballistic_Payload_Nuclear.label>核弹酬载</DMSE_Ballistic_Payload_Nuclear.label>
   <DMSE_Ballistic_Payload_Nuclear.description>一枚裂变—聚变装置。引爆时先是热闪光，烧伤所有位于露天且在视线内的人并点燃地面；同时释放瞬发辐射毒害活体组织，屋顶能减半，厚岩顶能完全挡住。接着是火球、电磁脉冲、冲击波与随之而来的火风暴。\n\n目标地图会笼罩在放射性落尘与电磁停摆之下，烟尘还可能带来核冬天。</DMSE_Ballistic_Payload_Nuclear.description>
   <DMSE_AdvLight_Warhead_HEAT.label>串联成型装药弹头</DMSE_AdvLight_Warhead_HEAT.label>
@@ -98,7 +98,7 @@
   <DMSE_AdvCruise_Payload_Graphite.label>石墨纤维酬载</DMSE_AdvCruise_Payload_Graphite.label>
   <DMSE_AdvCruise_Payload_Graphite.description>一种空爆石墨纤维酬载，通过接触短路让大范围内的通电建筑与机械体瘫痪。</DMSE_AdvCruise_Payload_Graphite.description>
   <DMSE_AdvBallistic_Warhead_LowYield.label>低当量弹头</DMSE_AdvBallistic_Warhead_LowYield.label>
-  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚缩小成战术用途的战略级弹头。小型火球之后，冲击波会夷平周围区域，短暂的延烧再把它点燃。这是纯爆炸装药，没有辐射，也没有落尘。</DMSE_AdvBallistic_Warhead_LowYield.description>
+  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚缩小成战术用途的战略级弹头。小型火球之后，冲击波会夷平周围区域，短暂的延烧再把它点燃。没有辐射落尘。</DMSE_AdvBallistic_Warhead_LowYield.description>
   <DMSE_AdvBallistic_Guidance_Stellar.label>星光惯性导引</DMSE_AdvBallistic_Guidance_Stellar.label>
   <DMSE_AdvBallistic_Guidance_Stellar.description>飞行途中以观星修正的惯性制导，几乎没有落点散布。但没有末端导引头，目标一旦移动仍会落空。落点散布在目标地图中央附近，不会锁定建筑或生物。</DMSE_AdvBallistic_Guidance_Stellar.description>
   <DMSE_AdvBallistic_Payload_Penaids.label>突防诱饵</DMSE_AdvBallistic_Payload_Penaids.label>

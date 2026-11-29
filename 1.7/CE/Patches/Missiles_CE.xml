@@ -278,7 +278,7 @@
 
 			<!-- 核彈與反粒子酬載：分段爆炸半徑很大，彈片數壓低，避免一次生成上千枚投射物。 -->
 			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_Ballistic_Payload_Nuclear" or defName="DMSE_Ballistic_Payload_Antiparticle"]</xpath>
+				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_Ballistic_Payload_Nuclear" or defName="DMSE_Ballistic_Payload_Antigrain"]</xpath>
 				<value>
 					<li Class="FortifiedCE.ModExtension_CEExplosion">
 						<fragmentScale>0.25</fragmentScale>

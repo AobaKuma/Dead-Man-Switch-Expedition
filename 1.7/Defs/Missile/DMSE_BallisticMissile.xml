@@ -14,17 +14,51 @@
 
   <!-- == Warhead == -->
 
-  <!-- 熱核彈頭：超大爆炸，無特殊效果（純粹毀傷力）。 -->
+  <!-- 熱核彈頭：純爆炸、無輻射無落塵（2026-11-30 起 Fortified.WarheadEffect_StagedDetonation；核效果在核彈酬載）。
+       主彈體爆炸（先進 9+5 = 14 格、240+200 = 440 點；老式 11 格、350 點）當作火球，
+       之後 20 tick 衝擊波（20.9 格、60 點）、60 tick 延燒（15.9 格火焰、30% 起火）、大型彈坑。
+       分段半徑以 N/9 縮放：先進彈道 1 倍，老式彈道（N=5）約 0.56 倍。不在 NPC 部件清單裡。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_Ballistic_Warhead_Thermonuclear</defName>
     <label>thermonuclear warhead</label>
     <designWord>Thermonuclear</designWord>
-    <description>A thermonuclear warhead. It has no special effects.</description>
+    <description>A full-yield thermonuclear warhead. A huge fireball is followed by a blast wave that levels everything for a wide radius and an afterburn that sets the ruins alight, leaving a large crater. It is tuned for blast alone, with no radiation and no fallout.</description>
     <category>Warhead</category>
     <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
     <explosionRadiusOffset>5</explosionRadiusOffset>
     <damageAmountOffset>200</damageAmountOffset>
     <damageDefOverride>Bomb</damageDefOverride>
+    <warheadEffect Class="Fortified.WarheadEffect_StagedDetonation">
+      <referenceCapacity>9</referenceCapacity>
+      <explosionEffect>GiantExplosion</explosionEffect>
+      <craterDef>CraterLarge</craterDef>
+      <flashIntensity>1</flashIntensity>
+      <stages>
+        <li>
+          <!-- 衝擊波 -->
+          <countdown>20</countdown>
+          <radius>20.9</radius>
+          <damamgeDef>Bomb</damamgeDef>
+          <amount>60</amount>
+          <armorPenetration>0.5</armorPenetration>
+          <damageFalloff>true</damageFalloff>
+          <postExplosionSpawnThingDef>Filth_RubbleRock</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.12</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+        <li>
+          <!-- 延燒 -->
+          <countdown>60</countdown>
+          <radius>15.9</radius>
+          <damamgeDef>Flame</damamgeDef>
+          <amount>12</amount>
+          <chanceToStartFire>0.3</chanceToStartFire>
+          <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+          <postExplosionSpawnChance>0.2</postExplosionSpawnChance>
+          <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+        </li>
+      </stages>
+    </warheadEffect>
     <costList>
       <Steel>80</Steel>
       <Chemfuel>100</Chemfuel>
@@ -202,7 +236,7 @@
        14.9 格 BombSuper（預設 550 點、有衰減、22% 起火）、GiantExplosion、Explosion_GiantBomb、中型彈坑。半徑固定、不隨 N 縮放；
        不穿透厚岩頂（原版砲彈同樣會被厚岩頂擋下）。2026-11-30 前是單純的 N 半徑汽化爆炸。 -->
   <Fortified.MissilePartDef>
-    <defName>DMSE_Ballistic_Payload_Antiparticle</defName>
+    <defName>DMSE_Ballistic_Payload_Antigrain</defName>
     <label>antiparticle payload</label>
     <designWord>Antiparticle</designWord>
     <description>A full antigrain warhead carried as a secondary charge. On impact it releases the same huge antimatter explosion as the original warhead and starts fires around the target.\n\nIt has to be built around a real antigrain warhead.</description>

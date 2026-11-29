@@ -75,10 +75,10 @@ MIRRORED_DEFS = [
     'DMSE_MissileBody_LegacyBallistic', 'DMSE_Launch_LegacyBallistic', 'DMSE_Incoming_LegacyBallisticMissile',
     'DMSE_Namer_LegacyBallistic', 'DMSE_NamerPack_LegacyBallistic',
     'DMSE_LegacyBallistic_Warhead_Amatol', 'DMSE_LegacyBallistic_Warhead_Trialen',
-    # tower platform defaults and V2's launch FX
+    # tower platform defaults and V2's launch FX (Minuteman / advanced ballistic stays DMSE-only since 2026-11-30;
+    # the tower's default skyfallers are pointed at V2 by Fortification - Ballistic's Standalone patch)
     'DMSE_VerticalLauncherBase', 'DMSE_WorldObject_BallisticMissile',
-    'DMSE_Launch_AdvancedBallistic', 'DMSE_Incoming_AdvancedBallisticMissile',
-    'DMSE_LaunchFx_SiloColdLaunch', 'DMSE_LaunchFx_LiquidBallistic',
+    'DMSE_LaunchFx_LiquidBallistic',
     # shared ballistic parts V2 can use without DMSE research (gated ones stay DMSE-only)
     'DMSE_Ballistic_Guidance_Inertial', 'DMSE_Ballistic_Payload_None', 'DMSE_Ballistic_Payload_Cluster',
     'DMSE_Ballistic_Payload_BunkerBuster', 'DMSE_Ballistic_Warhead_Airburst', 'DMSE_Ballistic_Warhead_TungstenPenetrator',

@@ -32,7 +32,7 @@
   <DMSE_Light_Guidance_IR.label>熱訊號導引頭</DMSE_Light_Guidance_IR.label>
   <DMSE_Light_Guidance_IR.description>一種追蹤熱源的被動紅外線尋標器。若有室內房間比室外熱至少 15°C，會鎖定其中最熱的一間；沒有任何有效目標時會按照慣性墜落。</DMSE_Light_Guidance_IR.description>
   <DMSE_Light_Guidance_AntiRadiation.label>反輻射導引頭</DMSE_Light_Guidance_AntiRadiation.label>
-  <DMSE_Light_Guidance_AntiRadiation.description>一種追蹤雷達電波的尋標器。會鎖定目標地圖上功率最大、且正在開機的敵方雷達；沒有任何有效目標時會按照慣性墜落。</DMSE_Light_Guidance_AntiRadiation.description>
+  <DMSE_Light_Guidance_AntiRadiation.description>一種追蹤雷達電波的尋標器。會鎖定目標地圖上功率最大的運行雷達；沒有任何有效目標時會按照慣性墜落。</DMSE_Light_Guidance_AntiRadiation.description>
   <DMSE_Light_Payload_HighExplosive.label>高爆酬載</DMSE_Light_Payload_HighExplosive.label>
   <DMSE_Light_Payload_HighExplosive.description>在彈頭之後引爆的第二道高爆裝藥，能擴大傷害半徑。</DMSE_Light_Payload_HighExplosive.description>
   <DMSE_Light_Payload_Decoy.label>誘餌酬載</DMSE_Light_Payload_Decoy.label>
@@ -40,13 +40,13 @@
   <DMSE_Light_Payload_ToxicGas.label>毒氣酬載</DMSE_Light_Payload_ToxicGas.label>
   <DMSE_Light_Payload_ToxicGas.description>在觸地引爆後釋放一團有毒氣體。</DMSE_Light_Payload_ToxicGas.description>
   <DMSE_Ballistic_Warhead_Thermonuclear.label>熱核彈頭</DMSE_Ballistic_Warhead_Thermonuclear.label>
-  <DMSE_Ballistic_Warhead_Thermonuclear.description>一枚熱核彈頭。沒有任何特殊效果。</DMSE_Ballistic_Warhead_Thermonuclear.description>
+  <DMSE_Ballistic_Warhead_Thermonuclear.description>一枚全當量熱核彈頭。巨大的核火球之後，高溫衝擊波會夷平大範圍內的一切再延燒點燃剩下的東西，最後留下一個大型彈坑。其輻射可在短時間內衰減到不被注意的程度。</DMSE_Ballistic_Warhead_Thermonuclear.description>
   <DMSE_Ballistic_Warhead_Airburst.label>空爆彈頭</DMSE_Ballistic_Warhead_Airburst.label>
   <DMSE_Ballistic_Warhead_Airburst.description>在目標上空引爆、把破片灑向大範圍的彈頭。裝配在防空攔截彈時，能夠一次對多枚攔截目標生效。</DMSE_Ballistic_Warhead_Airburst.description>
   <DMSE_Ballistic_Warhead_ClusterBomblet.label>子母彈彈頭</DMSE_Ballistic_Warhead_ClusterBomblet.label>
   <DMSE_Ballistic_Warhead_ClusterBomblet.description>灑出大量小型破片子彈的彈頭。每枚子彈各自落下將爆炸散佈到整片區域。</DMSE_Ballistic_Warhead_ClusterBomblet.description>
   <DMSE_Ballistic_Warhead_TungstenPenetrator.label>鎢合金穿透彈頭</DMSE_Ballistic_Warhead_TungstenPenetrator.label>
-  <DMSE_Ballistic_Warhead_TungstenPenetrator.description>一根高密度鎢棒，能夠貫穿厚岩頂後引爆，非常適合對付地下掩體工事。</DMSE_Ballistic_Warhead_TungstenPenetrator.description>
+  <DMSE_Ballistic_Warhead_TungstenPenetrator.description>一根高密度鎢棒，能夠在貫穿厚岩頂後引爆，非常適合對付地下掩體工事。</DMSE_Ballistic_Warhead_TungstenPenetrator.description>
   <DMSE_Ballistic_Guidance_Inertial.label>慣性導引</DMSE_Ballistic_Guidance_Inertial.label>
   <DMSE_Ballistic_Guidance_Inertial.description>基本的慣性導引，基本上就是只能確保導彈能夠落在這片區域內。落點會散布在目標地圖中央附近。</DMSE_Ballistic_Guidance_Inertial.description>
   <DMSE_Ballistic_Guidance_FireControl.label>火控導引</DMSE_Ballistic_Guidance_FireControl.label>
@@ -55,10 +55,10 @@
   <DMSE_Ballistic_Payload_None.description>沒有二次裝藥，全靠彈頭本身。</DMSE_Ballistic_Payload_None.description>
   <DMSE_Ballistic_Payload_Cluster.label>集束酬載</DMSE_Ballistic_Payload_Cluster.label>
   <DMSE_Ballistic_Payload_Cluster.description>在目標高空開啟的撒布器，放出數十枚雙用途子炸彈。每枚各自落下、在著地處引爆，覆蓋大片區域。子炸彈能打穿薄屋頂，但會被厚岩頂擋下。</DMSE_Ballistic_Payload_Cluster.description>
-  <DMSE_Ballistic_Payload_Antiparticle.label>反粒子酬載</DMSE_Ballistic_Payload_Antiparticle.label>
-  <DMSE_Ballistic_Payload_Antiparticle.description>作為二次裝藥攜帶的一整枚反物質彈頭。命中時釋放與原版彈頭相同的巨大反物質爆炸，並在目標周圍引發火災。\n\n必須以一枚真正的反物質彈頭製作。</DMSE_Ballistic_Payload_Antiparticle.description>
+  <DMSE_Ballistic_Payload_Antigrain.label>反粒子酬載</DMSE_Ballistic_Payload_Antigrain.label>
+  <DMSE_Ballistic_Payload_Antigrain.description>作為二次裝藥攜帶的一整枚反粒子彈頭。命中時釋放巨大的反粒子爆炸，並在目標周圍引發火災。</DMSE_Ballistic_Payload_Antigrain.description>
   <DMSE_Ballistic_Payload_Nuclear.label>核彈酬載</DMSE_Ballistic_Payload_Nuclear.label>
-  <DMSE_Ballistic_Payload_Nuclear.description>一枚裂變—聚變裝置。引爆時先是熱閃光，燒傷所有位於露天且在視線內的人並點燃地面；同時釋放瞬發輻射毒害活體組織，屋頂能減半，厚岩頂能完全擋住。接著是火球、電磁脈衝、衝擊波與隨之而來的火風暴。\n\n目標地圖會籠罩在放射性落塵與電磁停擺之下，煙塵還可能帶來核冬天。</DMSE_Ballistic_Payload_Nuclear.description>
+  <DMSE_Ballistic_Payload_Nuclear.description>一枚裂變—聚變裝置。引爆時先是熱閃光，燒傷所有位於露天且在視線內的人並點燃地面；同時釋放瞬發輻射毒害活體組織。接著是核火球、電磁脈衝與隨之而來的高溫衝擊波。\n\n目標地圖會籠罩在放射性落塵與電磁停擺之下，煙塵還可能帶來核冬天。</DMSE_Ballistic_Payload_Nuclear.description>
   <DMSE_AdvLight_Warhead_HEAT.label>串聯成型裝藥彈頭</DMSE_AdvLight_Warhead_HEAT.label>
   <DMSE_AdvLight_Warhead_HEAT.description>一枚串聯聚能彈頭。前置的小裝藥先破除反應裝甲，主裝藥再把傷害送進目標內部。爆炸範圍小，但傷害集中。</DMSE_AdvLight_Warhead_HEAT.description>
   <DMSE_AdvLight_Warhead_BlastFrag.label>破片殺傷彈頭</DMSE_AdvLight_Warhead_BlastFrag.label>
@@ -98,13 +98,13 @@
   <DMSE_AdvCruise_Payload_Graphite.label>石墨纖維酬載</DMSE_AdvCruise_Payload_Graphite.label>
   <DMSE_AdvCruise_Payload_Graphite.description>一種空爆石墨纖維酬載，透過接觸短路來讓大範圍的通電建築與機械體發生癱瘓。</DMSE_AdvCruise_Payload_Graphite.description>
   <DMSE_AdvBallistic_Warhead_LowYield.label>低當量彈頭</DMSE_AdvBallistic_Warhead_LowYield.label>
-  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚縮小成戰術用途的戰略級彈頭。小型火球之後，衝擊波會夷平周圍區域，短暫的延燒再把它點燃。這是純爆炸裝藥，沒有輻射，也沒有落塵。</DMSE_AdvBallistic_Warhead_LowYield.description>
+  <DMSE_AdvBallistic_Warhead_LowYield.description>一枚縮小成戰術用途的核彈頭。在核火球產生之後，高溫衝擊波會夷平周圍區域，短暫的延燒再把它點燃。輻射落塵幾乎可以忽略不計。</DMSE_AdvBallistic_Warhead_LowYield.description>
   <DMSE_AdvBallistic_Guidance_Stellar.label>星光慣性導引</DMSE_AdvBallistic_Guidance_Stellar.label>
   <DMSE_AdvBallistic_Guidance_Stellar.description>飛行途中以觀星修正的慣性導引，幾乎沒有落點散布。但沒有末端尋標器，目標一旦移動仍會落空。落點散布在目標地圖中央附近，不會鎖定建築或生物。</DMSE_AdvBallistic_Guidance_Stellar.description>
   <DMSE_AdvBallistic_Payload_Penaids.label>突防誘餌</DMSE_AdvBallistic_Payload_Penaids.label>
   <DMSE_AdvBallistic_Payload_Penaids.description>隨彈頭一起釋放的箔條、雷達誘餌與匿蹤罩。導彈在來襲途中看起來小得多，敵方雷達發現得更晚，反應時間也更短。</DMSE_AdvBallistic_Payload_Penaids.description>
   <DMSE_AdvBallistic_Payload_MIRV.label>多彈頭重返載具</DMSE_AdvBallistic_Payload_MIRV.label>
-  <DMSE_AdvBallistic_Payload_MIRV.description>在飛行途中釋放三枚獨立重返載具的彈頭匯流排。每枚都帶著導彈的戰鬥部與導引，沿自己的航跡飛行，必須逐一擊落，敵方每枚彈頭都要用掉一條火控通道與一枚攔截彈。三枚全部打擊同一目標。\n\n在釋放前擊落匯流排，所有彈頭會一次全毀。</DMSE_AdvBallistic_Payload_MIRV.description>
+  <DMSE_AdvBallistic_Payload_MIRV.description>在飛行途中釋放三枚獨立重返載具的彈頭匯流排。每枚都帶著戰鬥部與導引並沿著目標航跡飛行。\n\n在釋放前擊落匯流排，所有彈頭會一次全毀。</DMSE_AdvBallistic_Payload_MIRV.description>
   <DMSE_Guidance_AntiShip.label>反艦雷達導引頭</DMSE_Guidance_AntiShip.label>
   <DMSE_Guidance_AntiShip.description>一種專為移動目標設計的主動雷達尋標器，對付船艦與世界地圖上其他可移動的據點。修正航向的次數比一般尋標器多，但目標若移出剩餘射程，導彈仍會落空。</DMSE_Guidance_AntiShip.description>
 
@@ -116,7 +116,7 @@
   <DMSE_Ballistic_Payload_BunkerBuster.description>一種強化外殼、延時引信的穿透裝藥。能鑽穿厚岩頂後在內部引爆，摧毀附近的建築。\n\n沒有它或穿透彈頭時，擊中山體的導彈只會在岩石表面爆炸，尋標器也會忽略厚頂之下的目標。</DMSE_Ballistic_Payload_BunkerBuster.description>
   <!-- EN: MIRV with decoys -->
   <DMSE_AdvBallistic_Payload_MIRVDecoy.label>分導突防載具</DMSE_AdvBallistic_Payload_MIRVDecoy.label>
-  <DMSE_AdvBallistic_Payload_MIRVDecoy.description>彈頭匯流排以隨機順序放出兩枚重返載具與三枚重型誘餌。誘餌在雷達上和彈頭一模一樣，而且會一路落到目標。兩枚彈頭都帶著導彈的戰鬥部與導引，打擊同一目標。\n\n在釋放前擊落彈體將能夠阻止其釋放末端彈藥。</DMSE_AdvBallistic_Payload_MIRVDecoy.description>
+  <DMSE_AdvBallistic_Payload_MIRVDecoy.description>彈頭匯流排以隨機順序放出兩枚重返載具與三枚重型誘餌。誘餌在雷達上和彈頭一模一樣。兩枚彈頭都帶著導彈的戰鬥部與導引打擊同一目標。\n\n在釋放前擊落彈體將能夠阻止其釋放末端彈藥。</DMSE_AdvBallistic_Payload_MIRVDecoy.description>
   <!-- EN: decoy warheads -->
   <DMSE_AdvBallistic_Payload_Decoys.label>誘餌彈頭</DMSE_AdvBallistic_Payload_Decoys.label>
   <DMSE_AdvBallistic_Payload_Decoys.description>在導彈飛行中途放出四枚反射器誘餌與一枚假彈頭，在雷達上有近似導彈的外形與紅外特徵。輕型誘餌在重返大氣層時燒毀，而重型誘餌雖然會參與末端突防但沒有實際的殺傷性。</DMSE_AdvBallistic_Payload_Decoys.description>

@@ -3,7 +3,7 @@
   
   <!-- EN: Aerospace Applications -->
   <DMSE_Aerospace.label>航太應用</DMSE_Aerospace.label>
-  <DMSE_Aerospace.description>透過規模化生產鉭鎢合金與石墨烯，並研究這些特種材料在航太與微電子領域的應用。\n\n解鎖逆重船與軌道星艦使用的核熱推進引擎及軌道電子戰隱蔽設備。</DMSE_Aerospace.description>
+  <DMSE_Aerospace.description>透過規模化生產鉭鎢合金與石墨烯，並研究這些特種材料在航太與微電子領域的應用。\n\n解鎖重力船與軌道星艦使用的核熱推進引擎及軌道電子戰隱蔽設備。</DMSE_Aerospace.description>
   
   <!-- EN: Carbon synthesis -->
   <DMSE_Carbohydrate.label>碳合成</DMSE_Carbohydrate.label>
@@ -22,7 +22,6 @@
   <DMSE_VacuumMaterial.description>在真空環境的材料生產能夠有效的避免材料在化學反應中受到氮氣與氧氣等常見氣體的影響，透過在大氣層外的材料學研究，這對於應用像鉭鎢合金這樣會在大氣內環境的加工過程中受氧化影響的特殊材料而言具有非常大的價值。\n\n透過該研究能夠在真空環境下的箱型爐與燒結爐中生產鉭鎢合金。</DMSE_VacuumMaterial.description>
   
 
-
   <DMSE_LoiteringMunitions.label>基礎導彈工程</DMSE_LoiteringMunitions.label>
   <DMSE_LoiteringMunitions.description>超視距戰鬥的雛型，解鎖人類最早使用的老式巡飛彈、彈道導彈，以及配套使用的發射軌、塔式發射架、導彈儲存架等。輕型導彈的基礎高爆載荷也由此解鎖。多個導彈發射平台能夠密集發射來實現飽和打擊，但需要使用打擊規劃桌來解算發射時機與彈道軌跡。\n\n是的，計算員至少要接受過國中基本教育才可能具備彈道導彈發射軌跡的計算能力。</DMSE_LoiteringMunitions.description>
 
@@ -30,7 +29,7 @@
   <DMSE_Ballistics.description>解鎖先進彈道導彈及其配套部件。這種導彈能夠橫跨整片大陸來實施超遠距離打擊，但通常當各大勢力守中都有著這樣的超級武器來保證催毀對方時，也代表他們大概在跟艦隊尋求或自行探索對應的反制技術了。</DMSE_Ballistics.description>
 
   <DMSE_IntegratedCircuits.label>進階導彈工程</DMSE_IntegratedCircuits.label>
-  <DMSE_IntegratedCircuits.description>解鎖以真空管與電晶體元件控制的輕型及戰術導彈、核心精準導引、導彈發射系統、打擊指揮中心，以及 Scorer 巡航導彈系統。紅外線、雷射、主動雷達、毫米波、電磁訊號與反艦尋標器，巡航導彈載荷和干擾裝置則分別由雷達、火控、整合防空、戰略及反艦科技解鎖。自主尋標彈不佔用火控通道；指令制導與半主動導引彈需要外部支援。</DMSE_IntegratedCircuits.description>
+  <DMSE_IntegratedCircuits.description>解鎖以真空管與電晶體元件控制的輕型及戰術導彈、導彈發射系統、打擊指揮中心，以及巡航導彈發射系統。紅外線、雷射、主動雷達、毫米波、電磁訊號與反艦尋標器。</DMSE_IntegratedCircuits.description>
  
   <DMSE_StrategicSystems.label>先進導彈工程</DMSE_StrategicSystems.label>
   <DMSE_StrategicSystems.description>解鎖戰略發射井、垂直發射系統、先進巡航導彈及其地形比對與雙向資料鏈導引，並解鎖子彈藥與反碉堡載荷、高超音速反艦武器、主動防空攔截彈及熱核彈頭。</DMSE_StrategicSystems.description>
@@ -42,16 +41,16 @@
   <DMSE_FireControlNetwork.description>解鎖具備多目標鎖定能力的半自動火控雷達、多通道防空發射器、更先進的防空攔截彈、雷射標定器與尋標器，以及能破壞敵方火控鎖定的導彈箔條載荷。搜索雷達負責發現與追蹤；火控雷達負責鎖定並支援需要外部導引的攔截彈。</DMSE_FireControlNetwork.description>
 
   <DMSE_IntegratedAirDefense.label>相控陣</DMSE_IntegratedAirDefense.label>
-  <DMSE_IntegratedAirDefense.description>解鎖相控陣與高容量整合防空系統，並開放紅外線影像及電磁訊號尋標器、石墨纖維電網攻擊載荷。相控陣由電腦控制複雜天線陣列，精準調度數千個發射機與接收機，無須轉動天線便能同時完成多種雷達工作；性能超越一整個世代，但需要大量 TR 組件與可觀電力。</DMSE_IntegratedAirDefense.description>
+  <DMSE_IntegratedAirDefense.description>解鎖相控陣與高容量整合防空系統，並開放紅外線影像及電磁訊號尋標器。相控陣由電腦控制精準調度數千個發射機與接收機形成複雜的天線陣列，無須轉動天線便能同時完成多種雷達工作；性能優越但需要大量的TR組件與可觀的電力消耗。</DMSE_IntegratedAirDefense.description>
 
   <DMSE_AntishipMissiles.label>反艦導彈</DMSE_AntishipMissiles.label>
-  <DMSE_AntishipMissiles.description>解鎖反艦巡飛彈與追蹤世界地圖移動目標的反艦主動雷達尋標器。這類導彈能在鎖定目標後有限次修正彈道，命中移動中的非固定目標，特別是海上移動的導彈發射平台與戰略潛艇。超音速反艦導彈另需進階導彈工程，先進反艦巡航導彈另需進階導彈工程與相控陣，高超音速反艦導彈另需先進導彈工程。</DMSE_AntishipMissiles.description>
+  <DMSE_AntishipMissiles.description>解鎖反艦巡飛彈與追蹤世界地圖移動目標的反艦主動雷達尋標器。這類導彈能在鎖定目標後有限次修正彈道，命中移動中的非固定目標，特別是海上移動的導彈發射平台與戰略潛艇。</DMSE_AntishipMissiles.description>
 
   <DMSE_ElectronicWarfare.label>電子戰</DMSE_ElectronicWarfare.label>
   <DMSE_ElectronicWarfare.description>解鎖戰情終端與長程預警雷達。戰情終端可設定交戰限制，並遙控全圖的雷達與干擾機；長程預警雷達以解析度和全部火控通道，換取 40 格的早期預警。</DMSE_ElectronicWarfare.description>
   <DMSE_ElectronicAttack.label>電子攻擊</DMSE_ElectronicAttack.label>
-  <DMSE_ElectronicAttack.description>解鎖電子干擾機。它能打掉世界地圖上 8 格紅圈內敵對導彈的導引頭，並壓制敵方雷達；代價是滿段 6000 瓦的耗電，以及所在地圖的通訊台停用。</DMSE_ElectronicAttack.description>
+  <DMSE_ElectronicAttack.description>解鎖電子干擾機。干擾機能夠在視距外影響敵對導彈的導引系統使其脫靶，並壓制敵方雷達的搜索及攔截能力；但啟用干擾機時會有極高的電力消耗並癱瘓所在地圖的對外通訊。</DMSE_ElectronicAttack.description>
   <!-- EN: multiple independent re-entry vehicles -->
   <DMSE_MIRV.label>分導式多彈頭</DMSE_MIRV.label>
-  <DMSE_MIRV.description>解鎖民兵三型級導彈的彈頭匯流排：一種在飛行途中放出三枚重返載具，另一種放出兩枚重返載具並混入重型誘餌。每枚彈頭都走自己的航跡、必須逐一擊落，但全部打擊同一目標。</DMSE_MIRV.description>
+  <DMSE_MIRV.description>解鎖民兵三型級導彈的多目標分導彈頭：能夠在返回軌道上分出多枚子彈及誘餌彈大幅提高突防能力。</DMSE_MIRV.description>
 </LanguageData>
