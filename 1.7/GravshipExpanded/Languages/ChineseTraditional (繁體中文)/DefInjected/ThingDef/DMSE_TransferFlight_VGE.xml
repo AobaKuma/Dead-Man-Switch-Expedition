@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <!-- 只在 Vanilla Gravship Expanded 啟用時載入：描述多一段「也可作為逆重船推進器」（與 Patch_VGE.xml 的英文描述對應）。 -->
+  <!-- 只在 Vanilla Gravship Expanded 啟用時載入（檔名必須與 1.7/Languages 的不同：同一模組內相對路徑相同的翻譯檔，只會載入優先順序較高的那一份，主檔會整份被蓋掉）：描述多一段「也可作為逆重船推進器」（與 Patch_VGE.xml 的英文描述對應）。 -->
   
   <!-- EN: see 1.6/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
   <DMSE_ChemicalTransferEngine.description>用於轉移飛行的化學燃料火箭引擎，只在出發與抵達時點火。噴口後方須保持淨空。\n\n也可作為逆重船推進器：連到重力引擎時會增加逆重船的航程。</DMSE_ChemicalTransferEngine.description>

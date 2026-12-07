@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <!-- 只在 Vanilla Gravship Expanded 啟用時載入：描述多一段「也可作為逆重船推進器」（與 Patch_VGE.xml 的英文描述對應）。 -->
+  <!-- 只在 Vanilla Gravship Expanded 啟用時載入（檔名必須與 1.7/Languages 的不同：同一模組內相對路徑相同的翻譯檔，只會載入優先順序較高的那一份，主檔會整份被蓋掉）：描述多一段「也可作為逆重船推進器」（與 Patch_VGE.xml 的英文描述對應）。 -->
   
   <!-- EN: A heavy nuclear-thermal rocket thruster that generates thrust by heating liquid hydrogen through nuclear Fusion. Its specific impulse is more than twice that of conventional chemical rockets. These high-thrust engines are commonly used on interstellar tugs to perform major orbital transfers for massive platforms. Because launch operation produces substantial radioactive contamination, this engine is designed for non-atmospheric use only.\n\nBefore the Tanaka-Johnson drive was introduced, humanity used this class of thruster to accelerate the first sublight ship to the Alpha Centauri system to 20% of light speed, and received the first selfie from outside the Solar System ten years later.\n\nTransfer engine: very high thrust and low fuel use, but it needs support from a working fusion reactor on the same ship (one reactor supports two thrusters). -->
   <DMSE_NuclearThruster.description>一種重型核熱火箭推進器，透過核分裂加熱液態氫來產生推力，其比衝是傳統化學火箭推進器的兩倍以上。這類大推力推進器經常用於星際拖船，使其能為質量龐大的軌道平台進行較大幅度的軌道轉移。由於起飛時會製造大量放射性污染，這類引擎被設計為無法在大氣環境內使用。\n\n在田中-約翰遜引擎問世以前，人類便是透過這種推進器將第一艘前往半人馬座星系的亞光速飛船加速到光速的20%，並在10年後傳回人類於太陽系外的第一張自拍照。\n\n轉移引擎：推力極大且燃耗低，但需要同一艘船上運作中的聚變反應爐支援（每座反應爐可支援兩具）。\n\n也可作為逆重船推進器：連到重力引擎時會大幅增加逆重船的航程，但燃料消耗增加50%。在逆重船上不需要聚變反應爐支援。</DMSE_NuclearThruster.description>
