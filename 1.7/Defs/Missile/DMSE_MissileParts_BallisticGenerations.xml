@@ -291,6 +291,12 @@
     <researchPrerequisites>
       <li>DMSE_LoiteringMunitions</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：燃燒彈頭：殉爆幾乎必定起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <chanceToStartFire>0.9</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
 </Defs>

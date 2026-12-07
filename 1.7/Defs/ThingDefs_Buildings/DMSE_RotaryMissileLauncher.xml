@@ -18,7 +18,7 @@
     <defName>DMSE_Building_RotaryMissileLauncher</defName>
     <label>SAM launcher</label>
     <!-- 中登：四聯裝防空導彈發射架，手動瞄準與發射，沒有自己的雷達、靠火控雷達指派目標。 -->
-    <description>A four-round surface-to-air launcher on a rotating base. It has no radar of its own, so a fire-control radar on this map must provide its target data.\n\nRequires an operator.</description>
+    <description>A four-round surface-to-air launcher on a rotating base. It has no radar of its own, so a fire-control radar on this map must provide its target data.\n\nRequires an operator. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <uiIconPath>Things/Building/QuadLauncher_icon</uiIconPath>
@@ -154,6 +154,15 @@
           <li>(0.5,0,1)</li>
         </ammoSlotOffsets>
         <ammoAltitudeOffset>0.005</ammoAltitudeOffset>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

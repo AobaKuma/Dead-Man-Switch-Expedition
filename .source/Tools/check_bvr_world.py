@@ -2,7 +2,7 @@
 """Validate the world-BVR content without starting RimWorld (Python standard library only).
 
 Since 2026-11 the air-defense framework (interceptor world objects, tuning, textures, keyed text) lives in
-FFF (Fortified-Framework, 1.7/Odyssey); DMSE only ships content that uses it (radars, NPC missile bases).
+FFF (Fortified-Framework, 1.7/Missiles and 1.7/Odyssey); DMSE only ships content that uses it (radars, NPC missile bases).
 This script therefore reads both mods.
 
 Usage: check_bvr_world.py [DMSE root] [FFF root]
@@ -31,12 +31,12 @@ if not (fff / 'About/About.xml').is_file():
     print(f'ERROR: FFF not found at {fff} (pass it as the second argument or set FFF_ROOT)')
     sys.exit(2)
 
-# Load folders for 1.7 with Odyssey active (CE folders excluded).
-def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
+# Load folders for 1.7 with Odyssey active (CE folders excluded), in FFF's LoadFolders order.
+def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Missiles/Defs', fff / '1.7/Odyssey/Defs']
 texture_dirs = [root / '1.7/Textures', fff / 'Textures', fff / '1.6/Textures', fff / '1.7/Textures',
-                fff / '1.7/Odyssey/Textures']
+                fff / '1.7/Missiles/Textures', fff / '1.7/Odyssey/Textures']
 source_dirs = [root / '.source/DMSE', fff / '_Sources/Fortified']
-fff_languages = fff / '1.7/Odyssey/Languages'
+fff_languages = [fff / '1.7/Missiles/Languages', fff / '1.7/Odyssey/Languages']
 
 errors = []
 def require(ok, message):
@@ -141,9 +141,9 @@ if base is not None:
 expected = None
 languages = ['English', 'ChineseTraditional (繁體中文)', 'ChineseSimplified (简体中文)']
 for language in languages:
-    folder = fff_languages / language
+    folders = [base / language for base in fff_languages]
     keys = {}
-    for path in sorted((folder / 'Keyed').glob('*.xml')):
+    for path in (p for folder in folders for p in sorted((folder / 'Keyed').glob('*.xml'))):
         for node in ET.parse(path).getroot():
             if node.tag in keys:
                 errors.append(f'{language}: duplicate key {node.tag}')
@@ -160,7 +160,7 @@ for language in languages:
                     f'{language}: mismatched format placeholders in {key}')
     if language != 'English':
         injected = set()
-        for path in (folder / 'DefInjected/WorldObjectDef').glob('*.xml'):
+        for path in (p for folder in folders for p in (folder / 'DefInjected/WorldObjectDef').glob('*.xml')):
             injected.update(node.tag for node in ET.parse(path).getroot())
         for name in world_objects:
             for field in ('label', 'description'):

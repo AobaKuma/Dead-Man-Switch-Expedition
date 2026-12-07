@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 只在 Vanilla Gravship Expanded 啟用時載入：星宇燃料彈頭與推進部（1.7/GravshipExpanded/Defs/Missile/DMSE_AstrofuelParts.xml）。
+       DMSE_Light_Warhead_Astrofuel 以 sharedTextFrom 借用 DMSE_Warhead_Astrofuel 的文字。 -->
+
+  <!-- EN: astrofire warhead -->
+  <DMSE_Warhead_Astrofuel.label>星火彈頭</DMSE_Warhead_Astrofuel.label>
+  <!-- EN: A fuel-air warhead filled with astrofuel. It bursts into a wide cloud of pink astrofire that keeps burning even in vacuum. It is deadly to people and anything flammable, but it does little to steel and stone structures. -->
+  <DMSE_Warhead_Astrofuel.description>一枚裝填星宇燃料的燃料空氣彈頭。引爆後噴出一大片粉紅色的星火，即使在真空中也會持續燃燒。對人員與可燃物極為致命，但對鋼鐵與石造結構效果有限。</DMSE_Warhead_Astrofuel.description>
+  <DMSE_Warhead_Astrofuel.designWord>星火</DMSE_Warhead_Astrofuel.designWord>
+
+  <!-- EN: astrofuel liquid motor -->
+  <DMSE_Propulsion_Astrofuel.label>星宇燃料液體發動機</DMSE_Propulsion_Astrofuel.label>
+  <!-- EN: A liquid-fuel rocket motor that burns refined astrofuel. It is faster and flies farther than a boosted solid motor. -->
+  <DMSE_Propulsion_Astrofuel.description>一具燃燒精煉星宇燃料的液體火箭發動機。比增推發動機更快，也飛得更遠。</DMSE_Propulsion_Astrofuel.description>
+  <DMSE_Propulsion_Astrofuel.designWord>星宇</DMSE_Propulsion_Astrofuel.designWord>
+
+  <!-- EN: astrofuel rocket sustainer -->
+  <DMSE_AdvCruise_Propulsion_Astrofuel.label>星宇燃料火箭續航發動機</DMSE_AdvCruise_Propulsion_Astrofuel.label>
+  <!-- EN: A throttleable liquid rocket that burns refined astrofuel for the whole flight. It is much faster than a turbofan and loses little range, but its hot plume is easy to spot. -->
+  <DMSE_AdvCruise_Propulsion_Astrofuel.description>一具全程燃燒精煉星宇燃料、可調節推力的液體火箭。比渦扇發動機快得多，射程也幾乎沒有損失，但熾熱的尾焰很容易被發現。</DMSE_AdvCruise_Propulsion_Astrofuel.description>
+  <DMSE_AdvCruise_Propulsion_Astrofuel.designWord>星宇</DMSE_AdvCruise_Propulsion_Astrofuel.designWord>
+</LanguageData>

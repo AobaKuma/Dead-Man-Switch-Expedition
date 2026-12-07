@@ -4,7 +4,7 @@
 
 歸檔：2026-11-20，實作完成後移入 `_archive/implemented/`；本檔仍為現行規格參考。
 
-實作狀態：P0–P8 實作（2026-10-12）；P3 之後未經完整遊戲內驗收，數值待實測。程式在 `.source/DMSE/CelestialTransfer/`（結構樁在 `Piles/`）。原始完整藍圖（含程式骨架、逐步驟對照原版、貼圖規格）在 `docs/_archive/`。
+實作狀態：P0–P8 實作（2026-10-12）；P3 之後未經完整遊戲內驗收，數值待實測。程式 2026-11-26 起在 FFF：`_Fortified-Framework/_Sources/Fortified/Aerospace/Transfer/`（結構樁在 `Aerospace/StructuralPiles/`，平台拆除在 `Transfer/Platform/`），框架 Def 在 FFF `1.7/Odyssey/`（只在有 Odyssey 時載入），defName 改為 `FFF_*`（如 `FFF_TransferShip`、`FFF_TransferFlightTuning`），翻譯鍵改為 `FFF.Transfer.*`。DMSE 只留 Hellfire 撞擊結局（`.source/DMSE/CelestialTransfer/Hellfire/`，經 `TransferFlightTuningDef.impactWorkerClass` 接上）與舊存檔類別（`Legacy/`）。2026-11-29 加入對接夾（`Transfer/Docking/CompDockingClamp.cs`，DMSE 建築 `DMSE_DockingClamp`）：夾住的原版逆重船隨轉移船一起飛，質量依底板格數計。原始完整藍圖（含程式骨架、逐步驟對照原版、貼圖規格）在 `docs/_archive/`。
 
 ## 1. 需求與核心決策
 
@@ -63,14 +63,14 @@ t_burn = clamp(burnHoursRef 3 × TWRref 1 / TWR, 1, 12) h
 t_coast= d × 2 h；t_total = 2×t_burn + t_coast
 ```
 
-試算（W = 4 × 樁數）：1 樁、化學 ×2、d 5 → 燃料 480、14 h；3 樁、熱核 ×1、d 10 → 756（化學 ×4 為 2160）；8 樁、熱核 ×3、d 20 → 3360（化學 ×11 為 9600）。燃料壓力讓大船走向熱核。常數全在 `DMSE_TransferFlightTuning`（另含 `exhaustDamageIntervalTicks`、`footprintCacheTicks`、撞擊門檻、安全期參數）。
+試算（W = 4 × 樁數）：1 樁、化學 ×2、d 5 → 燃料 480、14 h；3 樁、熱核 ×1、d 10 → 756（化學 ×4 為 2160）；8 樁、熱核 ×3、d 20 → 3360（化學 ×11 為 9600）。燃料壓力讓大船走向熱核。常數全在 `FFF_TransferFlightTuning`（另含 `exhaustDamageIntervalTicks`、`footprintCacheTicks`、撞擊門檻、安全期參數）。
 
 ## 5. 分離（`ShipSeparationUtility`）
 
 同步 `LongEvent`，順序對照原版 `GravshipUtility.GenerateGravship` 與 `PlaceGravshipInMap`，但原座標、無旋轉：
 
 1. 重算網路、再跑整備；處理邊界（摧毀跨界建築、斷裂他網連結、取消跨界施工單退料）；重新收集船載物。
-2. 建 `WorldObject_TransferShip`，`MapGenerator.GenerateMap(origin.Size, ship, DMSE_ShipVoid)`（只鋪 Space）。
+2. 建 `WorldObject_TransferShip`，`MapGenerator.GenerateMap(origin.Size, ship, FFF_ShipVoid)`（只鋪 Space）。
 3. 擷取地圖層資料：zones（跨界時**拆分**，用新 Zone ID）、areas 與 pawn 區域指派、storage groups、各層地形與顏色、屋頂、氣體、迷霧、designation、房間溫度與真空、電力狀態。原版 `MoveableArea` 需要 `Gravship` 物件，不能傳 null 重用 → 自寫輕量快照。
 4. 物件依 `ThingSpawnPriority` 排序 → `PreSwapMap()` → `DeSpawn(WillReplace)`；pawn 先停工、放下搬運物、非玩家 pawn 脫離原 Lord。`BeingTransportedOnGravship` 讓原版數十處生成／拆除副作用略過——DMSE 自己有副作用的 Comp 也要檢查。
 5. 原地圖清理：footprint 設為 `Space`（**不能**用 `RemoveGravshipTerrainUnsafe`：它還原 under 層，小行星岩地不會變虛空）、清屋頂、氣體、designation，檢查屋頂崩塌；移除後呼叫原地圖 `UpdatePowerNetsAndConnections_First`（否則重新接線報「PowerNet registered connector it already had」）。
@@ -81,13 +81,13 @@ t_coast= d × 2 h；t_total = 2×t_burn + t_coast
 
 ## 6. 飛行
 
-`WorldObject_TransferShip : ClaimableSpace`（`DMSE_TransferShip`、`canBePlayerHome`、`useDynamicDrawer`）；飛行中 `ShouldRemoveMapNow` 回 false；船上仍有樁時不因無人移除，另有「放棄船隻」Gizmo。存檔：phase、origin／destination、departTick、burn／coast ticks、fuelSpent、isImpact、`reroutedFrom`、`landingTarget`；航線讀檔重建。
+`WorldObject_TransferShip : ClaimableSpace`（`FFF_TransferShip`、`canBePlayerHome`、`useDynamicDrawer`）；飛行中 `ShouldRemoveMapNow` 回 false；船上仍有樁時不因無人移除，另有「放棄船隻」Gizmo。存檔：phase、origin／destination、departTick、burn／coast ticks、fuelSpent、isImpact、`reroutedFrom`、`landingTarget`；航線讀檔重建。
 
 - **進度**：梯形速度剖面（加速 → 等速 → 減速）。入軌點火時重算推力，以「從當下進度減速收斂到 1」保持連續；推力歸零則以 maxBurnHours × 2 慢速減速並發信件（不做飛過頭的死局）。
 - **格子推進**：航線從分離時的第一個空格 `flightStart` 開始，沿貪婪鄰格折線；`DrawPos` 與背景相機沿折線移動；`Tile` 每次 `TickInterval` 取顯示位置所在格（前半前一格、後半後一格），途經已有地圖的格子時暫停在前一格。背景移動覆寫原版 `MapParent.WorldCameraPosition`，不需 patch。
 - **點火**：火焰、排氣、光暈、震動、每 60 ticks 尾焰區 Flame 30；穿梭機禁飛。太空地圖以世界為背景時 `WorldRendererUtility.WorldRendered` 也是 true → 判斷改用 `WorldSelected`。
 - **目的地**：同層、未占用、`d ≤ d_max`（`ignoreGravshipRange` 略過）；抵達時被占用改停鄰格。目的地是已有地點（`TransferLandingUtility.IsLandableSite`）時飛往旁邊空格，抵達後 `Designator_LandTransferShip` 選位（逐格同原版 `IsValidCell`，不檢查地形），`ShipSeparationUtility.MoveHull` 以位移搬入，受阻時自動找最近可降落處；只平移不旋轉。等待降落期間 `Patch_MapParent_CheckRemoveMapNow_PendingLanding` 擋下原版移除空地圖；`GameComponent_TransferLanding` 在切圖與長事件後才選上設計器。
-- **安全期** `DMSE_TransferGrace`（`preventIncidents`）：`min(5, 5 × 2000 / 船體格數)` 天 × 難度係數（和平 1.5 → 極難 0.5）；降落時只轉移剩餘時間；撞擊與開發者分離沒有。`parms.forced` 的事件不受影響。
+- **安全期** `FFF_TransferGrace`（`preventIncidents`）：`min(5, 5 × 2000 / 船體格數)` 天 × 難度係數（和平 1.5 → 極難 0.5）；降落時只轉移剩餘時間；撞擊與開發者分離沒有。`parms.forced` 的事件不受影響。
 - **穿梭機**：`CompLaunchable.CanLaunch` postfix 點火時禁飛；`TravellingTransporters.TickInterval` prefix 把飛往轉移艦的運輸艙 `destinationTile` 同步為船的目前格。
 - **導彈**：船是 `MapParent`，導彈終端更新自動追蹤（逃逸區）；打軌道船需導引能力與射程 +10；BVR 裝置隨分離重新註冊。NPC 封鎖可攔截飛行中的轉移艦（在其地圖上爆炸 3 次）。
 
@@ -113,3 +113,4 @@ t_coast= d × 2 h；t_total = 2×t_burn + t_coast
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 1.1 | 2026-12-07 | 程式位置改指 FFF，補對接夾。 |

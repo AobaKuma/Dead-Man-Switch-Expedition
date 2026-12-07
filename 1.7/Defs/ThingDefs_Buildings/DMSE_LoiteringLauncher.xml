@@ -57,7 +57,7 @@
   <ThingDef ParentName="DMSE_TiltLauncherBase">
     <defName>DMSE_Building_LoiteringLauncher</defName>
     <label>launch rail</label>
-    <description>A simple tilted launch rail. It needs no power, but is not sturdy either.\n\nStrike munitions can attack targets beyond this map, past the horizon. Interceptor munitions are fired automatically by the fire-control network.</description>
+    <description>A simple tilted launch rail. It needs no power, but is not sturdy either.\n\nStrike munitions can attack targets beyond this map, past the horizon. Interceptor munitions are fired automatically by the fire-control network. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <graphicData>
       <texPath>Things/Building/MissileLaunchRail/building</texPath>
@@ -169,6 +169,15 @@
             <drawOffset>(0,0.01875,0)</drawOffset>
           </li>
         </extraGraphic>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

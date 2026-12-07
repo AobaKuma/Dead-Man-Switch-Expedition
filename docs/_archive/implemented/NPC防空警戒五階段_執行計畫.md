@@ -1,6 +1,6 @@
 # NPC 防空警戒五階段
 
-版本：1.0（第一版）｜定稿日期：2026-11-20｜狀態：第一版定稿
+版本：1.1｜定稿日期：2026-11-20（1.1：2026-12-07）｜狀態：第一版定稿
 
 歸檔：2026-11-20，實作完成後移入 `_archive/implemented/`；本檔仍為現行規格參考。
 
@@ -22,17 +22,17 @@ NPC 只依「實際獲知的導彈活動」升級防空。陣營共享情報、�
 
 ## 2. 程式位置
 
-目錄 `.source/DMSE/SkyFallerTurret/BVR/World/Alert/`：
+目錄 `_Fortified-Framework/_Sources/Fortified/Aerospace/AirDefense/World/Alert/`：
 
 | 模組 | 職責 |
 |---|---|
-| `AirDefenseAlertTuningDef` | 參數；Def `DMSE_AirDefenseAlertTuning`（`1.7/Defs/DMSE_BVRWorld.xml`）。`enabled=false` 回到舊規則（全距偵測、只打敵對、不封鎖） |
+| `AirDefenseAlertTuningDef` | 參數；Def `FFF_AirDefenseAlertTuning`（`1.7/Defs/DMSE_BVRWorld.xml`）。`enabled=false` 回到舊規則（全距偵測、只打敵對、不封鎖） |
 | `AirDefenseAlertPolicy` | 純規則：友敵、可觀測、可接戰、升降級、補差額、衰減 |
-| `AirDefenseObservation` | 每陣營對每航跡的情報，存於 `BVRTrackState.observations`；`detectedByFaction` 只給玩家介面 |
+| `AirDefenseObservation` | 每陣營對每航跡的情報，存於 `AirTrackState.observations`；`detectedByFaction` 只給玩家介面 |
 | `WorldComponent_FactionAirDefenseAlert` | 以據點 ID＋陣營存壓力、階段、去重事件、公告；事件以航跡為鍵，多錨點到達同據點只計一次 |
 | `AirspaceRestrictionUtility`、`Patch_AirspaceRestriction` | 封鎖查詢；取代舊的 5 格 `Patch_MissileBaseShuttleBlock` |
 | `BlockadeInterception.cs` | 第五階段主動攔截（§5） |
-| `AirDefenseAlertUI`、`BVRWorldDrawer` | 檢視資訊；探測（實線）／攔截（點線）／封鎖（粗虛線＋紅色 tile 填色）圈；「DMSE Air Alert」開發指令 |
+| `AirDefenseAlertUI`、`AirDefenseWorldDrawer` | 檢視資訊；探測（實線）／攔截（點線）／封鎖（粗虛線＋紅色 tile 填色）圈；「DMSE Air Alert」開發指令 |
 
 掃描流程：建立各陣營觀測 → 事件去重入帳 → 更新階段 → 依政策篩選接戰節點 → 沿用既有鎖定／求解／結算。
 
@@ -82,7 +82,7 @@ NPC 只依「實際獲知的導彈活動」升級防空。陣營共享情報、�
 
 有效封鎖圈 = min(配置攔截半徑, 實際追蹤覆蓋)，需有火控與至少一枚攔截彈；同陣營多圈取聯集，只看同圖層航段，以線段相交判定過境。
 
-- `WorldComponent_BlockadeInterception` 每 60 ticks 掃描圈內的 `TravellingTransporters`、`Gravship`、飛行中的 `WorldObject_TransferShip`，以 `WorldObject_BlockadeInterceptor`（`DMSE_BlockadeInterceptor`）射擊。消耗據點庫存、火控與通道；每據點對每載具最多一發在途。
+- `WorldComponent_BlockadeInterception` 每 60 ticks 掃描圈內的 `TravellingTransporters`、`Gravship`、飛行中的 `WorldObject_TransferShip`，以 `WorldObject_BlockadeInterceptor`（`FFF_BlockadeInterceptor`）射擊。消耗據點庫存、火控與通道；每據點對每載具最多一發在途。
 - 命中效果：空投艙／穿梭機每發擊落一具，乘員交給 `InterceptedPawnUtility`（玩家小人失蹤）；重力船最多 4 棟建築扣 25–50% HP（不低於 1）；轉移艦在其地圖上引發 3 次爆炸。
 - 起飛前改為警告：`InterceptRiskUtility.ConfirmOrDefer` 掛在 `CompLaunchable.TryLaunch`、`CaravanShuttleUtility.LaunchShuttle`、重力船 `CheckConfirmSettle`；轉移艦在 `TransferReadiness` 顯示 Warning。
 - NPC 空投：`PawnsArrivalModeWorker.CanUseWith` 在落點位於不允許該陣營的封鎖圈時停用空投類入場（`Patch_Airspace_ArrivalMode`，未改）。
@@ -90,7 +90,7 @@ NPC 只依「實際獲知的導彈活動」升級防空。陣營共享情報、�
 
 ## 6. 存檔
 
-以穩定據點 ID＋陣營 ID 為鍵，不掛在 `BVRNode` 快取。地圖生成／卸載不重置警戒或補滿彈藥；據點易主清除舊命令；舊存檔依基準初始化，不在載入瞬間封鎖。
+以穩定據點 ID＋陣營 ID 為鍵，不掛在 `AirDefenseNode` 快取。地圖生成／卸載不重置警戒或補滿彈藥；據點易主清除舊命令；舊存檔依基準初始化，不在載入瞬間封鎖。
 
 ## 7. 驗證與未完成
 
@@ -106,3 +106,4 @@ NPC 只依「實際獲知的導彈活動」升級防空。陣營共享情報、�
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 1.1 | 2026-12-07 | 程式隨飛彈系統搬進 FFF（2026-11-26）：型別、Def 名與程式路徑改用 FFF 新名；文中的測試編號（BVRTests／BVRAcceptance，2026-11-22 移除）只是當時的驗收紀錄。 |

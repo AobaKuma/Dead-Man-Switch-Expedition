@@ -2,6 +2,6 @@
 <LanguageData>
 
   <DMSE_Building_RotaryLauncher.label>旋转发射架</DMSE_Building_RotaryLauncher.label>
-  <DMSE_Building_RotaryLauncher.description>一座以手摇曲柄旋转、可转向全方位的老式发射轨。能发射早期巡飞弹与轻型导弹，一次只能装填一枚。\n\n不需要电力，但必须随时有人操作。</DMSE_Building_RotaryLauncher.description>
+  <DMSE_Building_RotaryLauncher.description>一座以手摇曲柄旋转、可转向全方位的老式发射轨。能发射早期巡飞弹与轻型导弹，一次只能装填一枚。\n\n不需要电力，但必须随时有人操作。装有弹药时若严重受损会殉爆。</DMSE_Building_RotaryLauncher.description>
 
 </LanguageData>

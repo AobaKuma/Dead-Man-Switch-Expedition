@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_RotaryLauncher</defName>
     <label>rotary launch rail</label>
-    <description>An old launch rail that turns a full circle by hand crank. It fires early loitering munitions and light missiles, and reloads one round at a time.\n\nNeeds no power, but requires an operator at all times.</description>
+    <description>An old launch rail that turns a full circle by hand crank. It fires early loitering munitions and light missiles, and reloads one round at a time.\n\nNeeds no power, but requires an operator at all times. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <uiIconPath>Things/Building/icon_slideLauncher</uiIconPath>
@@ -138,6 +138,15 @@
           <li>(0,0,0.3)</li>
         </ammoSlotOffsets>
         <ammoAltitudeOffset>0.005</ammoAltitudeOffset>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

@@ -18,7 +18,7 @@
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_BallisticRack</defName>
     <label>ballistic launch tower</label>
-    <description>An open truss tower that holds a ballistic missile upright. It is cheap, but has no flame trench, so a launch sets nearby flammables on fire.\n\nMissiles are assembled directly on the tower.\n\nCannot be built on a gravship.</description>
+    <description>An open truss tower that holds a ballistic missile upright. It is cheap, but has no flame trench, so a launch sets nearby flammables on fire.\n\nMissiles are assembled directly on the tower.\n\nDetonates when badly damaged while loaded.\n\nCannot be built on a gravship.</description>
     <graphicData>
       <texPath>Things/Building/BallisticRack/building</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -80,6 +80,15 @@
           <drawSize>(3,9)</drawSize>
           <drawOffset>(0,0,2.99)</drawOffset>
         </overlay>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

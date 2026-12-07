@@ -2,6 +2,6 @@
 <LanguageData>
 
   <DMSE_Building_RotaryLauncher.label>旋轉發射架</DMSE_Building_RotaryLauncher.label>
-  <DMSE_Building_RotaryLauncher.description>一座以手搖曲柄旋轉、可轉向全方位的老式發射軌。能發射早期巡飛彈與輕型導彈，一次只能裝填一枚。\n\n不需要電力，但必須隨時有人操作。</DMSE_Building_RotaryLauncher.description>
+  <DMSE_Building_RotaryLauncher.description>一座以手搖曲柄旋轉、可轉向全方位的老式發射軌。能發射早期巡飛彈與輕型導彈，一次只能裝填一枚。\n\n不需要電力，但必須隨時有人操作。裝有彈藥時若嚴重受損會殉爆。</DMSE_Building_RotaryLauncher.description>
 
 </LanguageData>

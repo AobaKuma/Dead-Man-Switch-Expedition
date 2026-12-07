@@ -86,6 +86,13 @@
     <researchPrerequisites>
       <li>DMSE_IntegratedCircuits</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：溫壓彈頭：殉爆半徑 +1、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.6</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 動能刀刃（R-9X）：近乎無爆炸，只殺一個目標。 -->
@@ -245,6 +252,12 @@
     <researchPrerequisites>
       <li>DMSE_LoiteringMunitions</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：高爆載荷：殉爆半徑 +1.5 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1.5</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 破片套筒：以空爆鎢芯表示；代價是整體射程 ×0.75。 -->
@@ -267,6 +280,12 @@
     <researchPrerequisites>
       <li>DMSE_IntegratedCircuits</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：破片套：殉爆半徑 +0.5 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>0.5</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 箔條／干擾絲：有限次的主動干擾，不是傷害型酬載。 -->

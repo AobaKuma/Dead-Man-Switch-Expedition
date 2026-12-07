@@ -27,7 +27,7 @@
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_BallisticSilo</defName>
     <label>strategic missile silo</label>
-    <description>A semi-buried strategic missile silo with heavy armored hatches and blast suppression, so a launch does not harm its surroundings. It is very expensive and very tough, but holds only a single large missile.\n\nMissiles are assembled directly in the silo, then launched at a target on the world map.\n\nCannot be built on a gravship.</description>
+    <description>A semi-buried strategic missile silo with heavy armored hatches and blast suppression, so a launch does not harm its surroundings. It is very expensive and very tough, but holds only a single large missile.\n\nMissiles are assembled directly in the silo, then launched at a target on the world map.\n\nIts armor and blast venting keep a loaded missile from cooking off until it is nearly destroyed, and contain the blast.\n\nCannot be built on a gravship.</description>
     <uiIconPath>Things/Building/MissileSilo_icon</uiIconPath>
     <graphicData>
       <texPath>Things/Building/MissileSilo</texPath>
@@ -82,6 +82,15 @@
         <closedDamageFactor>0.4</closedDamageFactor>
         <holdOpenAfterLaunchTicks>600</holdOpenAfterLaunchTicks>
         <moveSound>Door_OpenPowered</moveSound>
+      </li>
+      <!-- 殉爆（發射井類型）：裝甲井體與洩壓設計，耐久低於 10% 才點燃引信，爆炸範圍減半、上限 5.9 格。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.4</missileRadiusFactor>
+        <maxExplosiveRadius>5.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.1</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

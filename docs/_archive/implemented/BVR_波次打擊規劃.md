@@ -1,6 +1,6 @@
 # 波次打擊（飽和打擊介面）
 
-版本：1.0（第一版）｜定稿日期：2026-11-20｜狀態：第一版定稿
+版本：1.1｜定稿日期：2026-11-20（1.1：2026-12-07）｜狀態：第一版定稿
 
 歸檔：2026-11-20，實作完成後移入 `_archive/implemented/`；本檔仍為現行規格參考。
 
@@ -29,16 +29,16 @@ CompStrikeConsole Gizmo「規劃波次打擊」（指揮台 Active、有運作�
   ▼ 全部發射／略過 → Completed；目標消失或指揮台移除 → Cancelled（釋放保留）
 ```
 
-`.source/DMSE/Scorer/Strike/`：`CompStrikeConsole`、`StrikeMission`（Mission／Wave／Slot）、`StrikeRoundUtility`、`StrikeReservation`、`MapComponent_StrikePlanner`、`Dialog_StrikePlan`、`StrikeComputation`、`StrikeTimeline`、`WorkGiver_ComputeFiringSolution`、`JobDriver_ComputeFiringSolution`、`Alerts_Strike`、`WorldComponent_StrikeReports`、`MissileRoleExtension`。
+`_Fortified-Framework/_Sources/Fortified/Aerospace/Missile/Strike/`：`CompStrikeConsole`、`StrikeMission`（Mission／Wave／Slot）、`StrikeRoundUtility`、`StrikeReservation`、`MapComponent_StrikePlanner`、`Dialog_StrikePlan`、`StrikeComputation`、`StrikeTimeline`、`WorkGiver_ComputeFiringSolution`、`JobDriver_ComputeFiringSolution`、`Alerts_Strike`、`WorldComponent_StrikeReports`、`MissileRoleExtension`。
 
-Def：`DMSE_StrikeCommandCenter`（自動版，3×2、耗電 400、`DMSE_IntegratedCircuits`）、`DMSE_StrikePlanningTable`（人工版，3×2、不需電、`DMSE_LoiteringMunitions`）、`DMSE_ComputeFiringSolution` Job／WorkGiver、RulePack `DMSE_NamerStrikeMission`。Tuning（`DMSE_BVRWorldTuning`）：`strikeGuidanceTicks` 600、`strikeArrivalSpacingTicks` 60、`strikeRecomputeMoveTiles` 5。
+Def：`DMSE_StrikeCommandCenter`（自動版，3×2、耗電 400、`DMSE_IntegratedCircuits`）、`DMSE_StrikePlanningTable`（人工版，3×2、不需電、`DMSE_LoiteringMunitions`）、`FFF_ComputeFiringSolution` Job／WorkGiver、RulePack `FFF_NamerStrikeMission`。Tuning（`FFF_BVRWorldTuning`）：`strikeGuidanceTicks` 600、`strikeArrivalSpacingTicks` 60、`strikeRecomputeMoveTiles` 5。
 
 ## 3. 資料模型
 
 - `StrikeMission`（存在指揮台 `Scribe_Deep`，一座指揮台一個任務）：`id`（`WorldComponent_StrikeReports` 從 1000 起全世界唯一）、`name`（`IRenameable`）、`targetTile`／`targetParent`／`targetedSite`、`state`（Planning／AwaitingComputation／Ready／Executing／Completed／Cancelled）、`waves`、`computeWorkDone/Total`、`solutionTile`。
 - `StrikeWave`：`slots`、`launchedTick`、定時發射旗標。`StrikeSlot`：`launcher`、`round`（彈道井／Scorer 為平台本身）、`configHash`、`solved`、`result`、`skipReason`、`track`。
 - `MapComponent_StrikePlanner`：平台與指揮台註冊表、保留索引（`Dictionary<Thing,int>`，**不存檔**，讀檔由指揮台重建）、`StrikeGuidanceHold`、漣波佇列 `StrikeQueuedLaunch`（存檔）。
-- 航跡標記 `ScorerProjectile_WorldObject.strikeMissionId`／`strikeWave`（預設 -1）。
+- 航跡標記 `WorldObject_OutgoingMissile.strikeMissionId`／`strikeWave`（預設 -1）。
 
 ## 4. 候選導彈
 
@@ -49,7 +49,7 @@ Def：`DMSE_StrikeCommandCenter`（自動版，3×2、耗電 400、`DMSE_Integra
 
 ## 5. 通道、發射與計算
 
-- **通道**：`BVRChannelLedger.Strike`（排隊＋導引期內）併入 `Occupied`，與防空、砲擊共用；`StrikeCapacity` 只算 `supportsStrikeGuidance` 的火控雷達；`StrikeFree = min(Free, StrikeCapacity − Strike)`。按下發射即預約，升空後占用 600 ticks 導引期。
+- **通道**：`FireChannelLedger.Strike`（排隊＋導引期內）併入 `Occupied`，與防空、砲擊共用；`StrikeCapacity` 只算 `supportsStrikeGuidance` 的火控雷達；`StrikeFree = min(Free, StrikeCapacity − Strike)`。按下發射即預約，升空後占用 600 ticks 導引期。
 - **單波**：規劃時超出容量標紅不能確認；執行時空閒不足則停用並顯示「可用 a／需 b，t 後釋放」；Shift = 部分發射。
 - **重驗**（逐枚）：彈仍在、`configHash` 相同、平台 Active 且不冷卻（漣波續射例外）、當下目標 tile 仍在射程、有通道。失敗者 Skipped 並彙總訊息。
 - **漣波**：同平台間隔 `salvoIntervalTicks` 30，冷卻從最後一枚起算。
@@ -63,13 +63,13 @@ Def：`DMSE_StrikeCommandCenter`（自動版，3×2、耗電 400、`DMSE_Integra
 - `StrikeTimeline.Simulate`（純函式）：依通道容量、導引期、已占用釋放時刻、冷卻、漣波、離場時間排出每波發射與抵達區間；顛倒時標 `earlierThan` 並給 `suggestedDelay`。執行模式顯示「若現在發射」。
 - **定時發射**：每波勾選；`MissionTick` 每 60 ticks 檢查，能整波發射且會晚於前面各波最晚抵達＋60 時自動發射。
 - 通道方格（仿機械師頻寬）：黃＝本波、灰＝空閒、紅＝超出。
-- `Alert_StrikeWaveReady`（可關）；`Alerts_PlayerMissiles` 依任務／波次合併；`WorldComponent_StrikeReports` 記錄發射、被攔截、落空、抵達、命中、末端被毀，結束後送彙總信（只剩無結果的抵達時，最後事件後 3000 ticks 送出）。
+- `Alert_StrikeWaveReady`（可關）；`Alert_PlayerMissilesInFlight` 依任務／波次合併；`WorldComponent_StrikeReports` 記錄發射、被攔截、落空、抵達、命中、末端被毀，結束後送彙總信（只剩無結果的抵達時，最後事件後 3000 ticks 送出）。
 
 ## 7. 防禦端與 NPC
 
 - 世界防空掃描順序 `InEngagementOrder`：ETA 先到先打（穩定排序）；飛向具威脅評估節點的航跡改以雷達截面大者優先。已鎖定者不被搶。
 - **沒彈不鎖、打光即放**：`HasInterceptorAmmo`（任一 Active SAM 有未保留彈，冷卻中也算；抽象節點庫存 > 0）。否則玩家 SAM 打光時來襲航跡會占滿通道，波次發不出去。
-- **誘餌**：`MissilePartDef.signatureFactor` 相乘；`DMSE_Light_Payload_Decoy`（截面 ×2）。`MissileWorldObject.TargetProps` 的 `distanceLevel` 乘上倍率。威脅評估：抽象防空 `threatAssessment`（預設 false）；地圖節點為太空時代以上的非玩家陣營。
+- **誘餌**：`MissilePartDef.signatureFactor` 相乘；`DMSE_Light_Payload_Decoy`（截面 ×2）。`WorldObject_Missile.TargetProps` 的 `distanceLevel` 乘上倍率。威脅評估：抽象防空 `threatAssessment`（預設 false）；地圖節點為太空時代以上的非玩家陣營。
 - **NPC 陣地**：無地圖時每 2–4 天齊射 2–3 枚（`missilesPerSalvo`）；有地圖時 `fireInWaves` 等上一波通道全空才整波發射（未實機驗證）。
 
 ## 8. 驗證
@@ -86,3 +86,4 @@ Def：`DMSE_StrikeCommandCenter`（自動版，3×2、耗電 400、`DMSE_Integra
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 1.1 | 2026-12-07 | 程式隨飛彈系統搬進 FFF（2026-11-26）：型別、Def 名與程式路徑改用 FFF 新名；文中的測試編號（BVRTests／BVRAcceptance，2026-11-22 移除）只是當時的驗收紀錄。 |

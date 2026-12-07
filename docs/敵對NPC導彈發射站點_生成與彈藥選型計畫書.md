@@ -1,18 +1,35 @@
 # 敵對 NPC 導彈發射站點：生成與彈藥選型
 
-版本：1.0（第一版）｜定稿日期：2026-11-20｜狀態：第一版定稿
+版本：1.1｜日期：2026-12-07｜狀態：第一版定稿後更新
 
-適用：1.7。實作狀態：**提案，部分已實作**（工業級野戰發射場，見 §1）。盤點 2026-10-29。原始完整計畫書（含 12 個 SitePart 的繁中 label／description 草稿 XML）在 `docs/_archive/`。
+適用：1.7。實作狀態：**部分已實作**（五種站點，見 §0）；§3–§8 的庫存帳本、archetype 圖示與 §7 的遠洋平台設計仍是提案。盤點 2026-10-29，2026-12-07 補現況。站點程式 2026-11-26 起在 FFF `_Fortified-Framework/_Sources/Fortified/Aerospace/MissileSites/`，Def 留在 DMSE。原始完整計畫書（含 12 個 SitePart 的繁中 label／description 草稿 XML）在 `docs/_archive/`。
+
+## 0. 現況總表（2026-12-07）
+
+| 站點 | WorldObjectDef | 事件 | 擁有者與門檻 | 文件 |
+|---|---|---|---|---|
+| 導彈陣地（舊站點） | `DMSE_MissileBase` | 任務／其他 | — | 本文 §3；分導梯次見 [MIRV](MIRV分導彈頭與誘餌載荷_實作計畫.md) §15.5 |
+| 工業級野戰發射場 | `DMSE_FieldLaunchSite` | `DMSE_FieldLaunchSiteDeployed` | 研究 `DMSE_RadarNetwork` | 本文 §1 |
+| 舊式導彈陣地 | `DMSE_EarlyLaunchSite` | `DMSE_EarlyLaunchSiteDeployed` | 工業派系或海盜 | 本文 §1.1 |
+| 海上導彈發射站 | `DMSE_SeaLaunchSite` | `DMSE_SeaLaunchSiteDeployed` | 只有 `DMS_Army` | [海上平台](海上平台.md) |
+| 彈道發射場 | `DMSE_BallisticLaunchSite` | `DMSE_BallisticLaunchSiteDeployed` | 研究 `DMSE_Ballistics`，不占共用上限 | [彈道發射場](彈道發射場_實作計畫.md) |
+
+共通機制：
+
+- 齊射大小與組成隨玩家防空能力 E = min(火力通道, 發射器) 調整（自適應齊射 `adaptiveSalvo`，梯次的 `partOptions` 會整份取代基本部件）。
+- 站點會轉移（`relocationDays`；上限 ≤ 0 = 不轉移，彈道發射場用這個）。
+- 射程上限（2026-12-07，FFF 原始碼，未發布）：世界齊射、地圖層發射與發射井都把站點射程傳給 `IncomingMissileUtility.Launch`，飛行中的終端更新也不會追出站點射程（`WorldObject_Missile.LimitRange`）。
+- 早期內容（舊式導彈陣地、V1、萊茵女兒等）2026-11-29 搬回 DMSE；`Fortification - Ballistic` 只在沒有 DMSE 時載入自動產生的鏡像。
 
 ## 1. 已實作（2026-10-31）
 
-- **工業級野戰發射場** `DMSE_FieldLaunchSite`／`DMSE_FieldLaunchSitePart`（`1.7/Defs/WorldObjects_FieldLaunchSite.xml`；`.source/DMSE/MissileBase/GenStep_FieldLaunchSite.cs`）：以 `LaunchSite_Mid.xml` FFF 結構圍繞中央搜索雷達組合，難度 tier 0–3（`threatScale` 0.5／0.9／1.4）；`firstPool` 保證至少一具對地發射器。
+- **工業級野戰發射場** `DMSE_FieldLaunchSite`／`DMSE_FieldLaunchSitePart`（`1.7/Defs/WorldObjects_FieldLaunchSite.xml`；`_Fortified-Framework/_Sources/Fortified/Aerospace/MissileSites/GenStep_FieldLaunchSite.cs`）：以 `LaunchSite_Mid.xml` FFF 結構圍繞中央搜索雷達組合，難度 tier 0–3（`threatScale` 0.5／0.9／1.4）；`firstPool` 保證至少一具對地發射器。
 - **生成**：storyteller ThreatBig 事件 `DMSE_FieldLaunchSiteDeployed`（`IncidentWorker_FieldLaunchSite`、`FieldLaunchSiteIncidentExtension`）：第 15 天起、間隔 ≥20 天、距殖民地 6–12 tile 且在射程內、全世界最多 1 個 NPC 導彈站；需玩家已研究 `DMSE_RadarNetwork`。
-- **補給**：`CompProperties_MissileBase.supplyDrop`（只在敵方雷達運作時）；`rackSupply`（`MissileBaseRackSupply.cs`：`GenStep_MissileBaseRackFill` 生成裝填，空架 2 天補給艙，落地後守軍以 `JobDriver_HaulMissileToRack`／`DMSE_LoadMissileLauncher` 搬上發射器，最多 2 人）；`turretAmmo`（砲塔 `CompRefuelable` 低於一半時空投實體彈藥，守軍用原版 `JobDefOf.Refuel` 裝填，見 §1.2）。
+- **補給**：`WorldObjectCompProperties_MissileBase.supplyDrop`（只在敵方雷達運作時）；`rackSupply`（`MissileBaseRackSupply.cs`：`GenStep_MissileBaseRackFill` 生成裝填，空架 2 天補給艙，落地後守軍以 `JobDriver_HaulMissileToRack`／`FFF_LoadMissileLauncher` 搬上發射器，最多 2 人）；`turretAmmo`（砲塔 `CompRefuelable` 低於一半時空投實體彈藥，守軍用原版 `JobDefOf.Refuel` 裝填，見 §1.2）。
 - **守軍**：`LordJob_MissileStationCrew`＋`JobGiver_ManMissileStation` 操作己方 `CompMannable`（原版 `JobGiver_ManTurrets` 只會操作迫擊砲）。
 - MapGen 改繼承原版 `MapCommonBase`；道路 `GenStep_FieldLaunchSiteRoads`。
 - 坑：MapGeneratorDef 內的 GenStep 拿到 `parms.sitePart == null`，威脅點數改從 `MapGenerator.mapBeingGenerated.Parent as Site` 讀。
-- 驗收 N1–N4。尚未做：§3 的 doctrine／庫存帳本、搬遷、海上平台、其他 archetype。
+- 驗收 N1–N4（自動測試 2026-11-22 移除，之後改手動）。之後已做：搬遷、海上站（§0）、陣營準則 `MissileDoctrineDef`（只管沒有地圖的據點與目標選擇）。尚未做：§6 的庫存帳本、其他 archetype。
 
 ## 1.1 舊式導彈陣地（2026-11-06）
 
@@ -22,8 +39,8 @@
 - **海盜判定**：`SitePartWorker_EarlyLaunchSite.IsPirate`：人類派系、`permanentEnemy`、至少工業等級。原版海盜是 Spacer，不能只看科技等級。
 - **彈種**：`DMSE_Missile_LegacyLoiter`（固定構型，只有 `MissileItemExtension`）。地圖層 `MapComponent_MissileBase` 原本只認 `CompMissileConfig`，已改為也接受固定構型對地彈。世界層設 `missileBody`。
 - **火力條件**：老式火控雷達要有電且有人操作。炮手選崗順序：火控雷達 → 世界選靶發射架 → 其他。需人操作的發射架沒人時不發射（`NeedsOperator`）；第一座陣位固定 `LaunchSite_B`（傾斜發射軌不需人）。
-- **電力**：火控站兩座燒木發電機（單座 1000 W 帶不動 1200 W 雷達加探照燈）；`CompProperties_MissileBase.refuelGenerators` 讓守軍抽象補燃料。
-- **防空**：不掛 `CompProperties_WorldAirDefense`，只有地圖上的老式高射砲。
+- **電力**：火控站兩座燒木發電機（單座 1000 W 帶不動 1200 W 雷達加探照燈）；`WorldObjectCompProperties_MissileBase.refuelGenerators` 讓守軍抽象補燃料。
+- **防空**：不掛 `WorldObjectCompProperties_AirDefense`，只有地圖上的老式高射砲。
 - **砲塔彈藥**：老式 Flak 43 的 37 mm 砲彈是 `CompRefuelable`（鋼，1 鋼 = 4 發）。以前 `MapComponent_MissileBase` 每 500 tick 直接把燃料補滿；現在改為空投實體鋼材、守軍自己搬（見 §1.2）。
 - 驗收 N7（開火）、N8（事件門檻）、N11（砲塔彈藥搬運）。
 
@@ -36,7 +53,7 @@
 
 現在兩者都改成實體搬運（`MapComponent_MissileBase.TickCrewHaul`）：
 
-- **導彈**：空投艙落地後導彈留在地上（`pendingRackLoads` 追蹤），`loadDelayTicks` 過後由 `LordJob_MissileCrewDuty` 的守軍接 `JobDriver_HaulMissileToRack`（`DMSE_HaulMissileToRack`）走到導彈旁撿起、走到彈架、讀條 30 tick、再依 `MissileRackUtil.LoadCount` 的容量放進彈架（自訂 driver 自己檢查 `Full`／`Accepts`，不能用原版 `JobDriver_HaulToContainer`，`ThingOwner.TryTransferToContainer` 不檢查 `MaxStored`）。同時最多 `maxCrewLoaders` 人；導彈若被玩家拿走、打爛、或離彈架超過 `loadRadius` 就放棄追蹤（東西留在原地）。
+- **導彈**：空投艙落地後導彈留在地上（`pendingRackLoads` 追蹤），`loadDelayTicks` 過後由 `LordJob_MissileCrewDuty` 的守軍接 `JobDriver_HaulMissileToRack`（`FFF_HaulMissileToRack`）走到導彈旁撿起、走到彈架、讀條 30 tick、再依 `MissileRackUtility.LoadCount` 的容量放進彈架（自訂 driver 自己檢查 `Full`／`Accepts`，不能用原版 `JobDriver_HaulToContainer`，`ThingOwner.TryTransferToContainer` 不檢查 `MaxStored`）。同時最多 `maxCrewLoaders` 人；導彈若被玩家拿走、打爛、或離彈架超過 `loadRadius` 就放棄追蹤（東西留在原地）。
 - **砲塔彈藥**：`turretAmmo` 每隔 `intervalDays` 檢查一次，低於 `refillBelowPercent`（預設 50%）的砲塔在附近 10 格內空投「燃料 × 需要數量」（`FuelItemsToRefill(refillToPercent)`，例如鋼材）的實體物品（如鋼材）；`haulDelayTicks` 過後由守軍接原版 `JobDefOf.Refuel`（TargetA = 砲塔、TargetB = 地上的彈藥、`playerForced = true`，因此砲塔關閉／拆卸中也照常補）走過去裝填。同時最多 `maxHaulers` 人。
 - **沒有守軍就沒有補給**：`ResupplyTurretAmmo` 要求 `ActiveCrewCount > 0`，`TickCrewHaul` 也要有 `LordJob_MissileCrewDuty` 的人；守軍全滅後彈藥只會躺在地上，砲塔打完就是打完。
 - **存檔相容**：`nextTurretAmmoTick` 與 `pendingTurretRefuels`（`LookMode.Deep`）都存檔；舊存檔沒有這兩個欄位時視為「尚未排程」與空清單。空投艙內的彈藥（`ParentHolder is ActiveTransporterInfo`）與正被本陣營守軍搬著的彈藥不會被 prune 掉——否則補給記錄會在艙門打開前就被清掉。
@@ -56,7 +73,7 @@
 
 | 項目 | 現況 | 方向 |
 |---|---|---|
-| 世界層彈種 | `CompProperties_MissileBase.missileBody` 留空時取第一個 `MissileBodyDef`，且不套預設零件 | 建站時保存 doctrine 與預設 `MissileConfig` |
+| 世界層彈種 | `WorldObjectCompProperties_MissileBase.missileBody` 留空時取第一個 `MissileBodyDef`，且不套預設零件 | 建站時保存 doctrine 與預設 `MissileConfig` |
 | 庫存 | 世界層無限；地圖層初始裝填後無導彈補給 | 單一庫存帳本＋有限補給 |
 | 節奏 | 世界層 2–4 天、每波 2–3 枚；地圖層每 500 tick 依通道空閒，可能更快 | 共用 `nextFireTick` 與 `salvoLimit` |
 | 彈架 | Scorer 彈架自動填 `DMSE_Missile_Moskit`（反艦彈） | 依 doctrine 精確裝填，略過通用 autofill |
@@ -65,7 +82,7 @@
 
 ## 4. Archetype 與圖示
 
-先選 archetype（SitePartDef、圖示、WorldObjectDef、MapGen／FFF、tile 限制、進退場、可用發射架），再在其合法候選中選 doctrine。`mapGenerator` 與世界層 comps 掛在 WorldObjectDef，所以有不同地圖或攻擊能力的 archetype 要配獨立 WorldObjectDef（`SiteMaker.MakeSite(..., worldObjectDef)`）；AA-only 站不掛 `CompProperties_MissileBase`。DebugAction 與正式生成共用同一建站服務。
+先選 archetype（SitePartDef、圖示、WorldObjectDef、MapGen／FFF、tile 限制、進退場、可用發射架），再在其合法候選中選 doctrine。`mapGenerator` 與世界層 comps 掛在 WorldObjectDef，所以有不同地圖或攻擊能力的 archetype 要配獨立 WorldObjectDef（`SiteMaker.MakeSite(..., worldObjectDef)`）；AA-only 站不掛 `WorldObjectCompProperties_MissileBase`。DebugAction 與正式生成共用同一建站服務。
 
 | 圖示（`1.7/Textures/UI/Icon/`） | SitePartDef | 名稱 | 任務 |
 |---|---|---|---|
@@ -106,7 +123,9 @@
 - **目標**：只選 `MissileWorldUtility.CanEngage` 可打、在站點與彈射程內的玩家殖民地；輪替降低重複；預設不打移動艦船、軌道站、轉移艦。信函顯示來源、ETA、彈種等級、攔截窗口，不提前透露落點。
 - **生命週期**：玩家進圖時世界層暫停；摧毀火控雷達或全部對地發射器即終止攻擊；撤退後只在仍有有效防禦時封鎖；搬遷保留同一 Site 與全部狀態，玩家佔用時不搬、找不到 tile 延後。
 
-## 7. 海上巡弋平台（`MarineCruisePlatform`）
+## 7. 海上巡弋平台（`MarineCruisePlatform`，已被取代）
+
+> 2026-11-23 改用 DMSE 的海上平台地圖做成「海上導彈發射站」（見 [海上平台](海上平台.md)）：整張地圖是高空，甲板靠支柱撐住，只能飛進飛出，不需要下面的深海地形、霧 GenStep 與遠征隊入口。下面是原提案，保留作參考，檔名都沒有建立。
 
 - 只生成在 Surface 層 `Ocean` biome（排除湖、河、淺水、已占用），validator 與搬遷、DebugAction 共用；陸上站不得選 Ocean，海上站不得遷到陸地。
 - 原版 `Ocean` biome `impassable`、`WaterOceanDeep` 不可通行；原版 `CaravanArrivalAction_VisitSite` 用 `CaravanEnterMode.Edge`，進不去 → **必須先有海上登陸／撤離 arrival action 與甲板 landing zone，否則此 archetype 不生成**；載具損毀時要有備援撤離。
@@ -125,7 +144,7 @@
 
 ## 9. 主要位置
 
-`.source/DMSE/MissileBase/`（`WorldObjectComp_MissileBase`、`MapComponent_MissileBase`、`MissileAutoFillUtility`、`CompMissileRackStorage`、`LordJob_MissileCrewDuty`、`SitePartWorker_MissileBase`）；`1.7/Defs/WorldObjects_MissileBase.xml`、`WorldObjects_FieldLaunchSite.xml`；彈種 `1.7/Defs/ThingDefs_Items/DMSE_GenerationMissiles.xml`、`DMSE_AdvancedMissiles.xml`、`1.7/Defs/Missile/DMSE_Shahed.xml`。
+`_Fortified-Framework/_Sources/Fortified/Aerospace/MissileSites/`（`WorldObjectComp_MissileBase`、`MapComponent_MissileBase`、`MissileAutoFillUtility`、`CompMissileRackStorage`、`LordJob_MissileCrewDuty`、`SitePartWorker_MissileBase`）；`1.7/Defs/WorldObjects_MissileBase.xml`、`WorldObjects_FieldLaunchSite.xml`、`WorldObjects_EarlyLaunchSite.xml`、`WorldObjects_SeaLaunchSite.xml`、`WorldObjects_BallisticLaunchSite.xml`；結構 `1.7/Defs/Structures/LaunchSite_*.xml`；準則 `1.7/Defs/DMSE_MissileDoctrines.xml`；彈種 `1.7/Defs/ThingDefs_Items/DMSE_GenerationMissiles.xml`、`DMSE_AdvancedMissiles.xml`、`1.7/Defs/Missile/DMSE_Shahed.xml`。
 
 ---
 
@@ -134,3 +153,4 @@
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 1.1 | 2026-12-07 | 新增 §0 現況總表（五種站點、自適應齊射、轉移、射程上限）；§7 標為被海上導彈發射站取代；程式位置改指 FFF。 |

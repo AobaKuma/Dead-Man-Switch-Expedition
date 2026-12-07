@@ -1,6 +1,6 @@
 # 導彈 Skyfaller → Projectile 遷移
 
-版本：1.0（第一版）｜定稿日期：2026-11-20｜狀態：第一版定稿
+版本：1.1｜定稿日期：2026-11-20（1.1：2026-12-07）｜狀態：第一版定稿
 
 歸檔：2026-11-20，實作完成後移入 `_archive/implemented/`；本檔仍為現行規格參考。
 
@@ -20,7 +20,7 @@
 
 ## 2. 型別與檔案
 
-`.source/DMSE/MissileProjectile/`：
+`_Fortified-Framework/_Sources/Fortified/Aerospace/Missile/Projectile/`：
 
 | 類別 | 內容 |
 |---|---|
@@ -60,18 +60,18 @@
 - **交接**：`ascentHandoff` 0.3 或畫面位移 `handoffMaxCells`（預設 16，彈道族 22，`FLIGHT_OVERRIDES`），實際上一律是後者先到。
 - **轉向**（2026-10-26「晚一點、緩一點」）：`TurnStep` 轉速在 15 tick 內由 0 升到 `maxTurnRate`（2°/tick，彈道族 1.2），每 tick 不超過剩餘角 ×0.12；轉速下限 = 速度 ÷ `TurnRadiusAt`（沿航向到邊緣距離的一半，4–25 格），半徑限制只用 4 tick 漸增；>150° 迴轉往地圖中心側（`InwardSide`）。`cruiseSpeedFactor` 依 `TurnBlend` 漸入。
 - **巡航速度** = 交接速度 × speedCurve(進度)/speedCurve(交接進度)，夾在 min／max；畫面位置出圖即加入世界航跡。尾焰 evaluate 交接後固定。存檔 `cruiseMotion`。
-- **落地**：不做巡航段，直接 angle = 進入方位、起始 ticksToImpact = `EntryTicks`，原公式從邊緣直線飛向落點。BVR 不提早釋放（時序語意同舊版）。進入方位取 `MissileWorldObject.ArrivalHeading`（終端更新後用改飛點）。
-- **時間軸**：`DepartureTicksFor(config, targetTile)`（模擬，有快取）；`ScorerProjectile_WorldObject.launchSpawnTick` 計入發射排隊延後。
+- **落地**：不做巡航段，直接 angle = 進入方位、起始 ticksToImpact = `EntryTicks`，原公式從邊緣直線飛向落點。BVR 不提早釋放（時序語意同舊版）。進入方位取 `WorldObject_Missile.ArrivalHeading`（終端更新後用改飛點）。
+- **時間軸**：`DepartureTicksFor(config, targetTile)`（模擬，有快取）；`WorldObject_OutgoingMissile.launchSpawnTick` 計入發射排隊延後。
 
 ## 5. 護盾與歸因
 
 - `MissileShieldUtility.TryIntercept` 每 tick 以畫面位置線段呼叫原版 `CheckIntercept`；無發射建築時以攻擊方陣營判敵對，再暫時打開私有 `debugInterceptNonHostileProjectiles`。擋下時在碰觸格完整引爆、`StrikeOutcome.ShieldBlocked`（報告附「被護盾擋下 N」）。`DamageAmount` 回傳彈頭傷害；ShieldGeneratorMortar 無 HP，只觸發攔截特效。
-- `TryLaunchRound` 把發射建築寫進 `ScorerProjectile_WorldObject.launcherThing` → 落地彈 `SetLauncher`。`Detonate` 期間設 `MissileImpactUtility.Instigator`，戰鬥部／載荷的爆炸、傷害、點火都讀它。已摧毀的建築不當 instigator。跨圖 instigator 無紅字（F10）。
+- `TryLaunchRound` 把發射建築寫進 `WorldObject_OutgoingMissile.launcherThing` → 落地彈 `SetLauncher`。`Detonate` 期間設 `MissileImpactUtility.Instigator`，戰鬥部／載荷的爆炸、傷害、點火都讀它。已摧毀的建築不當 instigator。跨圖 instigator 無紅字（F10）。
 - **未做**：發射建築不存在時以陣營歸因；中立陣營好感度扣減未驗證（測試世界無中立陣營）。
 
 ## 6. 存檔相容
 
-- `BVRTarget.skyfaller` 改 `ThingOwner<Thing>`（Scribe 鍵不變），新增 `Payload`／`Missile`。
+- `AirDefenseTarget.skyfaller` 改 `ThingOwner<Thing>`（Scribe 鍵不變），新增 `Payload`／`Missile`。
 - 舊 `MissileIncoming` 遇到已轉換的 def 時，第一個 tick 前以新 Projectile 原落點重新墜落；BVR 容器內的於 PostLoadInit 轉換（存檔缺 `innerContainer` 時補建，否則 `Destroy` NRE）。驗收 L3 以改寫存檔類別名模擬。
 
 ## 7. 導彈貼圖尺寸（2026-10-26 定案）
@@ -79,7 +79,7 @@
 - 完整彈體（含助推器）畫面長度 = max(1.2, 3.9 × (真實長度 ÷ 9.7 m)^0.75) 格，不夾量級區間。同型號所有 def（發射、落地、物品）共用一個 drawSize。
 - 工具：`.source/Tools/apply_missile_sizes.py`（量貼圖、算 drawSize、寫入 def、再跑產生器；`--only`、`--report`）；`render_missile_reference.py` → `docs/review/missile_reference.png`。
 - 參考長度（m，完整彈體）：刺針 1.52、地獄火 1.63、小牛 3.46、Grison 2.56、麻雀 3.66、戰斧 5.56、Shahed 3.5、白蟻 4.0、萊茵女兒 6.3、V1 8.3、鷹擊 11.1、現役巡航 7.0、白蛉 9.7、圓點U 6.4、現役彈道 12.0、V2 14.0、民兵3 18.2。
-- 圓點U 2026-10-27 改用自有貼圖，drawSize 3.3。臨時工具 `.source/DMSE/Dev/MissileSizeTuner.cs`（debug「DMSE Missile Size」，V8），調完後刪除。
+- 圓點U 2026-10-27 改用自有貼圖，drawSize 3.3。臨時工具 `.source/DMSE/Dev/MissileSizeTuner.cs`（已刪除）（debug「DMSE Missile Size」，V8），調完後刪除。
 
 ## 8. 驗證與風險
 
@@ -94,3 +94,4 @@
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 1.1 | 2026-12-07 | 程式隨飛彈系統搬進 FFF（2026-11-26）：型別、Def 名與程式路徑改用 FFF 新名；文中的測試編號（BVRTests／BVRAcceptance，2026-11-22 移除）只是當時的驗收紀錄。 |

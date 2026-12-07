@@ -1,10 +1,25 @@
 # Combat Extended 支持評估（1.7）
 
-版本：1.0（第一版）｜定稿日期：2026-11-20｜狀態：第一版定稿
+版本：2.0｜日期：2026-12-07｜狀態：依實作現況改寫
 
-實作狀態：評估完成（CE 尚無 1.7 版，移植後須重查 API）
+實作狀態：**已實作**（2026-11-23，對本機 CE 1.7 `modVersion 17.0`）；C# 部分 2026-11-26 搬進 FFF 的 `FortifiedCE`。只做過載入測試與單項爆炸／禁射測試，砲塔實戰未完整驗證。
 
-證據：CE **1.6.7.4.0**（`2890901044/Assemblies/CombatExtended.dll`）＋ DMSE 1.7 ＋ RimWorld 1.7 反編譯交叉核對。⚠️ CE 目前**沒有 1.7 版**，以下 API 名稱都是 1.6 的，CE 移植後須重新核對。原始完整評估在 `docs/_archive/`。
+§2–§4 是 2026-11-20 依 CE **1.6.7.4.0** 反編譯做的評估，保留作背景；§0 是實際做法。原始完整評估在 `docs/_archive/`。
+
+## 0. 現況（實作）
+
+| 部分 | 位置 | 內容 |
+|---|---|---|
+| 掛鉤 | FFF `Fortified.CombatCompat`（`ICombatCompat`，原版時 `Active == null`） | 砲塔朝向、彈匣查詢／消耗／自動裝填、CE 砲彈發射、NPC 彈匣補給 |
+| CE 實作 | FFF `_Sources/FortifiedCE/Aerospace/`（namespace `FortifiedCE`，1.7 限定） | `CECombatCompat`、`MissileExplosionCE`＋`ModExtension_CEExplosion`、`Building_WorldArtilleryCE` 與子類 `Building_LongRangeGunCE`、`Building_HeavyMortarCE` |
+| XML | DMSE `1.7/CE/`（`IfModActive` CE 才載入） | 彈藥、砲塔與武器補丁、`Missiles_CE.xml`（每種彈體的貫穿與破片）；類別寫 `FortifiedCE.*` |
+| 舊存檔對照 | FFF `1.7/CE/Defs/FFF_CERenames.xml` | 原 `DMSE.CE` 型別 |
+
+- **超視距火砲**：Empero 與重迫擊砲在 CE 下換成 CE 砲塔子類，隱藏 CE 自己的 `Command_ArtilleryTarget`，世界射擊只走 FFF。彈源是 CE 彈匣，缺彈時等待而不是取消。舊存檔裡的這兩種建築要重建。
+- **導彈爆炸**：所有導彈爆炸與直擊都經過 `MissileExplosion.Do`／`DirectArmorPenetration`；CE 下改用 `GenExplosionCE`，加上依 155 mm 比例縮放的破片。17 種彈體的貫穿 = clamp(48·√炸藥公斤, 62, 320)，破片 = 20·√破片金屬公斤（上限 60 大／120 小），依據寫在 `Missiles_CE.xml` 的註解。
+- **CIWS 與砲塔彈藥**：CE 下 DMSE 砲塔都不留 `CompRefuelable`；CIWS 用 CE 彈匣（每發消耗 `fuelPerShot` 發）。
+- **禁射**：`TurretHoldFireUtility.HoldingFire` 同時管 CIWS、攔截彈發射器與世界火砲（原版與 CE 都適用）。
+- **已知限制**：CE 的玩家砲塔生成時彈匣是空的；CE 的 `MergeExplosions` 會把同格同時的爆炸傷害相加（CE 的設計）。
 
 ## 1. 結論
 
@@ -33,9 +48,9 @@ CE 不管的子系統：BVR 世界層、導彈飛行、組裝、發射架、氣�
 
 原本是 `Building_MissileRack`＋`CompBuildingTurretGun : CompTurretGun`，CE 彈藥鏈接不上。改為：
 
-- `IMissileRack` 介面（`MissileBase/IMissileRack.cs`）＋ `CompMissileRackStorage`（`ThingComp, IThingHolder, IStoreSettingsParent`），`Building_MissileRack` 實作同介面；全專案 30 處引用改走介面。`ITab_Storage` 會自己在 comp 找 `IStoreSettingsParent`。
+- `IMissileRack` 介面（`_Fortified-Framework/_Sources/Fortified/Aerospace/MissileSites/IMissileRack.cs`）＋ `CompMissileRackStorage`（`ThingComp, IThingHolder, IStoreSettingsParent`），`Building_MissileRack` 實作同介面；全專案 30 處引用改走介面。`ITab_Storage` 會自己在 comp 找 `IStoreSettingsParent`。
 - `CompMissileLauncher.HeldContainer` 先找 comp 再退回 `IThingHolder`。
-- 野戰防空砲 def：`thingClass=Building_TurretGun`、`turretGunDef=DMSE_Gun_FieldAirDefense`、`turretTopDrawSize 4`、儲存 comp；維持全自動（不掛 `CompMannable`，否則 `CompBVRDevice.IsOperational` 會讓整座平台隨砲手停擺）。
+- 野戰防空砲 def：`thingClass=Building_TurretGun`、`turretGunDef=DMSE_Gun_FieldAirDefense`、`turretTopDrawSize 4`、儲存 comp；維持全自動（不掛 `CompMannable`，否則 `CompAirDefenseDevice.IsOperational` 會讓整座平台隨砲手停擺）。
 - CE 補丁：`DMSE_Gun_FieldAirDefense` 套 `MakeGunCECompatible`（`AmmoSet_30x165mm`，彈匣 300、換彈 10 秒）。
 - 未驗證：TurretTop 視覺、舊存檔（thingClass 改變）、CE 下 autoloader 補彈手感。
 
@@ -45,9 +60,11 @@ CE 不管的子系統：BVR 世界層、導彈飛行、組裝、發射架、氣�
 2. 把單兵防空具改成 CE apparel 武器。
 3. 為 CE 另開 `*_CE` Def 樹；維持「原 def ＋ `1.7/CE` patch」。
 
-## 5. CE 1.7 移植時要重查的符號
+## 5. 待辦
 
-`Building_TurretGunCE`、`Building_CIWS_CE`、`Verb_ShootCE`／`VerbCIWSSkyfaller`、`CompAmmoUser`、`CompCIWSImpactHandler`、`GenExplosionCE`、`ArmorUtilityCE`、`PatchOperationMakeGunCECompatible`。千禧年彈匣 300 發 vs 原版 600 燃料／1800 發仍待平衡。
+- `FortifiedCE` 是對 FFF 內附的 `_Sources/CombatExtended.dll` 編譯，不是本機 CE 17.0；CE 更新後要重新建置並確認 `Building_TurretGunCE`、`CompAmmoUser`、`GenExplosionCE` 等符號。
+- 千禧年彈匣 300 發 vs 原版 600 燃料／1800 發仍待平衡。
+- 在遊戲內實際讓 CE 砲塔、CIWS 與世界火砲交戰一輪。
 
 ---
 
@@ -56,3 +73,4 @@ CE 不管的子系統：BVR 世界層、導彈飛行、組裝、發射架、氣�
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0（第一版） | 2026-11-20 | 第一版定稿：以既有內容整份回寫，加入版本標記；技術內容未變。 |
+| 2.0 | 2026-12-07 | 加入 §0 實作現況（2026-11-23 做法、2026-11-26 C# 搬進 FFF `FortifiedCE`）；§5 改成待辦。 |

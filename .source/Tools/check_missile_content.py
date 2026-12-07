@@ -37,7 +37,7 @@ except AttributeError:
     pass
 
 # Since 2026-11 the missile framework (classes, the generic namer pack, framework defs and their translations)
-# lives in FFF (Fortified-Framework, 1.7/Odyssey), so DMSE content is checked together with it.
+# lives in FFF (Fortified-Framework, 1.7/Missiles and 1.7/Odyssey), so DMSE content is checked together with it.
 # Usage: check_missile_content.py [DMSE root] [FFF root]; FFF defaults to $FFF_ROOT, then ../_Fortified-Framework.
 root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 if len(sys.argv) > 2:
@@ -51,8 +51,8 @@ if not (fff / 'About/About.xml').is_file():
     sys.exit(2)
 
 # 1.7 load folders with Odyssey active (CE folders excluded).
-def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Odyssey/Defs']
-language_dirs = [root / '1.7/Languages', fff / '1.7/Languages', fff / '1.7/Odyssey/Languages']
+def_dirs = [root / '1.7/Defs', fff / '1.6/Defs', fff / '1.7/Defs', fff / '1.7/Missiles/Defs', fff / '1.7/Odyssey/Defs']
+language_dirs = [root / '1.7/Languages', fff / '1.7/Languages', fff / '1.7/Missiles/Languages', fff / '1.7/Odyssey/Languages']
 errors = []
 
 
@@ -380,7 +380,7 @@ def inherited(node, path):
 
 
 texture_roots = [root / '1.7/Textures', root / 'Textures', fff / 'Textures', fff / '1.6/Textures',
-                 fff / '1.7/Textures', fff / '1.7/Odyssey/Textures']
+                 fff / '1.7/Textures', fff / '1.7/Missiles/Textures', fff / '1.7/Odyssey/Textures']
 launch_classes = ('Fortified.CompProperties_EffecterHotLaunch', 'Fortified.CompProperties_EffecterColdLaunch')
 for name, body in bodies.items():
     icon = body.findtext('expandingIconPath')

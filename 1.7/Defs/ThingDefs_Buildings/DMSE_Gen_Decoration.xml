@@ -351,7 +351,7 @@
   <ThingDef ParentName="DMSE_BaseStructuralFrame">
     <defName>DMSE_FieldStructure_AmmoStorage</defName>
     <label>field ammo storage</label>
-    <description>A sealed ammunition locker for field structures. Holds up to eight missiles.</description>
+    <description>A sealed ammunition locker for field structures. Holds up to eight missiles. Detonates when badly damaged while loaded.</description>
     <graphicData>
       <texPath>Things/Building/FieldStructures/ammoStorage</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -359,6 +359,7 @@
       <drawOffset>(0,-0.01,0)</drawOffset>
     </graphicData>
     <size>(1,3)</size>
+    <tickerType>Normal</tickerType>
     <statBases>
       <MaxHitPoints>975</MaxHitPoints>
     </statBases>
@@ -440,6 +441,15 @@
         </extraGraphic>
       </li>
       <li Class="Fortified.CompProperties_MissileRackStorage" />
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
+      </li>
     </comps>
   </ThingDef>
 

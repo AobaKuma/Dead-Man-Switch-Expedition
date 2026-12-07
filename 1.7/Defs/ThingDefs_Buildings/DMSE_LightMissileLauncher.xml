@@ -54,7 +54,7 @@
   <ThingDef ParentName="DMSE_TiltLauncherBase">
     <defName>DMSE_Building_LightMissileLauncher</defName>
     <label>tilt-launch container</label>
-    <description>An angled launch box that holds four light missiles. It loads and fires on its own, giving a solid salvo from a small footprint.\n\nRequires power. Strike missiles are launched at targets beyond the map. Surface-to-air and dual-role missiles are also fired by the fire-control network as interceptors.</description>
+    <description>An angled launch box that holds four light missiles. It loads and fires on its own, giving a solid salvo from a small footprint.\n\nRequires power. Strike missiles are launched at targets beyond the map. Surface-to-air and dual-role missiles are also fired by the fire-control network as interceptors. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <graphicData>
       <texPath>Things/Building/MissileLauncher4X/building</texPath>
@@ -156,6 +156,15 @@
           </li>
         </extraGraphic>
       </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
+      </li>
     </comps>
     <inspectorTabs>
       <li>RimWorld.ITab_Storage</li>
@@ -173,7 +182,7 @@
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_LightMissileVLS</defName>
     <label>light vertical launch cell</label>
-    <description>A semi-buried vertical launch unit set flush with the ground, holding four light missiles.\n\nCannot be built on a gravship.</description>
+    <description>A semi-buried vertical launch unit set flush with the ground, holding four light missiles.\n\nIts armor and blast venting keep a loaded missile from cooking off until it is nearly destroyed, and contain the blast.\n\nCannot be built on a gravship.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <uiIconPath>Things/Building/MissileSilo_Small/icon</uiIconPath>
     <graphicData>
@@ -262,6 +271,15 @@
         <reloadCooldownTicks>240</reloadCooldownTicks>
         <interceptorTravelTicks>300</interceptorTravelTicks>
       </li>
+      <!-- 殉爆（發射井類型）：裝甲井體與洩壓設計，耐久低於 10% 才點燃引信，爆炸範圍減半、上限 5.9 格。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.4</missileRadiusFactor>
+        <maxExplosiveRadius>5.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.1</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
+      </li>
     </comps>
     <inspectorTabs>
       <li>RimWorld.ITab_Storage</li>
@@ -280,7 +298,7 @@
   <ThingDef ParentName="DMSE_VerticalLauncherBase">
     <defName>DMSE_Building_NLOSLauncher</defName>
     <label>NLOS launch box</label>
-    <description>A boxed vertical launcher packing fifteen light missiles into a small footprint, with one cell given over to its independent fire-control unit. Its own battery allows flexible use in special situations.\n\nCannot be built on a gravship.</description>
+    <description>A boxed vertical launcher packing fifteen light missiles into a small footprint, with one cell given over to its independent fire-control unit. Its own battery allows flexible use in special situations.\n\nDetonates when badly damaged while loaded.\n\nCannot be built on a gravship.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <uiIconPath>Things/Building/MissileSilo_NLOS/icon</uiIconPath>
     <graphicData>
@@ -381,6 +399,15 @@
         <interceptorSkyfaller>DMSE_Launch_LegacyInterceptor</interceptorSkyfaller>
         <reloadCooldownTicks>180</reloadCooldownTicks>
         <interceptorTravelTicks>300</interceptorTravelTicks>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <inspectorTabs>

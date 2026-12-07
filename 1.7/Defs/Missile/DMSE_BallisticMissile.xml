@@ -110,6 +110,13 @@
     <researchPrerequisites>
       <li>DMSE_LoiteringMunitions</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：子彈藥：殉爆半徑 +1、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.4</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 鎢芯穿甲：貫穿厚岩頂、2 格爆炸，用於打擊地下設施。 -->
@@ -211,6 +218,13 @@
       <Steel>50</Steel>
       <Chemfuel>80</Chemfuel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：子彈藥：殉爆半徑 +1、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.4</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 反碉堡酬載：穿透厚岩頂後在內部引爆；小半徑高穿甲爆炸，並對爆心附近建築施加額外結構傷害。
@@ -230,6 +244,12 @@
       <Steel>60</Steel>
       <Plasteel>30</Plasteel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：反碉堡裝藥：殉爆半徑 +1 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 反粒子酬載：裝進一枚原版反物質彈頭（Shell_AntigrainWarhead），效果與原版完全相同（Bullet_Shell_AntigrainWarhead）：
@@ -265,6 +285,13 @@
     <researchPrerequisites>
       <li>DMSE_StrategicSystems</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：反粒子載荷：約束失效，殉爆半徑 +8、易起火（對照原版反粒子彈頭殉爆） -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>8</radiusOffset>
+        <chanceToStartFire>0.6</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 核彈酬載（2026-11-30）：Fortified.PayloadEffect_Nuclear。半徑以 N/9 縮放：先進彈道 N=9 為 1 倍，先進巡航（戰術核巡航飛彈）N=6 約 0.67 倍。
@@ -358,6 +385,12 @@
     <researchPrerequisites>
       <li>DMSE_StrategicSystems</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：核載荷：只有內爆透鏡的常規炸藥殉爆，不會產生核爆；半徑 +2 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>2</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
 </Defs>

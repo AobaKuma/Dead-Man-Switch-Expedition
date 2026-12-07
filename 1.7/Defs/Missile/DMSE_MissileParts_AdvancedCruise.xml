@@ -227,6 +227,13 @@
     <researchPrerequisites>
       <li>DMSE_StrategicSystems</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：子彈藥：殉爆半徑 +1、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.4</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 反碉堡酬載：穿透厚岩頂後在內部引爆；小半徑高穿甲爆炸，並對爆心附近建築施加額外結構傷害。
@@ -249,6 +256,12 @@
     <researchPrerequisites>
       <li>DMSE_StrategicSystems</li>
     </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：反碉堡裝藥：殉爆半徑 +1 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <Fortified.MissilePartDef>

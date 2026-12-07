@@ -63,7 +63,7 @@
 
   <!-- EN: field ammo storage -->
   <DMSE_FieldStructure_AmmoStorage.label>野战弹药库</DMSE_FieldStructure_AmmoStorage.label>
-  <!-- EN: A sealed ammunition locker for field structures. Holds up to eight missiles. -->
-  <DMSE_FieldStructure_AmmoStorage.description>为野战结构储存导弹的密封弹药库，可存放 8 枚导弹。</DMSE_FieldStructure_AmmoStorage.description>
+  <!-- EN: A sealed ammunition locker for field structures. Holds up to eight missiles. Detonates when badly damaged while loaded. -->
+  <DMSE_FieldStructure_AmmoStorage.description>为野战结构储存导弹的密封弹药库，可存放 8 枚导弹。装有弹药时若严重受损会殉爆。</DMSE_FieldStructure_AmmoStorage.description>
   
 </LanguageData>

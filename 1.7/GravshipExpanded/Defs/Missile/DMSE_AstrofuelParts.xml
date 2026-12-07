@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 只在 Vanilla Gravship Expanded 啟用時載入（LoadFolders：1.7/GravshipExpanded）。
+       使用 VGE 星宇燃料（VGE_Astrofuel）的彈頭與推進部；研究需求 VGE_AstrofuelRefining。
+       Loaded only with Vanilla Gravship Expanded. Astrofuel warheads and motors. -->
+
+  <!-- ==================== 彈頭 Warhead ==================== -->
+
+  <!-- 星火彈頭：爆炸傷害型別換成 VGE_AstrofireDamage，爆炸格會點起真空中也不熄滅的星火（VGE_Astrofire）。
+       熱傷害依建築可燃性縮放（scaleDamageToBuildingsBasedOnFlammability），對鋼鐵／石造結構弱。 -->
+  <Fortified.MissilePartDef>
+    <defName>DMSE_Warhead_Astrofuel</defName>
+    <label>astrofire warhead</label>
+    <designWord>Astrofire</designWord>
+    <description>A fuel-air warhead filled with astrofuel. It bursts into a wide cloud of pink astrofire that keeps burning even in vacuum. It is deadly to people and anything flammable, but it does little to steel and stone structures.</description>
+    <category>Warhead</category>
+    <compatibleBodies>
+      <li>DMSE_MissileBody_Moskit</li>
+      <li>DMSE_MissileBody_Oniks</li>
+      <li>DMSE_MissileBody_Yj</li>
+      <li>DMSE_MissileBody_Tochka</li>
+      <li>DMSE_MissileBody_AdvancedCruise</li>
+    </compatibleBodies>
+    <explosionRadiusOffset>3</explosionRadiusOffset>
+    <damageAmountOffset>40</damageAmountOffset>
+    <damageDefOverride>VGE_AstrofireDamage</damageDefOverride>
+    <costList>
+      <Steel>30</Steel>
+      <VGE_Astrofuel>30</VGE_Astrofuel>
+    </costList>
+    <researchPrerequisites>
+      <li>VGE_AstrofuelRefining</li>
+    </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：星燃料彈頭：殉爆半徑 +1、幾乎必定起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.9</chanceToStartFire>
+      </li>
+    </modExtensions>
+  </Fortified.MissilePartDef>
+
+  <!-- 輕型版：輕型導彈族與進階輕型彈體。文字借用重型版。 -->
+  <Fortified.MissilePartDef>
+    <defName>DMSE_Light_Warhead_Astrofuel</defName>
+    <sharedTextFrom>DMSE_Warhead_Astrofuel</sharedTextFrom>
+    <category>Warhead</category>
+    <compatibleBodies>
+      <li>DMSE_MissileBody_Light</li>
+      <li>DMSE_MissileBody_Stinger</li>
+      <li>DMSE_MissileBody_Maverick</li>
+      <li>DMSE_MissileBody_Sparrow</li>
+      <li>DMSE_MissileBody_AdvancedLight</li>
+    </compatibleBodies>
+    <explosionRadiusOffset>1.5</explosionRadiusOffset>
+    <damageAmountOffset>20</damageAmountOffset>
+    <damageDefOverride>VGE_AstrofireDamage</damageDefOverride>
+    <costList>
+      <Steel>15</Steel>
+      <VGE_Astrofuel>12</VGE_Astrofuel>
+    </costList>
+    <researchPrerequisites>
+      <li>VGE_AstrofuelRefining</li>
+    </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：星燃料彈頭：殉爆半徑 +1、幾乎必定起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.9</chanceToStartFire>
+      </li>
+    </modExtensions>
+  </Fortified.MissilePartDef>
+
+  <!-- ==================== 推進 Propulsion ==================== -->
+
+  <!-- 星宇燃料液體發動機：比增推發動機（0.6 / 2）更快、更遠。 -->
+  <Fortified.MissilePartDef>
+    <defName>DMSE_Propulsion_Astrofuel</defName>
+    <label>astrofuel liquid motor</label>
+    <designWord>Astro</designWord>
+    <description>A liquid-fuel rocket motor that burns refined astrofuel. It is faster and flies farther than a boosted solid motor.</description>
+    <category>Propulsion</category>
+    <compatibleBodies>
+      <li>DMSE_MissileBody_Moskit</li>
+      <li>DMSE_MissileBody_Oniks</li>
+      <li>DMSE_MissileBody_Yj</li>
+      <li>DMSE_MissileBody_Tochka</li>
+    </compatibleBodies>
+    <worldSpeedFactorOffset>0.8</worldSpeedFactorOffset>
+    <specificImpulseOffset>3</specificImpulseOffset>
+    <costList>
+      <Steel>20</Steel>
+      <VGE_Astrofuel>25</VGE_Astrofuel>
+    </costList>
+    <researchPrerequisites>
+      <li>VGE_AstrofuelRefining</li>
+    </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：星燃料推進：殉爆半徑 +0.5、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>0.5</radiusOffset>
+        <chanceToStartFire>0.6</chanceToStartFire>
+      </li>
+    </modExtensions>
+  </Fortified.MissilePartDef>
+
+  <!-- 進階巡弋版：介於渦扇（0.8 / 0.1）與固態助推器（-0.6、燃料 -15 / 0.5）之間：快，又不犧牲射程。 -->
+  <Fortified.MissilePartDef>
+    <defName>DMSE_AdvCruise_Propulsion_Astrofuel</defName>
+    <label>astrofuel rocket sustainer</label>
+    <designWord>Astro</designWord>
+    <description>A throttleable liquid rocket that burns refined astrofuel for the whole flight. It is much faster than a turbofan and loses little range, but its hot plume is easy to spot.</description>
+    <category>Propulsion</category>
+    <compatibleBodies>
+      <li>DMSE_MissileBody_AdvancedCruise</li>
+    </compatibleBodies>
+    <specificImpulseOffset>0.5</specificImpulseOffset>
+    <worldSpeedFactorOffset>0.4</worldSpeedFactorOffset>
+    <!-- 尾焰熱：雷達較早發現（signatureFactor 大於 1）。 -->
+    <signatureFactor>1.25</signatureFactor>
+    <costList>
+      <Steel>25</Steel>
+      <VGE_Astrofuel>30</VGE_Astrofuel>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_IntegratedCircuits</li>
+      <li>VGE_AstrofuelRefining</li>
+    </researchPrerequisites>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：星燃料推進：殉爆半徑 +0.5、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>0.5</radiusOffset>
+        <chanceToStartFire>0.6</chanceToStartFire>
+      </li>
+    </modExtensions>
+  </Fortified.MissilePartDef>
+
+</Defs>

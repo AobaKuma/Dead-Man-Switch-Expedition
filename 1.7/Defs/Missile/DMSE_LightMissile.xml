@@ -78,6 +78,12 @@
       <Steel>15</Steel>
       <Chemfuel>25</Chemfuel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：燃燒彈頭：殉爆幾乎必定起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <chanceToStartFire>0.9</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 連續桿：用作攔截彈時 +N×5% 命中率。 -->
@@ -201,6 +207,12 @@
       <Steel>15</Steel>
       <Chemfuel>20</Chemfuel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：高爆載荷：殉爆半徑 +1.5 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1.5</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 誘餌酬載（波次打擊 P4）：雷達反射器與訊號增強器取代次級裝藥，雷達截面 ×2：
@@ -233,6 +245,12 @@
       <Steel>10</Steel>
       <Chemfuel>10</Chemfuel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：毒氣載荷：殉爆時外洩毒氣 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <postExplosionGasType>ToxGas</postExplosionGasType>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <!-- 箔條／干擾絲：只有一發，最便宜的斷鎖手段。 -->

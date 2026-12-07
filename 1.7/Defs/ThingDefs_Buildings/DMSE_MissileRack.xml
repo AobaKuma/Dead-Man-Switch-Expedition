@@ -11,7 +11,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_LoiteringRack</defName>
     <label>loitering munition rack</label>
-    <description>A rack that holds loitering munitions. Stored munitions do not deteriorate.</description>
+    <description>A rack that holds loitering munitions. Stored munitions do not deteriorate. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <graphicData>
@@ -26,7 +26,7 @@
     <fillPercent>0.45</fillPercent>
     <staticSunShadowHeight>0.1</staticSunShadowHeight>
     <drawerType>RealtimeOnly</drawerType>
-    <tickerType>Never</tickerType>
+    <tickerType>Normal</tickerType>
     <constructEffect>ConstructMetal</constructEffect>
     <designationCategory>DMSE_BVRCategory</designationCategory>
     <designatorDropdown>DMSE_MissileRacks</designatorDropdown>
@@ -94,6 +94,15 @@
           <rotation>-90</rotation>
         </west>
       </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
+      </li>
     </comps>
     <inspectorTabs>
       <li>RimWorld.ITab_Storage</li>
@@ -107,7 +116,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_MissileRack</defName>
     <label>missile rack</label>
-    <description>A rack that holds up to four light missiles. Stored missiles do not deteriorate.</description>
+    <description>A rack that holds up to four light missiles. Stored missiles do not deteriorate. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <graphicData>
@@ -122,7 +131,7 @@
     <fillPercent>0.45</fillPercent>
     <staticSunShadowHeight>0.1</staticSunShadowHeight>
     <drawerType>MapMeshAndRealTime</drawerType>
-    <tickerType>Never</tickerType>
+    <tickerType>Normal</tickerType>
     <constructEffect>ConstructMetal</constructEffect>
     <designationCategory>DMSE_BVRCategory</designationCategory>
     <designatorDropdown>DMSE_MissileRacks</designatorDropdown>
@@ -218,6 +227,15 @@
           </li>
         </extraGraphic>
       </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
+      </li>
     </comps>
     <!-- 敵方陣地生成時自動填充：Industrial 以上填巡弋，Spacer 以上額外允許攔截彈混填。 -->
     <modExtensions>
@@ -254,7 +272,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_CruiseMissileRack</defName>
     <label>cruise missile rack</label>
-    <description>A rack that holds up to two medium missiles. Stored missiles do not deteriorate.</description>
+    <description>A rack that holds up to two medium missiles. Stored missiles do not deteriorate. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <graphicData>
@@ -269,7 +287,7 @@
     <fillPercent>0.45</fillPercent>
     <staticSunShadowHeight>0.1</staticSunShadowHeight>
     <drawerType>MapMeshAndRealTime</drawerType>
-    <tickerType>Never</tickerType>
+    <tickerType>Normal</tickerType>
     <constructEffect>ConstructMetal</constructEffect>
     <designationCategory>DMSE_BVRCategory</designationCategory>
     <designatorDropdown>DMSE_MissileRacks</designatorDropdown>
@@ -353,6 +371,15 @@
             <drawOffset>(0,0.75,0)</drawOffset>
           </li>
         </extraGraphic>
+      </li>
+      <!-- 殉爆：耐久低於 30% 點燃引信；威力依裝載導彈的彈體、彈頭與載荷計算，空平台不爆。 -->
+      <li Class="Fortified.CompProperties_MissileCookOff">
+        <missileRadiusFactor>0.8</missileRadiusFactor>
+        <maxExplosiveRadius>9.9</maxExplosiveRadius>
+        <startWickHitPointsPercent>0.3</startWickHitPointsPercent>
+        <wickTicks>240~360</wickTicks>
+        <chanceToStartFire>0.3</chanceToStartFire>
+        <damageFalloff>true</damageFalloff>
       </li>
     </comps>
     <!-- 敵方陣地生成時自動填充：Industrial 以上填巡弋，Spacer 以上額外允許攔截彈混填。 -->

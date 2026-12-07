@@ -267,6 +267,13 @@
       <Steel>25</Steel>
       <Chemfuel>15</Chemfuel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：子彈藥：殉爆半徑 +1、易起火 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+        <chanceToStartFire>0.4</chanceToStartFire>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <Fortified.MissilePartDef>
@@ -304,6 +311,12 @@
       <Steel>30</Steel>
       <Plasteel>15</Plasteel>
     </costList>
+    <!-- 殉爆修正（Fortified.CompMissileCookOff）：反碉堡裝藥：殉爆半徑 +1 -->
+    <modExtensions>
+      <li Class="Fortified.MissileCookOffExtension">
+        <radiusOffset>1</radiusOffset>
+      </li>
+    </modExtensions>
   </Fortified.MissilePartDef>
 
   <Fortified.MissilePartDef>
