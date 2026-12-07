@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_Make_ChemfuelFromIce.label>以冰塊製造化合燃料</DMSE_Make_ChemfuelFromIce.label>
+  <DMSE_Make_ChemfuelFromIce.description>提取小行星冰塊中的甲烷與電解水分子得到的氫合成為常見的化合燃料。</DMSE_Make_ChemfuelFromIce.description>
+  <DMSE_Make_ChemfuelFromIce.jobString>正在以冰塊提煉化合燃料。</DMSE_Make_ChemfuelFromIce.jobString>
+</LanguageData>

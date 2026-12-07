@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_OpportunitySite_DerelictStation.questNameRules.rulesStrings>
+    <li>questName(p=3)->[stationAdj][station]</li>
+    <li>questName->[station][greekLetter]</li>
+    <li>questName->[stationName][station][RomanNumeral]</li>
+    <li>stationAdj->廢棄的</li>
+    <li>stationAdj->沉寂的</li>
+    <li>stationAdj->漂流的</li>
+    <li>stationAdj->[stationName]</li>
+    <li>stationName->燈塔</li>
+    <li>stationName->守望</li>
+    <li>stationName->哨兵</li>
+    <li>stationName->先鋒</li>
+    <li>stationName->信標</li>
+    <li>stationName->家園</li>
+    <li>stationName->航點</li>
+    <li>stationName->港灣</li>
+    <li>station(p=2)->太空站</li>
+    <li>station->前哨站</li>
+    <li>station->中繼站</li>
+    <li>station->居住站</li>
+    <li>greekLetter->阿爾法</li>
+    <li>greekLetter->貝塔</li>
+    <li>greekLetter->伽瑪</li>
+    <li>greekLetter->德爾塔</li>
+    <li>greekLetter->艾普西隆</li>
+    <li>greekLetter->歐米茄</li>
+  </DMSE_OpportunitySite_DerelictStation.questNameRules.rulesStrings>
+  <DMSE_OpportunitySite_DerelictStation.questDescriptionRules.rulesStrings>
+    <li>questDescription->[discoveryMethod]了一座廢棄軌道站，由殖民先鋒以預製艙段拼組而成。它的電池仍有餘電。\n\n站內的保全系統與自動機兵守衛仍在運作，但儲藏室從未被人洗劫過。\n\n你可以使用逆重船、太空梭或運輸艙前往軌道地點。</li>
+  </DMSE_OpportunitySite_DerelictStation.questDescriptionRules.rulesStrings>
+  <DMSE_OpportunitySite_DerelictStation.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>你發現</DMSE_OpportunitySite_DerelictStation.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>
+  <DMSE_OpportunitySite_DerelictStation.LetterLabelQuestExpired.slateRef>任務失效：[resolvedQuestName]</DMSE_OpportunitySite_DerelictStation.LetterLabelQuestExpired.slateRef>
+  <DMSE_OpportunitySite_DerelictStation.LetterTextQuestExpired.slateRef>太空站的軌道已衰減，在大氣層中燒毀了。任務[resolvedQuestName]失效。</DMSE_OpportunitySite_DerelictStation.LetterTextQuestExpired.slateRef>
+
+</LanguageData>

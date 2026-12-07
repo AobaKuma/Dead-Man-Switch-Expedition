@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_IceMeltTemperature>融化温度</DMSE_IceMeltTemperature>
+  <DMSE_IceMeltTemperatureDesc>在有空气且高于这个温度时冰会逐渐融化，冻结其中的甲烷、氨与二氧化碳会挥发成烟雾。温度越高融得越快。真空中不会融化。</DMSE_IceMeltTemperatureDesc>
+  <DMSE_IceMelting>融化中：约 {0} 后全部融光</DMSE_IceMelting>
+  <!-- 軌道資料終端 / Orbital data terminal -->
+  <DMSE_QuestDiscoveredFromStationData>解密的轨道追踪数据揭示了</DMSE_QuestDiscoveredFromStationData>
+  <DMSE_HackRevealNothing>{SUBJECT_definite}的数据库里没有可用的轨道追踪数据。</DMSE_HackRevealNothing>
+</LanguageData>

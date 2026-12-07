@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_OpportunitySite_DerelictStation.questNameRules.rulesStrings>
+    <li>questName(p=3)->[stationAdj][station]</li>
+    <li>questName->[station][greekLetter]</li>
+    <li>questName->[stationName][station][RomanNumeral]</li>
+    <li>stationAdj->废弃的</li>
+    <li>stationAdj->沉寂的</li>
+    <li>stationAdj->漂流的</li>
+    <li>stationAdj->[stationName]</li>
+    <li>stationName->灯塔</li>
+    <li>stationName->守望</li>
+    <li>stationName->哨兵</li>
+    <li>stationName->先锋</li>
+    <li>stationName->信标</li>
+    <li>stationName->家园</li>
+    <li>stationName->航点</li>
+    <li>stationName->港湾</li>
+    <li>station(p=2)->太空站</li>
+    <li>station->前哨站</li>
+    <li>station->中继站</li>
+    <li>station->居住站</li>
+    <li>greekLetter->阿尔法</li>
+    <li>greekLetter->贝塔</li>
+    <li>greekLetter->伽玛</li>
+    <li>greekLetter->德尔塔</li>
+    <li>greekLetter->艾普西隆</li>
+    <li>greekLetter->欧米茄</li>
+  </DMSE_OpportunitySite_DerelictStation.questNameRules.rulesStrings>
+  <DMSE_OpportunitySite_DerelictStation.questDescriptionRules.rulesStrings>
+    <li>questDescription->[discoveryMethod]一座废弃轨道站，由殖民先锋以预制舱段拼组而成。它的电池仍有余电。\n\n站内的安保系统与自动机兵守卫仍在运作，但储藏室从未被人洗劫过。\n\n你可以使用逆重船、穿梭机或运输舱前往轨道地点。</li>
+  </DMSE_OpportunitySite_DerelictStation.questDescriptionRules.rulesStrings>
+  <DMSE_OpportunitySite_DerelictStation.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>你已发现</DMSE_OpportunitySite_DerelictStation.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>
+  <DMSE_OpportunitySite_DerelictStation.LetterLabelQuestExpired.slateRef>任务失效：[resolvedQuestName]</DMSE_OpportunitySite_DerelictStation.LetterLabelQuestExpired.slateRef>
+  <DMSE_OpportunitySite_DerelictStation.LetterTextQuestExpired.slateRef>太空站的轨道已衰减，在大气层中烧毁了。任务[resolvedQuestName]失效。</DMSE_OpportunitySite_DerelictStation.LetterTextQuestExpired.slateRef>
+
+</LanguageData>

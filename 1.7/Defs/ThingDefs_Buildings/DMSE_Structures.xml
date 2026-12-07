@@ -79,17 +79,20 @@
     </comps>
   </ThingDef>
 
-  <!-- 平台用的逆重船船體：沿用原版 GravshipHull 的貼圖與數值，改為只能蓋在本模組的平台上；
-       掛 AngledHullExtension，斜角補全沿用原版斜角船體貼圖（純繪製，見 Platform/SectionLayer_PlatformHull.cs） -->
+  <!-- 平台船體（2026-12-06 與原本的軌道結構牆 DMSE_OrbitalStructureWall 合併；defName 沿用，劇本結構與舊存檔都用它）：
+       氣密金屬牆，圖集 Wall_Atlas_OrbitalStructure（灰階、吃材料色），哪裡都能蓋。
+       掛 AngledHullExtension（onlyOnPlatform）：只有構成斜角的兩段牆都蓋在平台（FFF_Platform）上時才補斜角
+       （貼圖 Wall/OrbitalStructureAngled/Angled_*，純繪製，見 FFF 的 Fortified.SectionLayer_AngledHull）；平台外是一般直角牆。 -->
   <ThingDef ParentName="Wall">
     <defName>DMSE_PlatformHull</defName>
     <label>platform hull</label>
-    <description>A strong airtight wall that prevents oxygen leaks in the vacuum of space. A variant of the gravship hull that anchors into orbital platform decking instead of substructure, so it can only be built on platforms. Hull sections that touch only at their corners are joined into a smooth diagonal wall.</description>
+    <description>A strong airtight wall of ribbed metal bulkhead sections, the kind used in orbital stations. It can be built anywhere; on orbital platform decking, sections that touch only at their corners are joined into a smooth diagonal wall, and the outer corners of the platform are bevelled.</description>
     <designationCategory>Odyssey</designationCategory>
     <uiOrder>1801</uiOrder>
-    <uiIconPath>Things/Building/Linked/GravshipHull/GravshipHull_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/Wall/Wall_Atlas_OrbitalStructure_UI</uiIconPath>
+    <uiIconPathsStuff Inherit="False"/>
     <graphicData>
-      <texPath>Things/Building/Linked/GravshipHull/GravshipHull_Atlas</texPath>
+      <texPath>Things/Building/Wall/Wall_Atlas_OrbitalStructure</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <researchPrerequisites>
@@ -104,14 +107,18 @@
     <building>
       <isAirtight>true</isAirtight>
     </building>
-    <terrainAffordanceNeeded>FFF_Platform</terrainAffordanceNeeded>
+    <!-- 固定要 Medium：輕型平台（DMS_LightPlatform）沒有 Heavy，若用材料決定的承重，FFF 結構生成會把牆底下的平台地形擦掉 -->
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
     <stuffCategories Inherit="False">
       <li>Metallic</li>
     </stuffCategories>
     <comps Inherit="False"/>
     <modExtensions>
-      <li Class="Fortified.AngledHullExtension"/>
+      <li Class="Fortified.AngledHullExtension">
+        <texPathPrefix>Things/Building/Wall/OrbitalStructureAngled/Angled_</texPathPrefix>
+        <onlyOnPlatform>true</onlyOnPlatform>
+      </li>
     </modExtensions>
   </ThingDef>
 

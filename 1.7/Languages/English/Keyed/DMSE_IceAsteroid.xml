@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_IceMeltTemperature>Melting temperature</DMSE_IceMeltTemperature>
+  <DMSE_IceMeltTemperatureDesc>Above this temperature, in air, the ice melts away and its frozen methane, ammonia and carbon dioxide boil off as smoke. The warmer it is, the faster it melts. It does not melt in vacuum.</DMSE_IceMeltTemperatureDesc>
+  <DMSE_IceMelting>Melting: all gone in about {0}</DMSE_IceMelting>
+  <!-- 軌道資料終端 / Orbital data terminal -->
+  <DMSE_QuestDiscoveredFromStationData>Decrypted orbital tracking data has revealed</DMSE_QuestDiscoveredFromStationData>
+  <DMSE_HackRevealNothing>The archive of {SUBJECT_definite} held no usable orbital tracking data.</DMSE_HackRevealNothing>
+</LanguageData>

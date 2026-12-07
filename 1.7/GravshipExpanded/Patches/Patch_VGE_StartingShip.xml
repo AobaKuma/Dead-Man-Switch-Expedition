@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		「叛逃者」開局船塢（DMSE_Shipyard）在 VGE 下的調整。
+		VGE 的氧氣泵要從氧氣管網取氧，船塢中央的轉移船塞滿了，沒有空地自動放氧氣槽，
+		所以把轉移船右側燃料艙的一座燃料筒倉（3x3）換成同尺寸的 VGE 大型氧氣槽。
+		管線與加滿燃料／氧氣由 DMSE_VGE_Patch.dll 的 StartingShipVGE 在開局時處理（隱藏管線、依島連接）。
+		外圍船塢有空地，氧氣槽由程式自動放置。改動 Scenario.xml 中這座筒倉的位置時要同步更新這裡。
+		Under VGE, oxygen pumps draw from an oxygen net. The shipyard's inner transfer ship has no free ground
+		for an oxygen tank, so one of its fuel silos becomes a VGE large oxygen tank (same 3x3 footprint).
+		Pipes and filling are done at game start by StartingShipVGE in DMSE_VGE_Patch.dll.
+	-->
+
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationRemove">
+				<xpath>/Defs/Fortified.Structures.FFF_StructureDef[defName="DMSE_Shipyard"]/elements/li[def="DMSE_FuelSiloTank"]/posList/li[.="(57, 0, 57)"]</xpath>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/Fortified.Structures.FFF_StructureDef[defName="DMSE_Shipyard"]/elements</xpath>
+				<value>
+					<li Class="Fortified.Structures.FFF_Element_Thing">
+						<def>VGE_LargeOxygenTank</def>
+						<pos>(57, 0, 57)</pos>
+					</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

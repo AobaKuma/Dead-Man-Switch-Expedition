@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_IceMeltTemperature>融化溫度</DMSE_IceMeltTemperature>
+  <DMSE_IceMeltTemperatureDesc>在存放環境中有空氣且高於這個溫度時會逐漸融化，凍結其中的甲烷、氨與二氧化碳會揮發成煙霧。溫度越高融得越快。</DMSE_IceMeltTemperatureDesc>
+  <DMSE_IceMelting>融化中：{0}後全部揮發</DMSE_IceMelting>
+  <!-- 軌道資料終端 / Orbital data terminal -->
+  <DMSE_QuestDiscoveredFromStationData>解密的軌道追蹤資料揭露</DMSE_QuestDiscoveredFromStationData>
+  <DMSE_HackRevealNothing>{SUBJECT_definite}的資料庫裡沒有可用的軌道追蹤資料。</DMSE_HackRevealNothing>
+</LanguageData>

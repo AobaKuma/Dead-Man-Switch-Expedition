@@ -19,3 +19,6 @@
 # RimWorld 1.7 asset packs baked on Workshop upload (and their local sidecars)
 Assets.zip
 Assets.zip.*
+
+# 遊戲內自動測試的隔離存檔資料夾（run_autotest.ps1）In-game auto test run folder
+/.source/DMSE.AutoTest/bin/

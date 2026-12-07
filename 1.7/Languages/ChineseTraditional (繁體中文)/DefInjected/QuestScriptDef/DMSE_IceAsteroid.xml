@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_OpportunitySite_IceAsteroid.questNameRules.rulesStrings>
+    <li>questName(p=2)->冰小行星[greekLetter]</li>
+    <li>questName->[iceAdj]冰小行星</li>
+    <li>iceAdj->冰封的</li>
+    <li>iceAdj->蒼白的</li>
+    <li>iceAdj->漂流的</li>
+    <li>iceAdj->沉寂的</li>
+    <li>greekLetter->阿爾法</li>
+    <li>greekLetter->貝塔</li>
+    <li>greekLetter->伽瑪</li>
+    <li>greekLetter->德爾塔</li>
+    <li>greekLetter->艾普西隆</li>
+    <li>greekLetter->歐米茄</li>
+  </DMSE_OpportunitySite_IceAsteroid.questNameRules.rulesStrings>
+  <DMSE_OpportunitySite_IceAsteroid.questDescriptionRules.rulesStrings>
+    <li>questDescription->[discoveryMethod]了一顆環繞行星的冰質小行星位置。它灰白色的外殼是由水、甲烷、氨與二氧化碳凍成的古老冰層，可以開採並提煉成化合燃料。你沒有偵測到任何生命跡象。\n\n可以用運輸艙、穿梭機或逆重船抵達這顆小行星。出發前請讓殖民者穿好足夠的軌道裝備。</li>
+  </DMSE_OpportunitySite_IceAsteroid.questDescriptionRules.rulesStrings>
+  <DMSE_OpportunitySite_IceAsteroid.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>你發現</DMSE_OpportunitySite_IceAsteroid.root.nodes.IsSet.elseNode.nodes.Set.value.slateRef>
+
+</LanguageData>

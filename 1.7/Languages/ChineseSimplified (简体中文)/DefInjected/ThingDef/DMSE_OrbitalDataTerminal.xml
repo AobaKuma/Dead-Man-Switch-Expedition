@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_OrbitalDataTerminal.label>轨道数据终端</DMSE_OrbitalDataTerminal.label>
+  <DMSE_OrbitalDataTerminal.description>殖民先锋留下的导航与测绘终端。它的数据库仍存有附近太空站与小行星的轨道追踪数据。\n\n骇入它来解密数据库，就能揭露一个轨道地点的位置。这个地点只能在有限时间内抵达，之后它的轨道就会漂离可达范围。</DMSE_OrbitalDataTerminal.description>
+  <DMSE_OrbitalDataTerminal.comps.CompHackable.notHackedInspectString>骇入以解密轨道追踪数据库。</DMSE_OrbitalDataTerminal.comps.CompHackable.notHackedInspectString>
+  <DMSE_OrbitalDataTerminal.comps.CompHackable.hackedMessage>{HACKER_labelShort}已解密{SUBJECT_definite}的轨道追踪数据库。</DMSE_OrbitalDataTerminal.comps.CompHackable.hackedMessage>
+
+</LanguageData>

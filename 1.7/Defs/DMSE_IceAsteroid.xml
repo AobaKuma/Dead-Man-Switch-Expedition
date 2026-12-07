@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    冰小行星（2026-12-06）
+    軌道層會隨機生成「冰小行星」世界物件；地圖沿用 Odyssey 的 GenStep_BasicAsteroid 造形，
+    再由 DMSE.GenStep_ConvertAsteroidRock 把真空石岩體與地表換成冰（保留少量真空石夾層）。
+    冰岩體沿用 Odyssey 固態冰（SolidIce）的貼圖，採掘產出冰塊，可在生質燃料煉油機提煉成化合燃料。
+    地表就是天然冰面（玩家無法建造），沿用 Odyssey 的小行星地表邊緣貼圖（spaceEdgeGraphicData），以 overrideColor 染成灰白色。
+    冰體除了水冰還含有甲烷、氨與二氧化碳等揮發物，這是能提煉成化合燃料的理由。
+    Ice asteroid: an Orbit-layer location whose map reuses Odyssey's basic asteroid shape, then swaps vacstone rock and
+    ground for ice (a few vacstone inclusions stay). The ice rock reuses Odyssey's solid ice art and yields water ice,
+    refined into chemfuel at the biofuel refinery. The ground is natural ice only (not buildable) and reuses the asteroid
+    surface edge art, tinted grey-white through overrideColor. The ice carries methane, ammonia and carbon dioxide.
+    略帶暖色的 color 是為了抵銷原貼圖的微藍（固態冰約 190,203,206、冰面約 155,164,172），相乘後接近中性灰白；軌道地圖的光照本身偏藍。
+    The slightly warm colors cancel the faint blue of the source textures so the product is neutral grey-white.
+  -->
+
+  <!-- ====== 地表 / Terrain ====== -->
+
+  <!-- 冰小行星的天然地表（不可建造）：香草冰面貼圖 + 灰白色小行星邊緣 -->
+  <TerrainDef ParentName="Ice">
+    <defName>DMSE_IceAsteroidSurface</defName>
+    <label>asteroid ice surface</label>
+    <description>The frozen crust of an icy asteroid: grey-white ice of water, methane, ammonia and carbon dioxide, packed with fine dust.</description>
+    <pathCost>6</pathCost>
+    <color>(240,226,215)</color>
+    <spaceEdgeGraphicData>
+      <overrideColor>(0.72, 0.72, 0.72, 1)</overrideColor>
+    </spaceEdgeGraphicData>
+  </TerrainDef>
+
+
+  <!-- ====== 岩體 / Rock ====== -->
+
+  <!-- 沿用 Odyssey 固態冰的貼圖與手感，但只在冰小行星生成，採掘會產出冰塊 -->
+  <ThingDef ParentName="SolidIceBase" Name="DMSE_AsteroidIceBase">
+    <defName>DMSE_AsteroidIce</defName>
+    <label>asteroid ice</label>
+    <description>Ancient ice locked inside an asteroid, hard-frozen by the cold of space. Besides water it holds frozen methane, ammonia and carbon dioxide, dulled grey by dust. Mining it yields ice chunks, which can be refined into chemfuel.</description>
+    <graphicData>
+      <color>(230,218,212)</color>
+      <linkFlags Inherit="false">
+        <li>SolidIce</li>
+        <li>Rock</li>
+        <li>MapEdge</li>
+      </linkFlags>
+    </graphicData>
+    <building>
+      <mineableThing>DMSE_IceChunk</mineableThing>
+      <mineableYield>1</mineableYield>
+      <mineableDropChance>0.5</mineableDropChance>
+      <smoothedThing>DMSE_SmoothedAsteroidIce</smoothedThing>
+      <naturalTerrain>DMSE_IceAsteroidSurface</naturalTerrain>
+      <leaveTerrain>DMSE_IceAsteroidSurface</leaveTerrain>
+      <mineablePreventNaturalRockOnSurface>true</mineablePreventNaturalRockOnSurface>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_AsteroidIceBase">
+    <defName>DMSE_SmoothedAsteroidIce</defName>
+    <label>smoothed asteroid ice</label>
+    <description>Ancient asteroid ice, polished to a pale grey-white sheen. Mining it still yields ice chunks.</description>
+    <uiIconPath>Things/Building/Linked/SmoothedIce_MenuIcon</uiIconPath>
+    <graphicData>
+      <color>(240,228,224)</color>
+      <texPath>Things/Building/Linked/SmoothedIce_Atlas</texPath>
+    </graphicData>
+    <statBases>
+      <Beauty>1</Beauty>
+    </statBases>
+    <building>
+      <isNaturalRock>false</isNaturalRock>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <smoothedThing />
+    </building>
+    <saveCompressible>false</saveCompressible>
+    <repairEffect>Repair</repairEffect>
+  </ThingDef>
+
+  <!-- ====== 物品 / Item ====== -->
+
+  <!-- 冰塊沿用原版石塊（ChunkBase）的特性：一格一塊、會擋路、可搬運、不可交易；ChunkBase 是 Thing，要改成 ThingWithComps 才能掛融化元件 -->
+  <ThingDef ParentName="ChunkBase">
+    <defName>DMSE_IceChunk</defName>
+    <thingClass>ThingWithComps</thingClass>
+    <label>ice chunk</label>
+    <description>A chunk of grey-white ice cut from an icy asteroid: water ice mixed with frozen methane, ammonia and carbon dioxide. A biofuel refinery can separate the volatiles and synthesize them into chemfuel.
+
+In air above 0°C it melts away, leaving puddles and chipped ice while the boiling volatiles release smoke. It keeps in vacuum or a freezer.</description>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Things/Item/Chunk/ChunkStone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <flipExtraRotation>80</flipExtraRotation>
+      <color>(228,226,224)</color>
+    </graphicData>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <statBases>
+      <Mass>20</Mass>
+      <BeautyOutdoors>0</BeautyOutdoors>
+    </statBases>
+    <thingCategories>
+      <li>Chunks</li>
+    </thingCategories>
+    <!-- 常溫融化（真空中不融）：每高 1°C 每天融掉 0.05 塊，20°C 時一塊約 1 天融光；
+         融化過程中持續冒煙並留下水漬與碎冰（數值為每融掉 1 塊的總量） -->
+    <comps>
+      <li Class="DMSE.CompProperties_IceMelt">
+        <meltTemperature>0</meltTemperature>
+        <meltPerDegreePerDay>0.05</meltPerDegreePerDay>
+        <smokePerUnit>2400</smokePerUnit>
+        <!-- 融水留下水漬（約 0.3 天蒸發）；冰中的塵埃與未融碎冰留下碎冰（Odyssey 的 Filth_ChippedIce） -->
+        <filths>
+          <li>
+            <filth>Filth_Water</filth>
+            <perUnit>8</perUnit>
+          </li>
+          <li>
+            <filth>Filth_ChippedIce</filth>
+            <perUnit>3</perUnit>
+          </li>
+        </filths>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ====== 配方 / Recipe ====== -->
+
+  <RecipeDef>
+    <defName>DMSE_Make_ChemfuelFromIce</defName>
+    <label>make chemfuel from ice</label>
+    <description>Thaw asteroid ice, separate the methane, ammonia and carbon dioxide, and synthesize them with electrolysed hydrogen into chemfuel.</description>
+    <jobString>Refining chemfuel from ice.</jobString>
+    <effectWorking>Cremate</effectWorking>
+    <soundWorking>Recipe_Cremate</soundWorking>
+    <workAmount>1600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <!-- 只掛煉油機：DMS 的實驗用反應釜／反應艙以 FFF RecipeInheritance 繼承煉油機的 AllRecipes（含 recipeUsers），
+         再列一次會在清單出現兩個 / Refinery only: DMS reactors inherit its AllRecipes through FFF, listing them again duplicates it -->
+    <recipeUsers>
+      <li>BiofuelRefinery</li>
+    </recipeUsers>
+    <!-- 不設研究前置：冰塊只能從軌道上的冰小行星取得，本身就是門檻；設了研究，工作檯清單會直接隱藏這個配方
+         No research gate: ice only comes from orbital asteroids, and a gated recipe is hidden from the bill menu -->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSE_IceChunk</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DMSE_IceChunk</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Chemfuel>20</Chemfuel>
+    </products>
+  </RecipeDef>
+
+  <!-- ====== 地圖生成 / Map generation ====== -->
+
+  <MapGeneratorDef ParentName="SpaceMapGenerator">
+    <defName>DMSE_IceAsteroid</defName>
+    <label>ice asteroid</label>
+    <genSteps>
+      <li>DMSE_IceAsteroidShape</li>
+      <li>DMSE_IceAsteroidConvert</li>
+      <li>AncientMiningCharge_Asteroid</li>
+      <li>AncientDrillPlatform_Asteroid</li>
+      <li>AncientTuneller_Asteroid</li>
+      <li>RockChunks</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <!-- 與 Odyssey 的 AsteroidBasic 同造形；礦脈較少（冰才是主要資源） -->
+  <GenStepDef>
+    <defName>DMSE_IceAsteroidShape</defName>
+    <order>200</order>
+    <genStep Class="GenStep_BasicAsteroid">
+      <numChunks>3~5</numChunks>
+      <ruinsChance>0.05</ruinsChance>
+      <archeanTreeChance>0</archeanTreeChance>
+      <mineableCounts>
+        <MineableSteel>40~60</MineableSteel>
+        <MineableUranium>10~18</MineableUranium>
+        <MineableComponentsIndustrial>25~40</MineableComponentsIndustrial>
+      </mineableCounts>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 把真空石換成冰；Perlin 雜訊高於門檻的區塊保留真空石夾層 -->
+  <GenStepDef>
+    <defName>DMSE_IceAsteroidConvert</defName>
+    <order>205</order>
+    <genStep Class="DMSE.GenStep_ConvertAsteroidRock">
+      <sourceRock>Vacstone</sourceRock>
+      <rock>DMSE_AsteroidIce</rock>
+      <sourceTerrain>Vacstone_Rough</sourceTerrain>
+      <terrain>DMSE_IceAsteroidSurface</terrain>
+      <inclusionFrequency>0.035</inclusionFrequency>
+      <inclusionThreshold>0.45</inclusionThreshold>
+    </genStep>
+  </GenStepDef>
+
+  <!-- ====== 世界物件 / World object ====== -->
+
+  <WorldObjectDef ParentName="GeneratedAsteroid">
+    <defName>DMSE_IceAsteroid</defName>
+    <label>ice asteroid</label>
+    <description>A small icy body captured into orbit around the planet. Its grey-white crust is ancient ice of water, methane, ammonia and carbon dioxide, laced with a few veins of vacstone. The ice can be mined and refined into chemfuel.\n\nThis location can be reached using transport pods, shuttles, or a gravship.</description>
+    <!-- 與原版小行星同一張 AsteroidMine 圖示（顏色相乘）；染成冰藍色才分得出來
+         Same AsteroidMine icon as vanilla asteroids (the colour multiplies): tinted ice blue so the two can be told apart -->
+    <expandingIconColor>(150,210,255,255)</expandingIconColor>
+    <mapGenerator>DMSE_IceAsteroid</mapGenerator>
+  </WorldObjectDef>
+
+  <GeneratedLocationDef>
+    <defName>DMSE_IceAsteroids</defName>
+    <worldObjectDef>DMSE_IceAsteroid</worldObjectDef>
+    <layerDefs>
+      <li>Orbit</li>
+    </layerDefs>
+    <!-- 原版小行星與 VGE 的位置權重都是 1 / vanilla and VGE locations all weigh 1 -->
+    <weight>1</weight>
+    <layerMaximum>4</layerMaximum>
+  </GeneratedLocationDef>
+
+  <!-- 冰小行星機會任務：軌道掃描儀與資料終端都會給（Odyssey 的 QuestNode_Root_Asteroid，45–60 天後消失）
+       Ice asteroid opportunity: given by the orbital scanner and data terminals (Odyssey's QuestNode_Root_Asteroid, gone after 45–60 days) -->
+  <QuestScriptDef>
+    <defName>DMSE_OpportunitySite_IceAsteroid</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <givenBy>
+      <li>OrbitalScanner</li>
+    </givenBy>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName(p=2)->ice asteroid [greekLetter]</li>
+        <li>questName->[iceAdj] ice asteroid</li>
+
+        <li>iceAdj->frozen</li>
+        <li>iceAdj->pale</li>
+        <li>iceAdj->drifting</li>
+        <li>iceAdj->silent</li>
+
+        <li>greekLetter->alpha</li>
+        <li>greekLetter->beta</li>
+        <li>greekLetter->gamma</li>
+        <li>greekLetter->delta</li>
+        <li>greekLetter->epsilon</li>
+        <li>greekLetter->omega</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[discoveryMethod] the location of an icy asteroid orbiting the planet. Its grey-white crust is ancient ice of water, methane, ammonia and carbon dioxide, which can be mined and refined into chemfuel. You do not detect any signs of life.\n\nYou can reach the asteroid with transport pods, shuttles, or a gravship. Equip your colonists with sufficient orbital apparel before departing.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_IsSet">
+          <name>discoveryMethod</name>
+          <elseNode Class="QuestNode_RandomNode">
+            <nodes>
+              <li Class="QuestNode_Set">
+                <name>discoveryMethod</name>
+                <value>You have discovered</value>
+              </li>
+            </nodes>
+          </elseNode>
+        </li>
+
+        <li Class="QuestNode_Root_Asteroid">
+          <layerDef>Orbit</layerDef>
+          <worldObjectDef>DMSE_IceAsteroid</worldObjectDef>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

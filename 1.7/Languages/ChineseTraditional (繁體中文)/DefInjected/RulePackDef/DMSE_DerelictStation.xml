@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_NamerDerelictStation.rulePack.rulesStrings>
+    <li>r_name(p=3)->[stationAdj][station]</li>
+    <li>r_name->[station][greekLetter]</li>
+    <li>r_name->[stationName][station]</li>
+    <li>stationAdj->廢棄的</li>
+    <li>stationAdj->沉寂的</li>
+    <li>stationAdj->漂流的</li>
+    <li>stationAdj->[stationName]</li>
+    <li>stationName->燈塔</li>
+    <li>stationName->守望</li>
+    <li>stationName->哨兵</li>
+    <li>stationName->先鋒</li>
+    <li>stationName->信標</li>
+    <li>stationName->家園</li>
+    <li>stationName->航點</li>
+    <li>stationName->港灣</li>
+    <li>station(p=2)->太空站</li>
+    <li>station->前哨站</li>
+    <li>station->中繼站</li>
+    <li>station->居住站</li>
+    <li>greekLetter->阿爾法</li>
+    <li>greekLetter->貝塔</li>
+    <li>greekLetter->伽瑪</li>
+    <li>greekLetter->德爾塔</li>
+    <li>greekLetter->艾普西隆</li>
+    <li>greekLetter->歐米茄</li>
+  </DMSE_NamerDerelictStation.rulePack.rulesStrings>
+
+</LanguageData>

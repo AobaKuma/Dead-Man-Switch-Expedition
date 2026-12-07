@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    軌道資料終端（2026-12-06）
+    廢棄太空站裡至少有一台（GenStep_ModularStation.terminalDef）。原版 CompHackable 駭入完成後，
+    DMSE.CompHackRevealLocation 像軌道掃描儀一樣從下列機會任務挑一個，揭露一個限時（45–60 天）的軌道地點。
+    Orbital data terminal: every derelict station has at least one (GenStep_ModularStation.terminalDef). When vanilla
+    CompHackable finishes, DMSE.CompHackRevealLocation picks one of the opportunity quests below the way the orbital
+    scanner does, revealing an orbital location for a limited time (45–60 days).
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_OrbitalDataTerminal</defName>
+    <label>orbital data terminal</label>
+    <description>A navigation and survey terminal left behind by the colonization pioneers. Its archive still holds orbital tracking data on nearby stations and asteroids.\n\nHack it to decrypt the archive and reveal the location of an orbital site. The location can only be reached for a limited time before its orbit drifts out of range.</description>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/OrbitalFacilityData</texPath>
+      <drawSize>(3, 3)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.6, 0.8)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <killedLeavings>
+      <ChunkSlagSteel>1</ChunkSlagSteel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </killedLeavings>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="CompProperties_Hackable">
+        <defence>1200</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+        <lockoutDurationHoursRange>6~12</lockoutDurationHoursRange>
+        <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+        <notHackedInspectString>Hack to decrypt the orbital tracking archive.</notHackedInspectString>
+        <hackedMessage>{HACKER_labelShort} has decrypted the orbital tracking archive of {SUBJECT_definite}.</hackedMessage>
+        <intellectualSkillPrerequisite>4</intellectualSkillPrerequisite>
+      </li>
+      <li Class="DMSE.CompProperties_HackRevealLocation">
+        <quests>
+          <li>
+            <quest>DMSE_OpportunitySite_DerelictStation</quest>
+            <weight>1</weight>
+          </li>
+          <li>
+            <quest>DMSE_OpportunitySite_IceAsteroid</quest>
+            <weight>1</weight>
+          </li>
+          <!-- 奧德賽的富礦小行星 / Odyssey's resource-rich asteroid -->
+          <li>
+            <quest>OpportunitySite_Asteroid</quest>
+            <weight>1</weight>
+          </li>
+          <li>
+            <quest>OpportunitySite_OrbitalItemStash</quest>
+            <weight>0.5</weight>
+          </li>
+          <li>
+            <quest>OpportunitySite_AbandonedPlatform</quest>
+            <weight>0.5</weight>
+          </li>
+        </quests>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

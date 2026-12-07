@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_OrbitalDataTerminal.label>軌道資料終端</DMSE_OrbitalDataTerminal.label>
+  <DMSE_OrbitalDataTerminal.description>殖民先鋒留下的導航與測繪終端。它的資料庫仍存有附近太空站與小行星的軌道追蹤資料。\n\n破解它來解密資料庫，就能揭露一個軌道地點的位置。這個地點只能在有限時間內抵達，之後它的軌道就會漂離可達範圍。</DMSE_OrbitalDataTerminal.description>
+  <DMSE_OrbitalDataTerminal.comps.CompHackable.notHackedInspectString>破解以解密軌道追蹤資料庫。</DMSE_OrbitalDataTerminal.comps.CompHackable.notHackedInspectString>
+  <DMSE_OrbitalDataTerminal.comps.CompHackable.hackedMessage>{HACKER_labelShort} 已解密{SUBJECT_definite}的軌道追蹤資料庫。</DMSE_OrbitalDataTerminal.comps.CompHackable.hackedMessage>
+
+</LanguageData>

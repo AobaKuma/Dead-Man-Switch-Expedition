@@ -36,6 +36,8 @@
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <!-- 實心樁體：蓋在牆線上時不能讓房間漏氣（Odyssey 真空）。Solid pile: rooms walled by it stay airtight. -->
+      <isAirtight>true</isAirtight>
     </building>
     <designationCategory>Odyssey</designationCategory>
     <researchPrerequisites>
@@ -99,6 +101,8 @@
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <!-- 實心樁體：蓋在牆線上時不能讓房間漏氣（Odyssey 真空）。Solid pile: rooms walled by it stay airtight. -->
+      <isAirtight>true</isAirtight>
     </building>
     <designationCategory>Odyssey</designationCategory>
     <researchPrerequisites>
@@ -164,6 +168,8 @@
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <!-- 實心樁體：蓋在牆線上時不能讓房間漏氣（Odyssey 真空）。Solid pile: rooms walled by it stay airtight. -->
+      <isAirtight>true</isAirtight>
     </building>
     <designationCategory>Odyssey</designationCategory>
     <researchPrerequisites>

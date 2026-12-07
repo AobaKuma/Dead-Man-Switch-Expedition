@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_AsteroidIce.label>小行星冰体</DMSE_AsteroidIce.label>
+  <DMSE_AsteroidIce.description>封存在小行星内部的古老冰体，被太空的严寒冻得坚硬。除了水之外还冻结着甲烷、氨与二氧化碳，混入的尘埃让它呈现灰白色。开采后可得到冰块，能提炼成化合燃料。</DMSE_AsteroidIce.description>
+  <DMSE_SmoothedAsteroidIce.label>平滑的小行星冰体</DMSE_SmoothedAsteroidIce.label>
+  <DMSE_SmoothedAsteroidIce.description>经过打磨、泛着灰白光泽的古老小行星冰体。开采后仍可得到冰块。</DMSE_SmoothedAsteroidIce.description>
+  <DMSE_IceChunk.label>冰块</DMSE_IceChunk.label>
+  <DMSE_IceChunk.description>从冰小行星切下的灰白色冰块：水冰中混着冻结的甲烷、氨与二氧化碳。精炼设备可以分离出这些挥发物，再合成为化合燃料。\n\n在有空气且高于 0°C 的环境会逐渐融化，留下水渍与碎冰，挥发的气体会冒出烟雾。存放在真空或冷冻库中就不会融化。</DMSE_IceChunk.description>
+</LanguageData>
