@@ -5,7 +5,8 @@
        管射式折翼小型巡飛彈，貼圖 Things/Missile/S570（ammo＝收翼裝管、skyFaller＝展翼飛行）。
        - 固定構型（customizeLocation None、無槽位）：以 MissileItemExtension 宣告彈體，無 CompMissileConfig／ITab，不可改造。
        - 單兵防空導彈發射具（DMSE_Apparel_SamLauncher）的額外彈藥（extraAmmoDefs）：裝入後用專屬的對地射擊動詞
-         （DMSE_Projectile_Sabre，射程比刺針遠）；用途為 Strike，不能拿來防空。
+         （Fortified.Verb_LaunchManPortableLoiter：垂直升空 → 指定點 12 格內找目標或盤旋 → 落回本圖）；
+         用途為 Strike，不能拿來防空。DMSE_Projectile_Sabre 只是動詞的後備投射物。
        - 也是巡飛彈階（Loitering）：可裝在發射軌／旋轉發射架上作短程世界打擊。 -->
   <Fortified.MissileBodyDef>
     <defName>DMSE_MissileBody_Sabre</defName>
@@ -44,7 +45,7 @@
     <defName>DMSE_Sabre_Guidance_Imaging</defName>
     <label>image-recognition seeker</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>A compact camera seeker with onboard target recognition. It picks the most dangerous enemy creature in the open, then the largest, and ignores anyone under a roof. If it finds no target it reports none, leaving a loiter flight control to hold and keep looking.</description>
+    <description>A compact camera seeker with onboard target recognition. It picks the most dangerous enemy creature in the open, then the largest, and ignores anyone under a roof. Once locked, it follows the target as it moves. If it finds no target it reports none, leaving a loiter flight control to hold and keep looking.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Sabre</li>
@@ -56,7 +57,7 @@
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_Sabre</defName>
     <label>Sabre light loitering munition</label>
-    <description>A tube-launched loitering munition with folding wings and an image-recognition seeker. It can be fired from a man-portable SAM launcher, and can loiter briefly in the air until a target appears.</description>
+    <description>A tube-launched loitering munition with folding wings and an image-recognition seeker. It can be fired from a man-portable SAM launcher: it climbs straight up, comes back down over the chosen spot and looks for enemies nearby. If it sees none, it loiters briefly until a target appears, then falls on the spot.</description>
     <descriptionHyperlinks>
       <ThingDef>DMSE_Apparel_SamLauncher</ThingDef>
       <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>

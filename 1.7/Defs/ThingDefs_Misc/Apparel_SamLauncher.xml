@@ -13,7 +13,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>DMSE_Apparel_SamLauncher</defName>
     <label>man-portable SAM launcher</label>
-    <description>A shoulder-fired anti-air launcher with a simple friend-or-foe antenna and a helmet-linked sight.\n\nLoad with light surface-to-air missiles. It fires at incoming threats already tracked by your radar network on this map, and needs no fire-control channel.\n\nIt can also be loaded by hand with light loitering munitions.</description>
+    <description>A shoulder-fired anti-air launcher with a simple friend-or-foe antenna and a helmet-linked sight.\n\nLoad with light surface-to-air missiles. It fires at incoming threats on this map: anything your radar network is tracking, and missiles in their final dive even without radar. It needs no fire-control channel.\n\nIt can also be loaded by hand with light loitering munitions.</description>
     <descriptionHyperlinks>
       <ThingDef>DMSE_Missile_Stinger</ThingDef>
       <ThingDef>DMSE_Missile_Sabre</ThingDef>
@@ -133,12 +133,17 @@
           <canTargetPawns>true</canTargetPawns>
         </targetParams>
       </li>
-      <!-- 軍刀巡飛彈：光電尋標頭俯衝攻擊，射程遠、落點準，但瞄準較久。 -->
+      <!-- 軍刀巡飛彈（docs/軍刀單兵發射_升空再入計畫.md）：Fortified.Verb_LaunchManPortableLoiter 不直射投射物，
+           改從射手位置垂直升空（DMSE_Launch_Sabre），reentryDelayTicks 後在指定點附近以 DMSE_Incoming_Sabre 落回本圖；
+           影像尋標頭只在 seekRadius 格內找目標，找到就進入 BVR 末端俯衝，找不到就盤旋，盤旋用完落在指定點。
+           射手在厚岩頂下不能發射。defaultProjectile 只給原版射程顯示與後備射擊用。 -->
       <li Class="Fortified.VerbProperties_ManPortableMissile">
         <ammoDef>DMSE_Missile_Sabre</ammoDef>
+        <seekRadius>12</seekRadius>
+        <reentryDelayTicks>90</reentryDelayTicks>
         <label>launch loitering munition</label>
         <commandIcon>Things/Missile/S570/ammo</commandIcon>
-        <verbClass>Fortified.Verb_LaunchManPortableMissile</verbClass>
+        <verbClass>Fortified.Verb_LaunchManPortableLoiter</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>DMSE_Projectile_Sabre</defaultProjectile>
         <warmupTime>3.5</warmupTime>
@@ -185,6 +190,8 @@
         <interceptorTravelTicks>180</interceptorTravelTicks>
         <maxRangeCells>40</maxRangeCells>
         <maxEtaTicks>2400</maxEtaTicks>
+        <!-- 末端窗口：沒有 CIWS 時，正在俯衝的來襲導彈也保留 10 秒讓裝備者瞄準、發射（大於 aimTicks＋攔截彈飛出地圖的時間）。 -->
+        <terminalWindowTicks>600</terminalWindowTicks>
         <uiIconPath>Things/Weapons/DMSE_Projectile_Stinger</uiIconPath>
         <!-- 導引頭：沿用火控雷達的命中率公式；功率 0 = 對任何隱身都吃虧。 -->
         <seeker>

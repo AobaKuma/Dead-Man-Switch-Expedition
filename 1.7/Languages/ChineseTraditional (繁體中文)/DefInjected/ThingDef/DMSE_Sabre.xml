@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_Missile_Sabre.label>軍刀輕型巡飛彈</DMSE_Missile_Sabre.label>
-  <DMSE_Missile_Sabre.description>一種管射式折翼巡飛彈，配有圖像識別導引頭。可裝入防空導彈發射具發射，並能夠在空中短暫盤旋直到目標出現。</DMSE_Missile_Sabre.description>
+  <DMSE_Missile_Sabre.description>一種管射式折翼巡飛彈，配有圖像識別導引頭。可裝入防空導彈發射具發射：垂直升空後回到指定地點上空，搜尋附近的敵人；沒有發現目標時會短暫盤旋等待，時間到了就落在指定地點。</DMSE_Missile_Sabre.description>
   <DMSE_Incoming_Sabre.label>輕型巡飛彈（來襲）</DMSE_Incoming_Sabre.label>
   <DMSE_Projectile_Sabre.label>輕型巡飛彈</DMSE_Projectile_Sabre.label>
 </LanguageData>
