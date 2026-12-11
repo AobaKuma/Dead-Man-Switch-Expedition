@@ -4,4 +4,6 @@
   <DMSE_Pod_Gun.description>30mm 机炮荚。每趟扫射把一串炮弹打过目标。</DMSE_Pod_Gun.description>
   <DMSE_Pod_Rocket.label>火箭荚</DMSE_Pod_Rocket.label>
   <DMSE_Pod_Rocket.description>非制导火箭荚。每趟把几枚火箭连射进目标区。</DMSE_Pod_Rocket.description>
+  <DMSE_Pod_Relay.label>中继荚舱</DMSE_Pod_Relay.label>
+  <DMSE_Pod_Relay.description>数据链中继器。让中继范围内的其他无人机保持连接。</DMSE_Pod_Relay.description>
 </LanguageData>

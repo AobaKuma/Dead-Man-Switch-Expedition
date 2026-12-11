@@ -5,9 +5,9 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_UAV_Medium</defName>
     <label>medium fixed-wing UAV</label>
-    <description>A jet-powered drone with landing gear. It takes off from a runway head and lands back in front of it on its own, carries four light hardpoints that also take gun and rocket pods, and loiters longer and higher than the light UAV.
+    <description>A jet-powered drone with landing gear that takes off from and lands at a runway head on its own. It carries four light hardpoints that also take gun and rocket pods, and loiters longer and higher than the light UAV.
 
-It can only stand on a runway head or a hangar pad. Colonists push it between them with "Move"; after landing it faces the runway head, so turn it around before the next sortie. Colonists refuel it with chemfuel and repair it like any building.</description>
+It can only stand on a runway head or a hangar pad.</description>
     <thingClass>Fortified.Building_Aerocraft</thingClass>
     <graphicData>
       <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
@@ -62,11 +62,13 @@ It can only stand on a runway head or a hangar pad. Colonists push it between th
         <workTicksPickup>180</workTicksPickup>
         <workTicksPlace>240</workTicksPlace>
         <moveSpeedFactor>0.4</moveSpeedFactor>
+        <!-- 殖民者在機頭前拉拖桿，飛機隨路線轉向 -->
+        <carryStyle>Tow</carryStyle>
       </li>
-      <!-- 加油口：殖民者照原版加化學燃料，油再轉進機體油箱。 -->
+      <!-- 機體油箱：殖民者照原版加化學燃料；容量要等於 AerocraftExtension.fuelCapacity。 -->
       <li Class="CompProperties_Refuelable">
-        <fuelLabel>fuel port</fuelLabel>
-        <fuelCapacity>40</fuelCapacity>
+        <fuelLabel>fuel</fuelLabel>
+        <fuelCapacity>80</fuelCapacity>
         <fuelConsumptionRate>0</fuelConsumptionRate>
         <initialFuelPercent>0</initialFuelPercent>
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
@@ -93,10 +95,11 @@ It can only stand on a runway head or a hangar pad. Colonists push it between th
         <signature>0.8</signature>
         <sensorRangeTiles>5</sensorRangeTiles>
         <launchProjectile>DMSE_Launch_UAVMedium</launchProjectile>
+        <takeoffRun>DMSE_Takeoff_UAVMedium</takeoffRun>
         <landingProjectile>DMSE_Landing_UAVMedium</landingProjectile>
         <passFlyBy>DMS_AirRaidFlyBy</passFlyBy>
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
-        <hardpointResearch>DMSE_UAVStrike</hardpointResearch>
+        <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
           <li>
             <sizeClasses>
@@ -109,7 +112,10 @@ It can only stand on a runway head or a hangar pad. Colonists push it between th
         <podOptions>
           <li>DMSE_Pod_Gun</li>
           <li>DMSE_Pod_Rocket</li>
+          <li>DMSE_Pod_Relay</li>
         </podOptions>
+        <overhaulMaterial>ComponentIndustrial</overhaulMaterial>
+        <overhaulCount>4</overhaulCount>
       </li>
     </modExtensions>
   </ThingDef>
@@ -156,6 +162,61 @@ It can only stand on a runway head or a hangar pad. Colonists push it between th
     </modExtensions>
   </ThingDef>
 
+  <!-- 跑道起飛動畫：推油門 4 秒、沿跑道滑行加速、離地直線爬升出圖；出發方位在跑道後方時，畫面外轉彎後從上空通場。 -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>DMSE_Takeoff_UAVMedium</defName>
+    <label>medium fixed-wing UAV (taking off)</label>
+    <thingClass>Fortified.AerocraftTakeoffRun</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>8</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_ThrownFleckEmitter">
+        <compClass>Fortified.CompFlyByThrownFleckEmitter</compClass>
+        <fleck>DMS_JetTrail</fleck>
+        <scale>0.25</scale>
+        <emissionInterval>0</emissionInterval>
+        <burstCount>2</burstCount>
+        <offsetMin>(0.5, 0, -0.5)</offsetMin>
+        <offsetMax>(0.5, 0, 0.5)</offsetMax>
+        <rotationRate>-90~90</rotationRate>
+        <velocityX>179~181</velocityX>
+        <velocityY>30~60</velocityY>
+      </li>
+      <li Class="CompProperties_ThrownFleckEmitter">
+        <compClass>Fortified.CompFlyByThrownFleckEmitter</compClass>
+        <fleck>DMS_JetTrail</fleck>
+        <scale>0.25</scale>
+        <emissionInterval>0</emissionInterval>
+        <burstCount>2</burstCount>
+        <offsetMin>(-0.5, 0, -0.5)</offsetMin>
+        <offsetMax>(-0.5, 0, 0.5)</offsetMax>
+        <rotationRate>-90~90</rotationRate>
+        <velocityX>179~181</velocityX>
+        <velocityY>30~60</velocityY>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.AerocraftTakeoffExtension">
+        <spoolTicks>240</spoolTicks>
+        <liftoffSpeed>0.2</liftoffSpeed>
+        <climbAccel>0.0015</climbAccel>
+        <maxSpeed>0.5</maxSpeed>
+        <climbRate>0.03</climbRate>
+        <maxAltitude>10</maxAltitude>
+        <passAltitude>7</passAltitude>
+        <tailOffset>-2.5</tailOffset>
+        <shadowTexPath>Things/Skyfaller/DMS_Mech_Sparrow_S</shadowTexPath>
+        <shadowSize>(6, 6)</shadowSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- 降落：從淨空區遠端低空進來，最後一段貼地減速，停在跑道頭前方。 -->
   <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
     <defName>DMSE_Landing_UAVMedium</defName>
@@ -185,9 +246,9 @@ It can only stand on a runway head or a hangar pad. Colonists push it between th
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_RunwayHead</defName>
     <label>runway head</label>
-    <description>The end of a runway, where a self-launching aircraft takes off and stops after landing. It is only floor markings: the runway itself is the lane in front of it, which must stay clear of roofs, walls, trees and rubble. People and loose items may use the lane; aircraft wait for people to clear it before taking off and go around before landing.
+    <description>The end of a runway, where self-launching aircraft take off and land. The lane in front of it must be clear.
 
-An aircraft takes off from here facing the way the runway head points. After landing it stops just in front of the runway head facing back toward it, in the lane: move it onto a hangar pad, or turn it around and push it back onto the runway head.</description>
+When no aircraft is parked on it, it can also hold one long-range loitering munition.</description>
     <thingClass>Fortified.Building_AerocraftRunwayHead</thingClass>
     <graphicData>
       <texPath>Things/Building/Drone_Platform</texPath>
@@ -222,8 +283,50 @@ An aircraft takes off from here facing the way the runway head points. After lan
     </placeWorkers>
     <building>
       <isEdifice>false</isEdifice>
+      <!-- 沒停飛機時可放一枚跑道起飛的巡飛彈（彈體有 runwayTakeoff 的才行）。 -->
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>DMSE_Missile_Shahed</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>DMSE_Missile_Shahed</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
     </building>
+    <inspectorTabs>
+      <li>RimWorld.ITab_Storage</li>
+    </inspectorTabs>
+    <modExtensions>
+      <li Class="Fortified.MissileLauncherExtension">
+        <sizeClass>Loitering</sizeClass>
+        <launchMode>Tilt</launchMode>
+        <capacity>1</capacity>
+      </li>
+    </modExtensions>
     <comps>
+      <li Class="Fortified.CompProperties_MissileRackStorage" />
+      <!-- 打擊規劃的發射平台：發射時播彈體的跑道起飛動畫，飛出地圖後才交給世界航跡。 -->
+      <li Class="Fortified.CompProperties_MissileRunwayLauncher">
+        <skyfaller>DMSE_Launch_Shahed</skyfaller>
+        <skyfallerIncoming>DMSE_Incoming_Shahed</skyfallerIncoming>
+        <worldObjectDef>DMSE_WorldObject_Loiter</worldObjectDef>
+        <launchCooldownTicks>600</launchCooldownTicks>
+        <launchForwardCells>0</launchForwardCells>
+      </li>
+      <li Class="Fortified.CompProperties_MissileRackRenderer">
+        <maxStored>1</maxStored>
+        <useNativeDrawSize>true</useNativeDrawSize>
+        <slotOffsets>
+          <li>(0, 0, 0)</li>
+        </slotOffsets>
+      </li>
       <li Class="Fortified.CompProperties_AirGate">
         <kind>Both</kind>
         <originOffset>(0,0,4)</originOffset>
@@ -241,7 +344,7 @@ An aircraft takes off from here facing the way the runway head points. After lan
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_HangarPad</defName>
     <label>hangar pad</label>
-    <description>A marked pad where a self-launching aircraft is parked between sorties. It can be built inside a roofed room to make a hangar: roofs only matter for taking off and landing, not for parking.</description>
+    <description>A marked pad where a self-launching aircraft is parked between sorties. It can be built under a roof.</description>
     <thingClass>Fortified.Building_AerocraftHangarPad</thingClass>
     <graphicData>
       <texPath>Things/Building/DMS_Building_HangerLarge</texPath>
@@ -275,12 +378,15 @@ An aircraft takes off from here facing the way the runway head points. After lan
     </building>
   </ThingDef>
 
-  <!-- 砲莢（掃射時的 CAS 飛越）。 -->
+  <!-- 砲莢（掃射時的 CAS 飛越）：砲莢物品在機械列印台製作，殖民者照掛點指定裝上並補彈藥。貼圖暫用 DMS 既有圖。 -->
   <Fortified.AerocraftWeaponPodDef>
     <defName>DMSE_Pod_Gun</defName>
     <label>gun pod</label>
     <description>A 30mm autocannon pod. Each strafing run walks a burst of shells across the target.</description>
     <projectileDef>Bullet_CASAC</projectileDef>
+    <itemDef>DMSE_PodItem_Gun</itemDef>
+    <ammoDef>Steel</ammoDef>
+    <ammoPerPass>10</ammoPerPass>
     <passes>3</passes>
     <burstCount>8</burstCount>
     <burstInterval>4</burstInterval>
@@ -293,11 +399,109 @@ An aircraft takes off from here facing the way the runway head points. After lan
     <label>rocket pod</label>
     <description>A pod of unguided rockets. Each run ripples a few rockets into the target area.</description>
     <projectileDef>Proj_RocketCAS</projectileDef>
+    <itemDef>DMSE_PodItem_Rocket</itemDef>
+    <ammoDef>Shell_HighExplosive</ammoDef>
+    <ammoPerPass>2</ammoPerPass>
     <passes>2</passes>
     <burstCount>4</burstCount>
     <burstInterval>10</burstInterval>
     <spreadRadius>4</spreadRadius>
     <intendedTargetChance>0.2</intendedTargetChance>
   </Fortified.AerocraftWeaponPodDef>
+
+  <!-- 中繼莢艙：不是武器；掛著它、直接連上控制站的無人機把資料鏈延伸到身邊（只算一跳）。 -->
+  <Fortified.AerocraftWeaponPodDef>
+    <defName>DMSE_Pod_Relay</defName>
+    <label>relay pod</label>
+    <description>A data-link relay that keeps other drones within its range linked.</description>
+    <itemDef>DMSE_PodItem_Relay</itemDef>
+    <relayRangeTiles>4</relayRangeTiles>
+  </Fortified.AerocraftWeaponPodDef>
+
+  <ThingDef Name="DMSE_PodItemBase" ParentName="DMSE_ResourceBase" Abstract="True">
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>5</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <tradeability>None</tradeability>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <researchPrerequisite>DMSE_RunwayUAV</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_PodItemBase">
+    <defName>DMSE_PodItem_Gun</defName>
+    <label>gun pod</label>
+    <description>A 30mm autocannon pod for an aircraft hardpoint, loaded with steel. Good for three strafing runs when full.</description>
+    <graphicData>
+      <texPath>Things/Automatroid/ClusterWeaver/turretGun_Minigun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>600</MarketValue>
+      <Mass>12</Mass>
+      <WorkToMake>9000</WorkToMake>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_PodItemBase">
+    <defName>DMSE_PodItem_Rocket</defName>
+    <label>rocket pod</label>
+    <description>A pod of unguided rockets for an aircraft hardpoint, loaded with high-explosive shells. Good for two runs when full.</description>
+    <graphicData>
+      <texPath>Things/Ammo/84mmRecoillessRocket/Item/a</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>450</MarketValue>
+      <Mass>10</Mass>
+      <WorkToMake>7000</WorkToMake>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_PodItemBase">
+    <defName>DMSE_PodItem_Relay</defName>
+    <label>relay pod</label>
+    <description>A data-link relay pod for an aircraft hardpoint. It keeps other drones within 4 world tiles linked.</description>
+    <graphicData>
+      <texPath>Things/Building/LauncherCase/icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>700</MarketValue>
+      <Mass>8</Mass>
+      <WorkToMake>8000</WorkToMake>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+  </ThingDef>
 
 </Defs>

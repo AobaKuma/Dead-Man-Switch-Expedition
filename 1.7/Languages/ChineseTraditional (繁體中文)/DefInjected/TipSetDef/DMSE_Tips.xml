@@ -3,7 +3,7 @@
   <DMSE_Tips.tips.0>搜索雷達提供早期預警創造攔截窗口，但攔截導彈仍需要火控雷達提供導引，一些較先進的雷達能夠同時作為搜索雷達與火控雷達。</DMSE_Tips.tips.0>
   <DMSE_Tips.tips.1>每座火控雷達同時能鎖定的目標數有限，一旦目標多於火控通道數那麼防空系統必需先攔截現有的來襲導彈後才能繼續攔截。</DMSE_Tips.tips.1>
   <DMSE_Tips.tips.2>導彈發射架需要裝填導彈才能用。</DMSE_Tips.tips.2>
-  <DMSE_Tips.tips.3>迫近防禦系統(CIWS)是殖民地防禦的最後一道防線，只在目標進入末端窗口後開火，因此留給它們的時間並不多。</DMSE_Tips.tips.3>
+  <DMSE_Tips.tips.3>迫近防禦系統是殖民地防禦的最後一道防線，只在目標進入末端窗口後開火，因此留給它們的時間並不多。</DMSE_Tips.tips.3>
   <DMSE_Tips.tips.4>部分老舊的雷達與發射系統需要人來操作，雖然堪用但還是盡早淘汰掉吧。</DMSE_Tips.tips.4>
   <DMSE_Tips.tips.5>相隔 600 ticks 內抵達的目標會合併；目標越多，預警越短。</DMSE_Tips.tips.5>
   <DMSE_Tips.tips.6>火砲在進行超視距打擊時會借用火控通道來對砲彈軌跡進行跟蹤修正，因此進行大規模砲擊時火控通道會被占用。</DMSE_Tips.tips.6>

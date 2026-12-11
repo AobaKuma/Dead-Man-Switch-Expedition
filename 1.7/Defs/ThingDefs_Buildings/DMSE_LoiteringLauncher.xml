@@ -57,7 +57,7 @@
   <ThingDef ParentName="DMSE_TiltLauncherBase">
     <defName>DMSE_Building_LoiteringLauncher</defName>
     <label>launch rail</label>
-    <description>A simple tilted launch rail. It needs no power, but is not sturdy either.\n\nStrike munitions can attack targets beyond this map, past the horizon. Interceptor munitions are fired automatically by the fire-control network. Detonates when badly damaged while loaded.</description>
+    <description>A simple tilted launch rail. It needs no power, but is not sturdy either.\n\nStrike munitions can attack targets beyond this map, past the horizon. Interceptor munitions are fired automatically by the fire-control network. Detonates when badly damaged while loaded.\n\nOnce fixed-wing UAVs are researched, it can also hold one light UAV instead.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <graphicData>
       <texPath>Things/Building/MissileLaunchRail/building</texPath>
@@ -90,6 +90,7 @@
             <li>DMSE_Missile_Shahed</li>
             <li>DMSE_Missile_Sabre</li>
             <li>DMSE_Missile_Rheintochter</li>
+            <li>DMSE_UAV_Light</li>
           </thingDefs>
         </filter>
       </fixedStorageSettings>
@@ -113,7 +114,20 @@
         <capacity>1</capacity>
       </li>
     </modExtensions>
+    <inspectorTabs>
+      <li>Fortified.ITab_Aerocraft</li>
+    </inspectorTabs>
     <comps>
+      <!-- 兼做 UAV 發射點（§5.1.1）：容器可放一架輕型 UAV（佔掉容量）；升空淨空區同 UAV 發射軌。 -->
+      <li Class="Fortified.CompProperties_AerocraftLaunchMount" />
+      <li Class="Fortified.CompProperties_AirGate">
+        <kind>Launch</kind>
+        <corridor>
+          <length>3</length>
+          <width>1</width>
+          <climbLength>10</climbLength>
+        </corridor>
+      </li>
       <!-- 容量 1：發射軌上單枚；依建築朝向渲染（slotOffsets 留空 → 自動沿長軸置中）。 -->
       <li Class="Fortified.CompProperties_MissileRackRenderer">
         <maxStored>1</maxStored>

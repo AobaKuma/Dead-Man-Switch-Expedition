@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_Missile_Shahed.label>远程巡飞弹</DMSE_Missile_Shahed.label>
-  <DMSE_Missile_Shahed.description>一种以推进式螺旋桨飞行的廉价三角翼攻击无人机。能飞得很远，但容易被击落。</DMSE_Missile_Shahed.description>
+  <DMSE_Missile_Shahed.description>一种以推进式螺旋桨飞行的廉价三角翼攻击无人机。能飞得很远，但容易被击落。\n\n能从发射轨或跑道头起飞。</DMSE_Missile_Shahed.description>
+  <DMSE_Takeoff_Shahed.label>长程巡飞弹（起飞中）</DMSE_Takeoff_Shahed.label>
   <DMSE_Incoming_Shahed.label>远程巡飞弹（来袭）</DMSE_Incoming_Shahed.label>
 </LanguageData>

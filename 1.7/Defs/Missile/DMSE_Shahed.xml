@@ -22,6 +22,8 @@
     <rangePerFuelImpulse>0.325</rangePerFuelImpulse>
     <incomingSkyfaller>DMSE_Incoming_Shahed</incomingSkyfaller>
     <launchProjectile>DMSE_Launch_Shahed</launchProjectile>
+    <!-- 也能放在跑道頭上滑跑起飛（Fortified.CompMissileLauncher_Runway）。 -->
+    <runwayTakeoff>DMSE_Takeoff_Shahed</runwayTakeoff>
     <builtInGuidance Class="Fortified.GuidanceType_Inertial" />
     <terminalUpdates>0</terminalUpdates>
     <builtInTerminalGuidance>false</builtInTerminalGuidance>
@@ -37,8 +39,9 @@
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_Shahed</defName>
     <label>long-range loitering munition</label>
-    <description>A cheap delta-wing attack drone driven by a pusher propeller. It can fly a long way, but is easy to shoot down.</description>
+    <description>A cheap delta-wing attack drone driven by a pusher propeller. It can fly a long way, but is easy to shoot down.\n\nIt takes off from launch rails or a runway head.</description>
     <descriptionHyperlinks>
+      <ThingDef>DMSE_Building_RunwayHead</ThingDef>
       <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
       <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
       <ThingDef>DMSE_LoiteringRack</ThingDef>
@@ -189,4 +192,37 @@
       <Chemfuel>15</Chemfuel>
     </costList>
   </Fortified.MissilePartDef>
+
+  <!-- 跑道起飛動畫：活塞引擎推力小，推油門 3 秒、滑行 12 格離地、低空慢慢爬出地圖；出發方位在跑道後方時，畫面外轉彎後從上空通場。 -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>DMSE_Takeoff_Shahed</defName>
+    <label>long-range loitering munition (taking off)</label>
+    <thingClass>Fortified.AerocraftTakeoffRun</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Missile/Shahed/skyFaller_incoming</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2.08</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.AerocraftTakeoffExtension">
+        <spoolTicks>180</spoolTicks>
+        <runCells>12</runCells>
+        <liftoffSpeed>0.15</liftoffSpeed>
+        <climbAccel>0.001</climbAccel>
+        <maxSpeed>0.32</maxSpeed>
+        <climbRate>0.015</climbRate>
+        <maxAltitude>6</maxAltitude>
+        <passSpeed>0.35</passSpeed>
+        <passAltitude>5</passAltitude>
+        <scalePerAltitude>0.05</scalePerAltitude>
+        <maxScale>1.3</maxScale>
+        <tailOffset>-0.9</tailOffset>
+        <shadowTexPath>Things/Skyfaller/SkyfallerShadowDropPod</shadowTexPath>
+        <shadowSize>(1.5, 1.5)</shadowSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

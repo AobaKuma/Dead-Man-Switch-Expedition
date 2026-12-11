@@ -5,10 +5,11 @@
   <DMSE_Launch_UAVLight.label>轻型固定翼无人机（升空中）</DMSE_Launch_UAVLight.label>
   <DMSE_Landing_UAVLight_Parachute.label>轻型固定翼无人机（伞降中）</DMSE_Landing_UAVLight_Parachute.label>
   <DMSE_Building_UAVLauncher.label>无人机发射轨</DMSE_Building_UAVLauncher.label>
-  <DMSE_Building_UAVLauncher.description>弹射轻型固定翼无人机的倾斜发射轨。搬运工会把无人机装上去；选中发射轨即可下令出击。研究无人机打击后，可在“挂弹”选择弹种，殖民者会把导弹挂上无人机的挂点。发射轨前方的格子与上空必须净空：不能有屋顶、墙或树。</DMSE_Building_UAVLauncher.description>
+  <DMSE_Building_UAVLauncher.description>弹射轻型固定翼无人机、并在两次出击之间整补它的倾斜发射轨。前方的格子与上空必须净空。</DMSE_Building_UAVLauncher.description>
   <DMSE_UAVGroundStation.label>无人机地面控制站</DMSE_UAVGroundStation.label>
-  <DMSE_UAVGroundStation.description>控制飞行中固定翼无人机的数据链终端。每座控制站能同时与两架无人机保持联系，范围 6 个世界格；离开所有控制站范围的无人机会失联，过一会儿后自行行动。敌方干扰会缩短范围。\n\n同地图上每台通电的战情终端多提供一个控制通道。</DMSE_UAVGroundStation.description>
+  <DMSE_UAVGroundStation.description>控制飞行中固定翼无人机的数据链终端，能同时与 6 个世界格内的两架无人机保持联系。\n\n同地图上每台通电的战情终端多提供一个控制通道。</DMSE_UAVGroundStation.description>
   <DMSE_Landing_UAVLight_Net.label>轻型固定翼无人机（撞网回收中）</DMSE_Landing_UAVLight_Net.label>
   <DMSE_Building_UAVRecoveryNet.label>无人机回收网</DMSE_Building_UAVRecoveryNet.label>
-  <DMSE_Building_UAVRecoveryNet.description>架在两根桅杆上的高网，用来接住返航的轻型固定翼无人机。无人机从网前的进场走廊低空飞进来撞网，之后搬运工把它搬回发射轨。走廊上不能有屋顶、墙或树。找不到空网的无人机改用伞降，可能受损。</DMSE_Building_UAVRecoveryNet.description>
+  <DMSE_Building_UAVRecoveryNet.description>架在两根桅杆上的高网，用来接住返航的轻型固定翼无人机。前方的进场走廊必须净空。</DMSE_Building_UAVRecoveryNet.description>
+  <DMSE_Building_UAVLauncher.comps.0.fuelLabel>发射轨油槽</DMSE_Building_UAVLauncher.comps.0.fuelLabel>
 </LanguageData>

@@ -4,4 +4,6 @@
   <DMSE_Pod_Gun.description>30mm 機砲莢。每趟掃射把一串砲彈打過目標。</DMSE_Pod_Gun.description>
   <DMSE_Pod_Rocket.label>火箭莢</DMSE_Pod_Rocket.label>
   <DMSE_Pod_Rocket.description>非導引火箭莢。每趟把幾枚火箭連射進目標區。</DMSE_Pod_Rocket.description>
+  <DMSE_Pod_Relay.label>中繼莢艙</DMSE_Pod_Relay.label>
+  <DMSE_Pod_Relay.description>資料鏈中繼器。讓中繼範圍內的其他無人機保持連線。</DMSE_Pod_Relay.description>
 </LanguageData>

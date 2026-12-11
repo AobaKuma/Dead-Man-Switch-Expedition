@@ -5,7 +5,7 @@
   <!-- EN: Next missile strike in: {0} -->
   <DMSE.MissileBase.NextFireIn>下次導彈打擊：{0}</DMSE.MissileBase.NextFireIn>
   <!-- EN: Position detected (local map under observation) -->
-  <DMSE.MissileBase.LocalMonitoring>陣地已被偵測（觀察中）</DMSE.MissileBase.LocalMonitoring>
+  <DMSE.MissileBase.LocalMonitoring>陣地已被偵測</DMSE.MissileBase.LocalMonitoring>
   <!-- EN: Position relocating in: {0} -->
   <DMSE.MissileBase.RelocationIn>陣地轉移倒計時：{0}</DMSE.MissileBase.RelocationIn>
   <!-- EN: Ground access denied: enemy regrouping ({0}) -->

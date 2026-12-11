@@ -3,7 +3,7 @@
 
   <!-- NPC 导弹阵地 -->
   <DMSE.MissileBase.NextFireIn>下次导弹打击：{0}</DMSE.MissileBase.NextFireIn>
-  <DMSE.MissileBase.LocalMonitoring>阵地已被侦测（观察中）</DMSE.MissileBase.LocalMonitoring>
+  <DMSE.MissileBase.LocalMonitoring>阵地已被侦测</DMSE.MissileBase.LocalMonitoring>
   <DMSE.MissileBase.RelocationIn>阵地转移倒计时：{0}</DMSE.MissileBase.RelocationIn>
   <DMSE.MissileBase.ReentryBlockedIn>地面通道封锁中，敌方整备防线（{0}）</DMSE.MissileBase.ReentryBlockedIn>
   <DMSE.MissileBase.SiteDesc>一处配备火控雷达与导弹发射架的机动战术弹道导弹阵地。阵地会在完成任务后转移，以躲避反制。</DMSE.MissileBase.SiteDesc>

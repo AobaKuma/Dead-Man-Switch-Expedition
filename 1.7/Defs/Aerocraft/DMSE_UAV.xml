@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 固定翼無人機（docs/固定翼UAV_出擊回收_實作計畫.md §4.1.1）。貼圖暫用軍刀 S570。 -->
+  <!-- 固定翼無人機（docs/固定翼UAV_出擊回收_實作計畫.md §4.1.1）。物品（收翼）用 DMSE_UAVLight_Fold，升空與回收用展翼的 DMSE_UAVLight。 -->
 
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_UAV_Light</defName>
     <label>light fixed-wing UAV</label>
     <description>A small rail-launched fixed-wing drone with two hardpoints for light missiles. It flies on chemfuel and can loiter for days over a chosen area. It has no landing gear: it is recovered by net or parachute.</description>
     <graphicData>
-      <texPath>Things/Missile/S570/ammo</texPath>
+      <texPath>Things/Drones/DMSE_UAVLight_Fold</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2.2,2.2)</drawSize>
     </graphicData>
@@ -58,7 +58,7 @@
         <landingProjectile>DMSE_Landing_UAVLight_Net</landingProjectile>
         <parachuteProjectile>DMSE_Landing_UAVLight_Parachute</parachuteProjectile>
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
-        <hardpointResearch>DMSE_UAVStrike</hardpointResearch>
+        <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
           <li>
             <sizeClasses>
@@ -67,6 +67,9 @@
             <count>2</count>
           </li>
         </hardpoints>
+        <repairCostPerHP>0.1</repairCostPerHP>
+        <overhaulMaterial>ComponentIndustrial</overhaulMaterial>
+        <overhaulCount>2</overhaulCount>
       </li>
     </modExtensions>
     <comps>
@@ -80,7 +83,7 @@
     <defName>DMSE_Launch_UAVLight</defName>
     <label>light fixed-wing UAV (launching)</label>
     <graphicData>
-      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <texPath>Things/Drones/DMSE_UAVLight</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.3</drawSize>
     </graphicData>
@@ -153,7 +156,7 @@
     <label>light fixed-wing UAV (parachute landing)</label>
     <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
     <graphicData>
-      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <texPath>Things/Drones/DMSE_UAVLight</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.3</drawSize>
     </graphicData>
@@ -177,7 +180,7 @@
     <label>light fixed-wing UAV (net recovery)</label>
     <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
     <graphicData>
-      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <texPath>Things/Drones/DMSE_UAVLight</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>3.3</drawSize>
     </graphicData>
@@ -199,7 +202,7 @@
   <ThingDef ParentName="DMSE_TiltLauncherBase">
     <defName>DMSE_Building_UAVLauncher</defName>
     <label>UAV launch rail</label>
-    <description>A tilted rail that launches a light fixed-wing UAV. Haulers load a UAV onto it; select the rail to send it on a sortie. Once drone strike is researched, choose a missile under "Arm" and colonists load it on the UAV's hardpoints. The cells in front of the rail and the sky above it must be clear: no roof, walls or trees.</description>
+    <description>A tilted rail that launches a light fixed-wing UAV and services it between sorties. The cells in front of it and the sky above must be clear.</description>
     <thingClass>Fortified.Building_AerocraftLauncher</thingClass>
     <graphicData>
       <texPath>Things/Building/MissileLaunchRail/building</texPath>
@@ -243,12 +246,30 @@
         </filter>
       </defaultStorageSettings>
     </building>
+    <inspectorTabs>
+      <li>Fortified.ITab_Aerocraft</li>
+    </inspectorTabs>
     <modExtensions>
       <li Class="Fortified.MissileRackExtension">
         <capacity>1</capacity>
       </li>
     </modExtensions>
     <comps>
+      <!-- 地面油槽：殖民者照原版加化學燃料，架上有無人機時油轉進機體油箱。 -->
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>rail fuel tank</fuelLabel>
+        <fuelCapacity>80</fuelCapacity>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <initialFuelPercent>0</initialFuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
       <li Class="Fortified.CompProperties_MissileRackRenderer">
         <maxStored>1</maxStored>
         <useNativeDrawSize>true</useNativeDrawSize>
@@ -304,7 +325,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_UAVRecoveryNet</defName>
     <label>UAV recovery net</label>
-    <description>A tall net on two masts that catches a returning light fixed-wing UAV. The UAV flies in low through the lane in front of the net and into it; haulers then carry it back to a launch rail. Keep the lane clear of roofs, walls and trees. A UAV that finds no free net comes down by parachute instead and may be damaged.</description>
+    <description>A tall net on two masts that catches a returning light fixed-wing UAV. The lane in front of it must be clear.</description>
     <thingClass>Fortified.Building_AerocraftRecovery</thingClass>
     <graphicData>
       <texPath>Things/Building/FieldStructures/fieldFrame</texPath>
@@ -383,7 +404,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_UAVGroundStation</defName>
     <label>UAV ground control station</label>
-    <description>A data link terminal that controls fixed-wing UAVs in flight. Each station keeps two UAVs in contact out to 6 world tiles; an aircraft that leaves every station's range loses its link and, after a short while, acts on its own. Enemy jamming shortens the range.
+    <description>A data link terminal that controls fixed-wing UAVs in flight, keeping two of them in contact out to 6 world tiles.
 
 Each powered war room console on the same map adds one more control channel.</description>
     <graphicData>
@@ -434,7 +455,7 @@ Each powered war room console on the same map adds one more control channel.</de
         <basePowerConsumption>250</basePowerConsumption>
       </li>
       <li Class="Fortified.CompProperties_AerocraftGroundStation">
-        <linkRangeTiles>6</linkRangeTiles>
+        <linkRangeTiles>16</linkRangeTiles>
         <channels>2</channels>
       </li>
     </comps>

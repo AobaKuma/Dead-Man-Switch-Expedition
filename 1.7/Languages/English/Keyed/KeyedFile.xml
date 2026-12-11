@@ -3,7 +3,7 @@
 
   <!-- NPC Missile Base -->
   <DMSE.MissileBase.NextFireIn>Next missile strike in: {0}</DMSE.MissileBase.NextFireIn>
-  <DMSE.MissileBase.LocalMonitoring>Position detected (under observation)</DMSE.MissileBase.LocalMonitoring>
+  <DMSE.MissileBase.LocalMonitoring>Position detected</DMSE.MissileBase.LocalMonitoring>
   <DMSE.MissileBase.RelocationIn>Position relocating in: {0}</DMSE.MissileBase.RelocationIn>
   <DMSE.MissileBase.ReentryBlockedIn>Ground access denied: enemy regrouping ({0})</DMSE.MissileBase.ReentryBlockedIn>
   <DMSE.MissileBase.SiteDesc>A mobile tactical ballistic missile launch position equipped with fire control radar and missile launchers. The position will relocate after completing its mission.</DMSE.MissileBase.SiteDesc>
