@@ -12,9 +12,9 @@ It can only stand on a runway head or a hangar pad.</description>
     <graphicData>
       <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>8</drawSize>
+      <drawSize>6</drawSize>
       <shadowData>
-        <volume>(3.5, 0.4, 3.5)</volume>
+        <volume>(2.6, 0.4, 2.6)</volume>
       </shadowData>
     </graphicData>
     <size>(5,5)</size>
@@ -97,7 +97,7 @@ It can only stand on a runway head or a hangar pad.</description>
         <launchProjectile>DMSE_Launch_UAVMedium</launchProjectile>
         <takeoffRun>DMSE_Takeoff_UAVMedium</takeoffRun>
         <landingProjectile>DMSE_Landing_UAVMedium</landingProjectile>
-        <passFlyBy>DMS_AirRaidFlyBy</passFlyBy>
+        <passFlyBy>DMSE_FlyBy_UAVMedium</passFlyBy>
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
         <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
@@ -127,14 +127,14 @@ It can only stand on a runway head or a hangar pad.</description>
     <graphicData>
       <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>8</drawSize>
+      <drawSize>6</drawSize>
     </graphicData>
     <modExtensions>
       <li Class="Fortified.MissileFlightExtension">
         <movementType>Accelerate</movementType>
         <reversed>true</reversed>
         <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
-        <shadowSize>(6, 6)</shadowSize>
+        <shadowSize>(4.5, 4.5)</shadowSize>
         <ticksToDiscardInReverse>360</ticksToDiscardInReverse>
         <ticksToImpactRange>0</ticksToImpactRange>
         <speedCurve>
@@ -173,7 +173,7 @@ It can only stand on a runway head or a hangar pad.</description>
     <graphicData>
       <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>8</drawSize>
+      <drawSize>6</drawSize>
     </graphicData>
     <comps>
       <li Class="CompProperties_ThrownFleckEmitter">
@@ -182,8 +182,8 @@ It can only stand on a runway head or a hangar pad.</description>
         <scale>0.25</scale>
         <emissionInterval>0</emissionInterval>
         <burstCount>2</burstCount>
-        <offsetMin>(0.5, 0, -0.5)</offsetMin>
-        <offsetMax>(0.5, 0, 0.5)</offsetMax>
+        <offsetMin>(0.375, 0, -0.375)</offsetMin>
+        <offsetMax>(0.375, 0, 0.375)</offsetMax>
         <rotationRate>-90~90</rotationRate>
         <velocityX>179~181</velocityX>
         <velocityY>30~60</velocityY>
@@ -194,8 +194,8 @@ It can only stand on a runway head or a hangar pad.</description>
         <scale>0.25</scale>
         <emissionInterval>0</emissionInterval>
         <burstCount>2</burstCount>
-        <offsetMin>(-0.5, 0, -0.5)</offsetMin>
-        <offsetMax>(-0.5, 0, 0.5)</offsetMax>
+        <offsetMin>(-0.375, 0, -0.375)</offsetMin>
+        <offsetMax>(-0.375, 0, 0.375)</offsetMax>
         <rotationRate>-90~90</rotationRate>
         <velocityX>179~181</velocityX>
         <velocityY>30~60</velocityY>
@@ -210,9 +210,77 @@ It can only stand on a runway head or a hangar pad.</description>
         <climbRate>0.03</climbRate>
         <maxAltitude>10</maxAltitude>
         <passAltitude>7</passAltitude>
-        <tailOffset>-2.5</tailOffset>
+        <tailOffset>-1.9</tailOffset>
         <shadowTexPath>Things/Skyfaller/DMS_Mech_Sparrow_S</shadowTexPath>
-        <shadowSize>(6, 6)</shadowSize>
+        <shadowSize>(4.5, 4.5)</shadowSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 站點上空掃射的飛越：照 DMS_AirRaidFlyBy，機身大小同停放時。 -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>DMSE_FlyBy_UAVMedium</defName>
+    <label>medium fixed-wing UAV</label>
+    <thingClass>Fortified.FlyByThing</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>6</drawSize>
+    </graphicData>
+    <skyfaller>
+      <speed>60</speed>
+      <zPositionCurve>
+        <points>
+          <li>(-100,7)</li>
+          <li>(-40,5)</li>
+          <li>(-20,4)</li>
+          <li>(0,4.25)</li>
+          <li>(10,4.5)</li>
+          <li>(20,4.75)</li>
+          <li>(40,5)</li>
+          <li>(100,6)</li>
+        </points>
+      </zPositionCurve>
+    </skyfaller>
+    <comps>
+      <li Class="CompProperties_ThrownFleckEmitter">
+        <compClass>Fortified.CompFlyByThrownFleckEmitter</compClass>
+        <fleck>DMS_JetTrail</fleck>
+        <scale>0.25</scale>
+        <emissionInterval>0</emissionInterval>
+        <burstCount>2</burstCount>
+        <offsetMin>(0.375, 0, -0.375)</offsetMin>
+        <offsetMax>(0.375, 0, 0.375)</offsetMax>
+        <rotationRate>-90~90</rotationRate>
+        <velocityX>179~181</velocityX>
+        <velocityY>30~60</velocityY>
+      </li>
+      <li Class="CompProperties_ThrownFleckEmitter">
+        <compClass>Fortified.CompFlyByThrownFleckEmitter</compClass>
+        <fleck>DMS_JetTrail</fleck>
+        <scale>0.25</scale>
+        <emissionInterval>0</emissionInterval>
+        <burstCount>2</burstCount>
+        <offsetMin>(-0.375, 0, -0.375)</offsetMin>
+        <offsetMax>(-0.375, 0, 0.375)</offsetMax>
+        <rotationRate>-90~90</rotationRate>
+        <velocityX>179~181</velocityX>
+        <velocityY>30~60</velocityY>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.ModExt_FlyByThing">
+        <shadowGraphic>
+          <texPath>Things/Skyfaller/DMS_Mech_Sparrow_S</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <drawSize>6</drawSize>
+          <drawOffset>(-5,0,0)</drawOffset>
+          <color>(0,0,0,0.25)</color>
+        </shadowGraphic>
       </li>
     </modExtensions>
   </ThingDef>
@@ -225,13 +293,13 @@ It can only stand on a runway head or a hangar pad.</description>
     <graphicData>
       <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>8</drawSize>
+      <drawSize>6</drawSize>
     </graphicData>
     <size>(1,1)</size>
     <modExtensions>
       <li Class="Fortified.MissileFlightExtension">
         <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
-        <shadowSize>(6, 6)</shadowSize>
+        <shadowSize>(4.5, 4.5)</shadowSize>
         <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
         <movementType>Decelerate</movementType>
         <speed>1.4</speed>
@@ -242,7 +310,7 @@ It can only stand on a runway head or a hangar pad.</description>
     </modExtensions>
   </ThingDef>
 
-  <!-- 跑道頭：7x7 地面標線，旋轉＝起飛方向；前方 32 格是淨空區，再外延 12 格爬升／進場區。 -->
+  <!-- 跑道頭：5x5 地面標線，旋轉＝起飛方向；前方 32 格是淨空區，再外延 12 格爬升／進場區。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_RunwayHead</defName>
     <label>runway head</label>
@@ -251,11 +319,12 @@ It can only stand on a runway head or a hangar pad.</description>
 When no aircraft is parked on it, it can also hold one long-range loitering munition.</description>
     <thingClass>Fortified.Building_AerocraftRunwayHead</thingClass>
     <graphicData>
-      <texPath>Things/Building/Drone_Platform</texPath>
+      <texPath>Things/Drones/FFF_Runway</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(7,7)</drawSize>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(5,5)</drawSize>
     </graphicData>
-    <size>(7,7)</size>
+    <size>(5,5)</size>
     <rotatable>true</rotatable>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
     <passability>Standable</passability>
@@ -329,30 +398,31 @@ When no aircraft is parked on it, it can also hold one long-range loitering muni
       </li>
       <li Class="Fortified.CompProperties_AirGate">
         <kind>Both</kind>
-        <originOffset>(0,0,4)</originOffset>
+        <originOffset>(0,0,3)</originOffset>
         <inboundOffset>180</inboundOffset>
         <corridor>
           <length>32</length>
-          <width>7</width>
+          <width>5</width>
           <climbLength>12</climbLength>
         </corridor>
       </li>
     </comps>
   </ThingDef>
 
-  <!-- 機庫停機坪：7x7，飛機推上來停放、整補；可以蓋在有屋頂的房間裡。 -->
+  <!-- 機庫停機坪：5x5，飛機推上來停放、整補；可以蓋在有屋頂的房間裡。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_HangarPad</defName>
     <label>hangar pad</label>
     <description>A marked pad where a self-launching aircraft is parked between sorties. It can be built under a roof.</description>
     <thingClass>Fortified.Building_AerocraftHangarPad</thingClass>
     <graphicData>
-      <texPath>Things/Building/DMS_Building_HangerLarge</texPath>
+      <texPath>Things/Drones/FFF_LandingPad</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(7,7)</drawSize>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(5,5)</drawSize>
     </graphicData>
-    <size>(7,7)</size>
-    <rotatable>false</rotatable>
+    <size>(5,5)</size>
+    <rotatable>true</rotatable>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
     <passability>Standable</passability>
     <fillPercent>0</fillPercent>
@@ -388,10 +458,18 @@ When no aircraft is parked on it, it can also hold one long-range loitering muni
     <ammoDef>Steel</ammoDef>
     <ammoPerPass>10</ammoPerPass>
     <passes>3</passes>
-    <burstCount>8</burstCount>
-    <burstInterval>4</burstInterval>
+    <!-- 節奏與 DMS 的空襲測試（DMS_AirRaidTest）相同。 -->
+    <burstCount>50</burstCount>
+    <burstInterval>2</burstInterval>
     <spreadRadius>3</spreadRadius>
-    <intendedTargetChance>0.3</intendedTargetChance>
+    <intendedTargetChance>0.25</intendedTargetChance>
+    <delayRange>120~300</delayRange>
+    <lastShotDelayRange>100~180</lastShotDelayRange>
+    <soundDef>DMS_Shot_GSh</soundDef>
+    <passSound>DMS_JetFlyBy</passSound>
+    <projOffsets>
+      <li>(0, 0, 1)</li>
+    </projOffsets>
   </Fortified.AerocraftWeaponPodDef>
 
   <Fortified.AerocraftWeaponPodDef>
@@ -403,10 +481,19 @@ When no aircraft is parked on it, it can also hold one long-range loitering muni
     <ammoDef>Shell_HighExplosive</ammoDef>
     <ammoPerPass>2</ammoPerPass>
     <passes>2</passes>
+    <!-- 節奏與 DMS 的空襲測試（DMS_AirRaidTestII）相同。 -->
     <burstCount>4</burstCount>
-    <burstInterval>10</burstInterval>
-    <spreadRadius>4</spreadRadius>
-    <intendedTargetChance>0.2</intendedTargetChance>
+    <burstInterval>30</burstInterval>
+    <spreadRadius>5</spreadRadius>
+    <intendedTargetChance>0.25</intendedTargetChance>
+    <delayRange>120~300</delayRange>
+    <lastShotDelayRange>60~120</lastShotDelayRange>
+    <soundDef>RocketswarmLauncher_Fire</soundDef>
+    <passSound>DMS_JetFlyBy</passSound>
+    <projOffsets>
+      <li>(1, 0, 0)</li>
+      <li>(-1, 0, 0)</li>
+    </projOffsets>
   </Fortified.AerocraftWeaponPodDef>
 
   <!-- 中繼莢艙：不是武器；掛著它、直接連上控制站的無人機把資料鏈延伸到身邊（只算一跳）。 -->
