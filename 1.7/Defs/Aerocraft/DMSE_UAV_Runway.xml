@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 自行起降型無人機（docs/固定翼UAV_出擊回收_實作計畫.md §4.1.1、§5.1.2、§5.6.2）。機體借 DMS 核心的 Sparrow 貼圖。 -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_UAV_Medium</defName>
+    <label>medium fixed-wing UAV</label>
+    <description>A jet-powered drone with landing gear. It takes off from a runway head and lands back in front of it on its own, carries four light hardpoints that also take gun and rocket pods, and loiters longer and higher than the light UAV.
+
+It can only stand on a runway head or a hangar pad. Colonists push it between them with "Move"; after landing it faces the runway head, so turn it around before the next sortie. Colonists refuel it with chemfuel and repair it like any building.</description>
+    <thingClass>Fortified.Building_Aerocraft</thingClass>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>8</drawSize>
+      <shadowData>
+        <volume>(3.5, 0.4, 3.5)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(5,5)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>true</canOverlapZones>
+    <blockWind>false</blockWind>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Flammability>0.6</Flammability>
+      <Mass>900</Mass>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>DMSE_RunwayUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_AerocraftParking</li>
+    </placeWorkers>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <inspectorTabs>
+      <li>Fortified.ITab_Aerocraft</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="Fortified.CompProperties_Renameable" />
+      <li Class="Fortified.CompProperties_Aerocraft">
+        <startFueled>false</startFueled>
+      </li>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>240</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+      </li>
+      <!-- 加油口：殖民者照原版加化學燃料，油再轉進機體油箱。 -->
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>fuel port</fuelLabel>
+        <fuelCapacity>40</fuelCapacity>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <initialFuelPercent>0</initialFuelPercent>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.AerocraftExtension">
+        <kind>Runway</kind>
+        <takeoffRunCells>20</takeoffRunCells>
+        <landingRunCells>24</landingRunCells>
+        <worldTicksPerTile>300</worldTicksPerTile>
+        <fuelCapacity>80</fuelCapacity>
+        <fuelPerTile>1.2</fuelPerTile>
+        <fuelPerDayLoiter>20</fuelPerDayLoiter>
+        <fuelReserveFactor>0.15</fuelReserveFactor>
+        <altitude>6000</altitude>
+        <signature>0.8</signature>
+        <sensorRangeTiles>5</sensorRangeTiles>
+        <launchProjectile>DMSE_Launch_UAVMedium</launchProjectile>
+        <landingProjectile>DMSE_Landing_UAVMedium</landingProjectile>
+        <passFlyBy>DMS_AirRaidFlyBy</passFlyBy>
+        <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
+        <hardpointResearch>DMSE_UAVStrike</hardpointResearch>
+        <hardpoints>
+          <li>
+            <sizeClasses>
+              <li>Light</li>
+            </sizeClasses>
+            <count>4</count>
+            <acceptsPods>true</acceptsPods>
+          </li>
+        </hardpoints>
+        <podOptions>
+          <li>DMSE_Pod_Gun</li>
+          <li>DMSE_Pod_Rocket</li>
+        </podOptions>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 起飛：沿跑道低空加速，前段貼地，之後才拉起。 -->
+  <ThingDef ParentName="DMSE_MissileLaunchProjectileBase">
+    <defName>DMSE_Launch_UAVMedium</defName>
+    <label>medium fixed-wing UAV (taking off)</label>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>8</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
+        <shadowSize>(6, 6)</shadowSize>
+        <ticksToDiscardInReverse>360</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <speedCurve>
+          <points>
+            <li>(0,0.15)</li>
+            <li>(0.4,0.5)</li>
+            <li>(1,1)</li>
+          </points>
+        </speedCurve>
+        <rotationCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(1,0)</li>
+          </points>
+        </rotationCurve>
+        <zPositionCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(0.45,0.2)</li>
+            <li>(0.7,2)</li>
+            <li>(1,12)</li>
+          </points>
+        </zPositionCurve>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 降落：從淨空區遠端低空進來，最後一段貼地減速，停在跑道頭前方。 -->
+  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
+    <defName>DMSE_Landing_UAVMedium</defName>
+    <label>medium fixed-wing UAV (landing)</label>
+    <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>8</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
+        <shadowSize>(6, 6)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <movementType>Decelerate</movementType>
+        <speed>1.4</speed>
+        <hitRoof>false</hitRoof>
+        <cameraShake>0</cameraShake>
+        <motesPerCell>1</motesPerCell>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 跑道頭：7x7 地面標線，旋轉＝起飛方向；前方 32 格是淨空區，再外延 12 格爬升／進場區。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_Building_RunwayHead</defName>
+    <label>runway head</label>
+    <description>The end of a runway, where a self-launching aircraft takes off and stops after landing. It is only floor markings: the runway itself is the lane in front of it, which must stay clear of roofs, walls, trees and rubble. People and loose items may use the lane; aircraft wait for people to clear it before taking off and go around before landing.
+
+An aircraft takes off from here facing the way the runway head points. After landing it stops just in front of the runway head facing back toward it, in the lane: move it onto a hangar pad, or turn it around and push it back onto the runway head.</description>
+    <thingClass>Fortified.Building_AerocraftRunwayHead</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Drone_Platform</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7,7)</drawSize>
+    </graphicData>
+    <size>(7,7)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>true</canOverlapZones>
+    <clearBuildingArea>false</clearBuildingArea>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_RunwayUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_AerocraftRunwayHead</li>
+    </placeWorkers>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <comps>
+      <li Class="Fortified.CompProperties_AirGate">
+        <kind>Both</kind>
+        <originOffset>(0,0,4)</originOffset>
+        <inboundOffset>180</inboundOffset>
+        <corridor>
+          <length>32</length>
+          <width>7</width>
+          <climbLength>12</climbLength>
+        </corridor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 機庫停機坪：7x7，飛機推上來停放、整補；可以蓋在有屋頂的房間裡。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_Building_HangarPad</defName>
+    <label>hangar pad</label>
+    <description>A marked pad where a self-launching aircraft is parked between sorties. It can be built inside a roofed room to make a hangar: roofs only matter for taking off and landing, not for parking.</description>
+    <thingClass>Fortified.Building_AerocraftHangarPad</thingClass>
+    <graphicData>
+      <texPath>Things/Building/DMS_Building_HangerLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7,7)</drawSize>
+    </graphicData>
+    <size>(7,7)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>true</canOverlapZones>
+    <clearBuildingArea>false</clearBuildingArea>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_RunwayUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+  </ThingDef>
+
+  <!-- 砲莢（掃射時的 CAS 飛越）。 -->
+  <Fortified.AerocraftWeaponPodDef>
+    <defName>DMSE_Pod_Gun</defName>
+    <label>gun pod</label>
+    <description>A 30mm autocannon pod. Each strafing run walks a burst of shells across the target.</description>
+    <projectileDef>Bullet_CASAC</projectileDef>
+    <passes>3</passes>
+    <burstCount>8</burstCount>
+    <burstInterval>4</burstInterval>
+    <spreadRadius>3</spreadRadius>
+    <intendedTargetChance>0.3</intendedTargetChance>
+  </Fortified.AerocraftWeaponPodDef>
+
+  <Fortified.AerocraftWeaponPodDef>
+    <defName>DMSE_Pod_Rocket</defName>
+    <label>rocket pod</label>
+    <description>A pod of unguided rockets. Each run ripples a few rockets into the target area.</description>
+    <projectileDef>Proj_RocketCAS</projectileDef>
+    <passes>2</passes>
+    <burstCount>4</burstCount>
+    <burstInterval>10</burstInterval>
+    <spreadRadius>4</spreadRadius>
+    <intendedTargetChance>0.2</intendedTargetChance>
+  </Fortified.AerocraftWeaponPodDef>
+
+</Defs>

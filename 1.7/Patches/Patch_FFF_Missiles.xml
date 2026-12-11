@@ -18,4 +18,11 @@
       </radarRangeReferences>
     </value>
   </Operation>
+  <!-- 固定翼無人機掛點（docs/固定翼UAV_出擊回收_實作計畫.md §4.2）：輕型彈與巡飛彈可以空射。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/Fortified.MissileSizeClassDef[defName="Light" or defName="Loitering"]</xpath>
+    <value>
+      <allowsAirLaunch>true</allowsAirLaunch>
+    </value>
+  </Operation>
 </Patch>

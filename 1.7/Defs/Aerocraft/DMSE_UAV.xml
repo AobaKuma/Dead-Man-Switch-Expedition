@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 固定翼無人機（docs/固定翼UAV_出擊回收_實作計畫.md §4.1.1）。貼圖暫用軍刀 S570。 -->
+
+  <ThingDef ParentName="DMSE_ResourceBase">
+    <defName>DMSE_UAV_Light</defName>
+    <label>light fixed-wing UAV</label>
+    <description>A small rail-launched fixed-wing drone with two hardpoints for light missiles. It flies on chemfuel and can loiter for days over a chosen area. It has no landing gear: it is recovered by net or parachute.</description>
+    <graphicData>
+      <texPath>Things/Missile/S570/ammo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>1400</MarketValue>
+      <Mass>25</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>2.0</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Chemfuel>40</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <researchPrerequisite>DMSE_FixedWingUAV</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <inspectorTabs>
+      <li>Fortified.ITab_Aerocraft</li>
+    </inspectorTabs>
+    <modExtensions>
+      <li Class="Fortified.AerocraftExtension">
+        <kind>Launched</kind>
+        <worldTicksPerTile>400</worldTicksPerTile>
+        <fuelCapacity>40</fuelCapacity>
+        <fuelPerTile>1.0</fuelPerTile>
+        <fuelPerDayLoiter>15</fuelPerDayLoiter>
+        <fuelReserveFactor>0.15</fuelReserveFactor>
+        <altitude>3000</altitude>
+        <signature>0.5</signature>
+        <sensorRangeTiles>3</sensorRangeTiles>
+        <launchProjectile>DMSE_Launch_UAVLight</launchProjectile>
+        <landingProjectile>DMSE_Landing_UAVLight_Net</landingProjectile>
+        <parachuteProjectile>DMSE_Landing_UAVLight_Parachute</parachuteProjectile>
+        <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
+        <hardpointResearch>DMSE_UAVStrike</hardpointResearch>
+        <hardpoints>
+          <li>
+            <sizeClasses>
+              <li>Light</li>
+            </sizeClasses>
+            <count>2</count>
+          </li>
+        </hardpoints>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_Renameable" />
+      <li Class="Fortified.CompProperties_Aerocraft" />
+    </comps>
+  </ThingDef>
+
+  <!-- 升空：照軍刀的冷發射，彈體放大。 -->
+  <ThingDef ParentName="DMSE_MissileLaunchProjectileBase">
+    <defName>DMSE_Launch_UAVLight</defName>
+    <label>light fixed-wing UAV (launching)</label>
+    <graphicData>
+      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.3</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+        <shadowSize>(2.5, 2.5)</shadowSize>
+        <ticksToDiscardInReverse>300</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <anticipationSound>DropPod_Leaving</anticipationSound>
+        <anticipationSoundTicks>-1</anticipationSoundTicks>
+        <speedCurve>
+          <points>
+            <li>(0,0.3)</li>
+            <li>(0.2,0.2)</li>
+            <li>(0.5,0.5)</li>
+            <li>(1,1)</li>
+          </points>
+        </speedCurve>
+        <rotationCurve>
+          <points>
+            <li>(0,-10)</li>
+            <li>(0.30,-25)</li>
+            <li>(0.6,-5)</li>
+            <li>(1,0)</li>
+          </points>
+        </rotationCurve>
+        <zPositionCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(0.05,2)</li>
+            <li>(0.3,1)</li>
+            <li>(1,10)</li>
+          </points>
+        </zPositionCurve>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_EffecterColdLaunch">
+        <delayTicks>6</delayTicks>
+        <ignitionSound>DMSE_Missile_Flight</ignitionSound>
+        <ExhaustFleck>DMS_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(0.1,5)</li>
+            <li>(0.5,3)</li>
+            <li>(0.9,2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>Smoke</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,3)</li>
+            <li>(0.5,2)</li>
+            <li>(1,1)</li>
+          </points>
+        </SmokeCurve>
+        <launchEffectTrigger>DMS_LaunchDust_Recoilless</launchEffectTrigger>
+        <fxProfile>DMSE_LaunchFx_Manpads</fxProfile>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 傘降回收：從世界航線最後一段的方向慢慢飄進來，落地不爆炸，機體放回地面。 -->
+  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
+    <defName>DMSE_Landing_UAVLight_Parachute</defName>
+    <label>light fixed-wing UAV (parachute landing)</label>
+    <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
+    <graphicData>
+      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.3</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(2.5, 2.5)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <movementType>Decelerate</movementType>
+        <speed>0.6</speed>
+        <hitRoof>false</hitRoof>
+        <cameraShake>0</cameraShake>
+        <motesPerCell>2</motesPerCell>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 撞網回收：從回收網的進場走廊低空平飛進來，撞網後機體進網。 -->
+  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
+    <defName>DMSE_Landing_UAVLight_Net</defName>
+    <label>light fixed-wing UAV (net recovery)</label>
+    <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
+    <graphicData>
+      <texPath>Things/Missile/S570/skyFaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.3</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(2.5, 2.5)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <movementType>Decelerate</movementType>
+        <speed>1.2</speed>
+        <hitRoof>false</hitRoof>
+        <cameraShake>0</cameraShake>
+        <motesPerCell>1</motesPerCell>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- UAV 發射軌：1x3 傾斜軌，放一架輕型 UAV，選取時畫出升空淨空區。 -->
+  <ThingDef ParentName="DMSE_TiltLauncherBase">
+    <defName>DMSE_Building_UAVLauncher</defName>
+    <label>UAV launch rail</label>
+    <description>A tilted rail that launches a light fixed-wing UAV. Haulers load a UAV onto it; select the rail to send it on a sortie. Once drone strike is researched, choose a missile under "Arm" and colonists load it on the UAV's hardpoints. The cells in front of the rail and the sky above it must be clear: no roof, walls or trees.</description>
+    <thingClass>Fortified.Building_AerocraftLauncher</thingClass>
+    <graphicData>
+      <texPath>Things/Building/MissileLaunchRail/building</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,4)</drawSize>
+      <drawOffset>(0,0.00875,0)</drawOffset>
+    </graphicData>
+    <size>(1,3)</size>
+    <pathCost>80</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <staticSunShadowHeight>0.1</staticSunShadowHeight>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.05</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_FixedWingUAV</li>
+    </researchPrerequisites>
+    <building>
+      <maxItemsInCell>1</maxItemsInCell>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>DMSE_UAV_Light</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>DMSE_UAV_Light</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <modExtensions>
+      <li Class="Fortified.MissileRackExtension">
+        <capacity>1</capacity>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_MissileRackRenderer">
+        <maxStored>1</maxStored>
+        <useNativeDrawSize>true</useNativeDrawSize>
+        <slotOffsets>
+          <li>(0, 0, 0)</li>
+        </slotOffsets>
+        <north>
+          <slotOffsets>
+            <li>(0, 0, 0.25)</li>
+          </slotOffsets>
+        </north>
+        <south>
+          <slotOffsets>
+            <li>(0, 0, 0.2)</li>
+          </slotOffsets>
+          <rotation>180</rotation>
+        </south>
+        <east>
+          <slotOffsets>
+            <li>(0, 0, 0.65)</li>
+          </slotOffsets>
+          <rotation>75</rotation>
+        </east>
+        <west>
+          <slotOffsets>
+            <li>(0, 0, 0.65)</li>
+          </slotOffsets>
+          <rotation>285</rotation>
+        </west>
+      </li>
+      <li Class="Fortified.CompProperties_AirGate">
+        <kind>Launch</kind>
+        <corridor>
+          <length>3</length>
+          <width>1</width>
+          <climbLength>10</climbLength>
+        </corridor>
+      </li>
+      <li Class="DMSE.CompProperties_BuildingExtraRenderer">
+        <extraGraphic>
+          <li>
+            <texPath>Things/Building/MissileLaunchRail/building_top</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(3,4)</drawSize>
+            <drawOffset>(0,0.01875,0)</drawOffset>
+          </li>
+        </extraGraphic>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 回收網：5x1，網前是進場走廊；返航的輕型 UAV 沿走廊撞網，之後殖民者把它搬回發射軌。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_Building_UAVRecoveryNet</defName>
+    <label>UAV recovery net</label>
+    <description>A tall net on two masts that catches a returning light fixed-wing UAV. The UAV flies in low through the lane in front of the net and into it; haulers then carry it back to a launch rail. Keep the lane clear of roofs, walls and trees. A UAV that finds no free net comes down by parachute instead and may be damaged.</description>
+    <thingClass>Fortified.Building_AerocraftRecovery</thingClass>
+    <graphicData>
+      <texPath>Things/Building/FieldStructures/fieldFrame</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,1.6)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(5,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <Cloth>40</Cloth>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_FixedWingUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <building>
+      <maxItemsInCell>1</maxItemsInCell>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>DMSE_UAV_Light</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Low</priority>
+        <filter>
+          <thingDefs>
+            <li>DMSE_UAV_Light</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <modExtensions>
+      <li Class="Fortified.MissileRackExtension">
+        <capacity>1</capacity>
+      </li>
+    </modExtensions>
+    <comps>
+      <!-- 走廊從網往正面延伸；機體沿反方向（朝網）飛進來。 -->
+      <li Class="Fortified.CompProperties_AirGate">
+        <kind>Recover</kind>
+        <inboundOffset>180</inboundOffset>
+        <corridor>
+          <length>4</length>
+          <width>3</width>
+          <climbLength>16</climbLength>
+        </corridor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 地面控制站：資料鏈範圍與控制通道；同地圖通電的戰情終端各 +1 通道。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_UAVGroundStation</defName>
+    <label>UAV ground control station</label>
+    <description>A data link terminal that controls fixed-wing UAVs in flight. Each station keeps two UAVs in contact out to 6 world tiles; an aircraft that leaves every station's range loses its link and, after a short while, acts on its own. Enemy jamming shortens the range.
+
+Each powered war room console on the same map adds one more control channel.</description>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/OrbitalFacilityData</texPath>
+      <drawSize>(3, 3)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.6, 0.8)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <researchPrerequisites>
+      <li>DMSE_FixedWingUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="Fortified.CompProperties_AerocraftGroundStation">
+        <linkRangeTiles>6</linkRangeTiles>
+        <channels>2</channels>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

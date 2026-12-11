@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_UAV_Medium.label>中型固定翼无人机</DMSE_UAV_Medium.label>
+  <DMSE_UAV_Medium.description>有起落架的喷气无人机。它从跑道头自行起飞，返航时自行降落在跑道头前方；有四个轻型挂点，也能装机炮荚与火箭荚，滞空比轻型无人机更久、更高。\n\n它只能停在跑道头或停机坪上。殖民者用“搬移”在两者之间推动它；降落后机头朝跑道头，下次出击前要先转过来。殖民者会像其他建筑一样给它加化学燃料与维修。</DMSE_UAV_Medium.description>
+  <DMSE_UAV_Medium.comps.3.fuelLabel>加油口</DMSE_UAV_Medium.comps.3.fuelLabel>
+  <DMSE_Launch_UAVMedium.label>中型固定翼无人机（起飞中）</DMSE_Launch_UAVMedium.label>
+  <DMSE_Landing_UAVMedium.label>中型固定翼无人机（降落中）</DMSE_Landing_UAVMedium.label>
+  <DMSE_Building_RunwayHead.label>跑道头</DMSE_Building_RunwayHead.label>
+  <DMSE_Building_RunwayHead.description>自行起降型飞机起飞与降落后停下的跑道端点。它只是地面标线：真正的跑道是它前方的净空区，那里不能有屋顶、墙、树或瓦砾。人和散落物品可以待在净空区上；飞机会等人离开才起飞，降落前有人就复飞。\n\n飞机从这里朝跑道头指向的方向起飞。降落后停在跑道头正前方的净空区里、机头朝跑道头：把它推到停机坪，或转过来推回跑道头。</DMSE_Building_RunwayHead.description>
+  <DMSE_Building_HangarPad.label>机库停机坪</DMSE_Building_HangarPad.label>
+  <DMSE_Building_HangarPad.description>自行起降型飞机在出击之间停放的标线坪。可以盖在有屋顶的房间里当机库：屋顶只影响起降，不影响停放。</DMSE_Building_HangarPad.description>
+</LanguageData>

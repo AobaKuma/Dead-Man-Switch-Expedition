@@ -125,6 +125,12 @@
     <guidanceType Class="Fortified.GuidanceType_HeatSource">
       <minRoomTempAboveOutdoor>15</minRoomTempAboveOutdoor>
     </guidanceType>
+    <!-- 空對空（攔截彈從無人機發射時）：紅外尋標可以往下看到貼地飛行的巡航導彈，往上爬升有限。 -->
+    <airToAirEnvelope>
+      <climbAbove>3000</climbAbove>
+      <lookDown>3000</lookDown>
+      <minAltitude>30</minAltitude>
+    </airToAirEnvelope>
     <scatterOffset>-1.5</scatterOffset>
     <costList>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -171,6 +177,12 @@
     <category>Guidance</category>
     <compatibleBodies><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
     <guidanceType Class="Fortified.GuidanceType_FireControl" />
+    <!-- 空對空：雷達尋標往上打得高，往下受地面雜波限制，打不到貼地目標。 -->
+    <airToAirEnvelope>
+      <climbAbove>12000</climbAbove>
+      <lookDown>2500</lookDown>
+      <minAltitude>100</minAltitude>
+    </airToAirEnvelope>
     <scatterOffset>-1.5</scatterOffset>
     <researchPrerequisites>
       <li>DMSE_FireControlNetwork</li>

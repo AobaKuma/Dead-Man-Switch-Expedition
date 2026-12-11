@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_UAV_Light.label>輕型固定翼無人機</DMSE_UAV_Light.label>
+  <DMSE_UAV_Light.description>以發射架彈射升空的小型固定翼無人機，有兩個可掛輕型飛彈的掛點。以化學燃料飛行，可在選定區域上空盤旋數日。沒有起落架，以回收網或降落傘回收。</DMSE_UAV_Light.description>
+  <DMSE_Launch_UAVLight.label>輕型固定翼無人機（升空中）</DMSE_Launch_UAVLight.label>
+  <DMSE_Landing_UAVLight_Parachute.label>輕型固定翼無人機（傘降中）</DMSE_Landing_UAVLight_Parachute.label>
+  <DMSE_Building_UAVLauncher.label>無人機發射軌</DMSE_Building_UAVLauncher.label>
+  <DMSE_Building_UAVLauncher.description>彈射輕型固定翼無人機的傾斜發射軌。搬運工會把無人機裝上去；選取發射軌即可下令出擊。研究無人機打擊後，可在「掛彈」選擇彈種，殖民者會把飛彈掛上無人機的掛點。發射軌前方的格子與上空必須淨空：不能有屋頂、牆或樹。</DMSE_Building_UAVLauncher.description>
+  <DMSE_UAVGroundStation.label>無人機地面控制站</DMSE_UAVGroundStation.label>
+  <DMSE_UAVGroundStation.description>控制飛行中固定翼無人機的資料鏈終端。每座控制站能同時與兩架無人機保持聯繫，範圍 6 個世界格；離開所有控制站範圍的無人機會失聯，過一會兒後自行行動。敵方干擾會縮短範圍。\n\n同地圖上每台通電的戰情終端多提供一個控制通道。</DMSE_UAVGroundStation.description>
+  <DMSE_Landing_UAVLight_Net.label>輕型固定翼無人機（撞網回收中）</DMSE_Landing_UAVLight_Net.label>
+  <DMSE_Building_UAVRecoveryNet.label>無人機回收網</DMSE_Building_UAVRecoveryNet.label>
+  <DMSE_Building_UAVRecoveryNet.description>架在兩根桅桿上的高網，用來接住返航的輕型固定翼無人機。無人機從網前的進場走廊低空飛進來撞網，之後搬運工把它搬回發射軌。走廊上不能有屋頂、牆或樹。找不到空網的無人機改用傘降，可能受損。</DMSE_Building_UAVRecoveryNet.description>
+</LanguageData>

@@ -53,4 +53,11 @@
   <!-- EN: multiple independent re-entry vehicles -->
   <DMSE_MIRV.label>分導式多彈頭</DMSE_MIRV.label>
   <DMSE_MIRV.description>解鎖民兵三型級導彈的多目標分導彈頭：能夠在返回軌道上分出多枚子彈及誘餌彈大幅提高突防能力。</DMSE_MIRV.description>
+
+  <DMSE_FixedWingUAV.label>固定翼無人機</DMSE_FixedWingUAV.label>
+  <DMSE_FixedWingUAV.description>以發射架彈射的小型固定翼無人機：飛到世界地圖上，在選定區域上空盤旋數日，再以回收網或降落傘回收。</DMSE_FixedWingUAV.description>
+  <DMSE_UAVStrike.label>無人機打擊</DMSE_UAVStrike.label>
+  <DMSE_UAVStrike.description>讓無人機在掛點掛上飛彈，對世界地圖上的目標或站點上空的敵人發射。</DMSE_UAVStrike.description>
+  <DMSE_RunwayUAV.label>跑道起降無人機</DMSE_RunwayUAV.label>
+  <DMSE_RunwayUAV.description>能自行在跑道起降的較大型無人機，除了飛彈也能掛機砲莢與炸彈架。</DMSE_RunwayUAV.description>
 </LanguageData>

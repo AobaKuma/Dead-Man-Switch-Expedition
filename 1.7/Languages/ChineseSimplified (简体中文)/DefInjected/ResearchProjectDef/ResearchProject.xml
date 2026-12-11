@@ -48,4 +48,11 @@
   <!-- EN: multiple independent re-entry vehicles -->
   <DMSE_MIRV.label>分导式多弹头</DMSE_MIRV.label>
   <DMSE_MIRV.description>解锁民兵三型级导弹的弹头母舱：一种在飞行途中放出三枚重返载具，另一种放出两枚重返载具并混入重型诱饵。每枚弹头都走自己的航迹、必须逐一击落，但全部打击同一目标。</DMSE_MIRV.description>
+
+  <DMSE_FixedWingUAV.label>固定翼无人机</DMSE_FixedWingUAV.label>
+  <DMSE_FixedWingUAV.description>用发射架弹射的小型固定翼无人机：飞到世界地图上，在选定区域上空盘旋数日，再用回收网或降落伞回收。</DMSE_FixedWingUAV.description>
+  <DMSE_UAVStrike.label>无人机打击</DMSE_UAVStrike.label>
+  <DMSE_UAVStrike.description>让无人机在挂点挂上导弹，对世界地图上的目标或站点上空的敌人发射。</DMSE_UAVStrike.description>
+  <DMSE_RunwayUAV.label>跑道起降无人机</DMSE_RunwayUAV.label>
+  <DMSE_RunwayUAV.description>能自行在跑道起降的较大型无人机，除了导弹也能挂机炮吊舱与炸弹架。</DMSE_RunwayUAV.description>
 </LanguageData>

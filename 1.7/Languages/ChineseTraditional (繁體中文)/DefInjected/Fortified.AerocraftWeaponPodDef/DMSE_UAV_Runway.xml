@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DMSE_Pod_Gun.label>機砲莢</DMSE_Pod_Gun.label>
+  <DMSE_Pod_Gun.description>30mm 機砲莢。每趟掃射把一串砲彈打過目標。</DMSE_Pod_Gun.description>
+  <DMSE_Pod_Rocket.label>火箭莢</DMSE_Pod_Rocket.label>
+  <DMSE_Pod_Rocket.description>非導引火箭莢。每趟把幾枚火箭連射進目標區。</DMSE_Pod_Rocket.description>
+</LanguageData>
