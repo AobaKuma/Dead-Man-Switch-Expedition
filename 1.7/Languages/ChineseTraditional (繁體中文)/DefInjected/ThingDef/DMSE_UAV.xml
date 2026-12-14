@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_UAV_Light.label>輕型固定翼無人機</DMSE_UAV_Light.label>
+  <DMSE_UAV_Light.modExtensions.0.loadouts.0.label>對地攻擊</DMSE_UAV_Light.modExtensions.0.loadouts.0.label>
+  <DMSE_UAV_Light.modExtensions.0.loadouts.1.label>空中巡邏</DMSE_UAV_Light.modExtensions.0.loadouts.1.label>
   <DMSE_UAV_Light.description>以發射架彈射升空的小型固定翼無人機，有兩個可掛輕型飛彈的掛點。以化學燃料飛行，可在選定區域上空盤旋數日。沒有起落架，以回收網或降落傘回收。</DMSE_UAV_Light.description>
   <DMSE_Launch_UAVLight.label>輕型固定翼無人機（升空中）</DMSE_Launch_UAVLight.label>
   <DMSE_Landing_UAVLight_Parachute.label>輕型固定翼無人機（傘降中）</DMSE_Landing_UAVLight_Parachute.label>

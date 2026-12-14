@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 測試用垂直起降機與起降坪（docs/固定翼UAV_出擊回收_實作計畫.md D14：不出貨，只在自動測試模組裡）。Test-only VTOL defs, never shipped. -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>AutoTest_VtolUAV</defName>
+    <label>test VTOL drone</label>
+    <description>Test-only vertical take-off drone.</description>
+    <thingClass>Fortified.Building_Aerocraft</thingClass>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>true</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>400</Mass>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_AerocraftParking</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Fortified.CompProperties_Aerocraft">
+        <startFueled>true</startFueled>
+      </li>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <carryStyle>Tow</carryStyle>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.AerocraftExtension">
+        <kind>Vtol</kind>
+        <vtol>
+          <verticalFuelCost>5</verticalFuelCost>
+          <clearRadius>2</clearRadius>
+        </vtol>
+        <worldTicksPerTile>300</worldTicksPerTile>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelPerTile>1</fuelPerTile>
+        <launchProjectile>AutoTest_Launch_Vtol</launchProjectile>
+        <landingProjectile>AutoTest_Landing_Vtol</landingProjectile>
+        <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
+        <hardpoints>
+          <li>
+            <sizeClasses>
+              <li>Light</li>
+            </sizeClasses>
+            <count>2</count>
+          </li>
+        </hardpoints>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_MissileLaunchProjectileBase">
+    <defName>AutoTest_Launch_Vtol</defName>
+    <label>test VTOL drone (taking off)</label>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
+        <shadowSize>(3, 3)</shadowSize>
+        <ticksToDiscardInReverse>300</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <speedCurve>
+          <points>
+            <li>(0,0.1)</li>
+            <li>(0.5,0.4)</li>
+            <li>(1,1)</li>
+          </points>
+        </speedCurve>
+        <rotationCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(1,0)</li>
+          </points>
+        </rotationCurve>
+        <zPositionCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(0.3,3)</li>
+            <li>(1,12)</li>
+          </points>
+        </zPositionCurve>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
+    <defName>AutoTest_Landing_Vtol</defName>
+    <label>test VTOL drone (landing)</label>
+    <thingClass>Fortified.Projectile_AerocraftLanding</thingClass>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadow>Things/Skyfaller/DMS_Mech_Sparrow_S</shadow>
+        <shadowSize>(3, 3)</shadowSize>
+        <movementType>Decelerate</movementType>
+        <speed>1.2</speed>
+        <hitRoof>false</hitRoof>
+        <cameraShake>0</cameraShake>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>AutoTest_VtolPad</defName>
+    <label>test VTOL pad</label>
+    <description>Test-only VTOL pad.</description>
+    <thingClass>Fortified.Building_AerocraftVtolPad</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Drone_Platform</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>true</canOverlapZones>
+    <clearBuildingArea>false</clearBuildingArea>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_AerocraftVtolPad</li>
+    </placeWorkers>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <comps>
+      <li Class="Fortified.CompProperties_AirGate">
+        <kind>Both</kind>
+        <corridor>
+          <vertical>true</vertical>
+          <radius>4</radius>
+        </corridor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

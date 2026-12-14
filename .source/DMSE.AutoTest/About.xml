@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>[DMSE] Auto test harness</name>
+  <author>Aoba</author>
+  <packageId>Aoba.DeadManSwitch.Expedition.AutoTest</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Development only. Starts "The Deviant" scenario, runs checks and quits when the game is launched with -dmseautotest. Does nothing otherwise. Do not enable in a normal game.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>Aoba.DeadManSwitch.Expedition</packageId>
+      <displayName>Dead Man's Switch - Expedition</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Aoba.DeadManSwitch.Expedition</li>
+  </loadAfter>
+</ModMetaData>

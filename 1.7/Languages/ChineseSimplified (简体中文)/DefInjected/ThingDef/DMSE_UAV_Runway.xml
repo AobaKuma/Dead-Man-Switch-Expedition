@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_UAV_Medium.label>中型固定翼无人机</DMSE_UAV_Medium.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.0.label>对地攻击</DMSE_UAV_Medium.modExtensions.0.loadouts.0.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.1.label>近距空中支援</DMSE_UAV_Medium.modExtensions.0.loadouts.1.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.2.label>护航中继</DMSE_UAV_Medium.modExtensions.0.loadouts.2.label>
   <DMSE_UAV_Medium.description>有起落架的喷气无人机，从跑道头自行起飞与降落。有四个轻型挂点，也能装机炮荚与火箭荚，滞空比轻型无人机更久、更高。\n\n只能停在跑道头或停机坪上。</DMSE_UAV_Medium.description>
   <DMSE_UAV_Medium.comps.3.fuelLabel>油量</DMSE_UAV_Medium.comps.3.fuelLabel>
   <DMSE_Launch_UAVMedium.label>中型固定翼无人机（起飞中）</DMSE_Launch_UAVMedium.label>

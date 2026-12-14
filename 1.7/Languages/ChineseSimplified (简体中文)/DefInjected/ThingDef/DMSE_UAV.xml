@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_UAV_Light.label>轻型固定翼无人机</DMSE_UAV_Light.label>
+  <DMSE_UAV_Light.modExtensions.0.loadouts.0.label>对地攻击</DMSE_UAV_Light.modExtensions.0.loadouts.0.label>
+  <DMSE_UAV_Light.modExtensions.0.loadouts.1.label>空中巡逻</DMSE_UAV_Light.modExtensions.0.loadouts.1.label>
   <DMSE_UAV_Light.description>用发射架弹射升空的小型固定翼无人机，有两个可挂轻型导弹的挂点。以化学燃料飞行，可在选定区域上空盘旋数日。没有起落架，用回收网或降落伞回收。</DMSE_UAV_Light.description>
   <DMSE_Launch_UAVLight.label>轻型固定翼无人机（升空中）</DMSE_Launch_UAVLight.label>
   <DMSE_Landing_UAVLight_Parachute.label>轻型固定翼无人机（伞降中）</DMSE_Landing_UAVLight_Parachute.label>

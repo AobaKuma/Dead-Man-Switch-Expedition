@@ -60,13 +60,43 @@
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
         <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
+          <!-- 左右翼各一。graphicData 座標對應展開後的 DMSE_Launch_UAVLight 貼圖寬 3.3；
+               發射軌上沒有另寫 rackGraphicData，沿用它並跟著架上機體的朝向與大小。 -->
           <li>
             <sizeClasses>
               <li>Light</li>
             </sizeClasses>
-            <count>2</count>
+            <graphicData>
+              <drawOffset>(-0.75,0,0.05)</drawOffset>
+              <drawSize>(0.73,0.73)</drawSize>
+            </graphicData>
+          </li>
+          <li>
+            <sizeClasses>
+              <li>Light</li>
+            </sizeClasses>
+            <graphicData>
+              <drawOffset>(0.75,0,0.05)</drawOffset>
+              <drawSize>(0.73,0.73)</drawSize>
+            </graphicData>
           </li>
         </hardpoints>
+        <loadouts>
+          <li>
+            <label>ground attack</label>
+            <slots>
+              <li><slot>0</slot><missile>DMSE_Missile_Maverick</missile></li>
+              <li><slot>1</slot><missile>DMSE_Missile_Maverick</missile></li>
+            </slots>
+          </li>
+          <li>
+            <label>air patrol</label>
+            <slots>
+              <li><slot>0</slot><missile>DMSE_Missile_Stinger</missile></li>
+              <li><slot>1</slot><missile>DMSE_Missile_Stinger</missile></li>
+            </slots>
+          </li>
+        </loadouts>
         <repairCostPerHP>0.1</repairCostPerHP>
         <overhaulMaterial>ComponentIndustrial</overhaulMaterial>
         <overhaulCount>2</overhaulCount>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <DMSE_UAV_Medium.label>中型固定翼無人機</DMSE_UAV_Medium.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.0.label>對地攻擊</DMSE_UAV_Medium.modExtensions.0.loadouts.0.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.1.label>近接空中支援</DMSE_UAV_Medium.modExtensions.0.loadouts.1.label>
+  <DMSE_UAV_Medium.modExtensions.0.loadouts.2.label>護航中繼</DMSE_UAV_Medium.modExtensions.0.loadouts.2.label>
   <DMSE_UAV_Medium.description>有起落架的噴射無人機，從跑道頭自行起飛與降落。有四個輕型掛點，也能裝機砲莢與火箭莢，滯空比輕型無人機更久、更高。\n\n只能停在跑道頭或停機坪上。</DMSE_UAV_Medium.description>
   <DMSE_UAV_Medium.comps.3.fuelLabel>油量</DMSE_UAV_Medium.comps.3.fuelLabel>
   <DMSE_Launch_UAVMedium.label>中型固定翼無人機（起飛中）</DMSE_Launch_UAVMedium.label>

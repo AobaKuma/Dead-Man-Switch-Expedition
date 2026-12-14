@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    遊戲內自動測試（開發用，不隨模組上傳：.source/ 在 .rimignore 中）。建置到獨立模組資料夾
+    <RimWorld>/Mods/_DMSE_AutoTest，run_autotest.ps1 只在隔離的存檔資料夾裡啟用它。
+    In-game test harness, built into its own mod folder; run_autotest.ps1 enables it only in an isolated save-data folder.
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DMSE_AutoTest</RootNamespace>
+    <AssemblyName>DMSE_AutoTest</AssemblyName>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>10.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <WorkshopDir>$(RimWorldDir)..\..\workshop\content\294100\</WorkshopDir>
+    <TestModDir>$(RimWorldDir)Mods\_DMSE_AutoTest\</TestModDir>
+    <OutputPath>$(TestModDir)1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(RimWorldDir)UnityStubs.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Waylith"><HintPath>$(RimWorldDir)Waylith.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Fortified"><HintPath>$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="PipeSystem"><HintPath>$(WorkshopDir)2023507013\1.7\Assemblies\PipeSystem.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="VanillaGravshipExpanded"><HintPath>$(WorkshopDir)3609835606\1.7\Assemblies\VanillaGravshipExpanded.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CopyAbout" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)About.xml" DestinationFolder="$(TestModDir)About\" SkipUnchangedFiles="true" />
+    <!-- 測試用 Def（例如不出貨的 VTOL 機，D14）。Test-only defs. -->
+    <ItemGroup>
+      <TestDefs Include="$(MSBuildThisFileDirectory)Defs\**\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TestDefs)" DestinationFolder="$(TestModDir)1.7\Defs\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
