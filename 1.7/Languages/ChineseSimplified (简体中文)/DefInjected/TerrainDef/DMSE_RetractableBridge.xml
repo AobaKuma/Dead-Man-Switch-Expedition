@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: bridge walkway -->
+  <DMSE_RetractableBridgeDeck.label>临时桥面</DMSE_RetractableBridgeDeck.label>
+  <!-- EN: see 1.7/Defs/ThingDefs_Buildings/DMSE_RetractableBridge.xml -->
+  <DMSE_RetractableBridgeDeck.description>可收放临时桥展开后的步道，上面不能建造任何东西。</DMSE_RetractableBridgeDeck.description>
+
+</LanguageData>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    可收放的臨時橋（Fortified.Building_RetractableBridge，FFF Aerospace/Transfer/Bridge）。
+    - 蓋在平台或船體邊緣、正前方是虛空或水面；現在接不到對岸也能蓋。
+    - 展開：往前逐格鋪 DMSE_RetractableBridgeDeck，最多 8 格，碰到對岸就接上。收起：從遠端逐格拆掉，有人就等。
+    - 轉移船降落選位時顯示船上每座橋的展開範圍；降落後自動展開，起飛倒數時自動收起。
+    - 貼圖是佔位圖。
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_RetractableBridge</defName>
+    <thingClass>Fortified.Building_RetractableBridge</thingClass>
+    <label>retractable bridge</label>
+    <description>A folding steel walkway for the edge of a platform or ship. When extended, it crosses open space or water and connects to the deck or ground straight ahead, so people can walk between a landed ship and its surroundings. It retracts by itself when the transfer ship carrying it starts its launch countdown.</description>
+    <graphicData>
+      <texPath>Things/Building/RetractableBridge/RetractableBridge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <damageData>
+        <rect>(0.1,0.1,0.8,0.8)</rect>
+      </damageData>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>4</pathCost>
+    <fillPercent>0</fillPercent>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>true</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_RetractableBridge</li>
+    </placeWorkers>
+    <designationCategory>Odyssey</designationCategory>
+    <researchPrerequisites>
+      <li>DMSE_OrbitalDynamics</li>
+    </researchPrerequisites>
+    <uiOrder>2207</uiOrder>
+    <modExtensions>
+      <li Class="Fortified.RetractableBridgeExtension">
+        <maxReach>8</maxReach>
+        <ticksPerCell>20</ticksPerCell>
+        <deckTerrain>DMSE_RetractableBridgeDeck</deckTerrain>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 展開時鋪的橋面：地基層，底下仍是原本的虛空或水。不能建造，也不能在上面蓋東西；TemporaryDeckExtension 讓它不算進船體。 -->
+  <TerrainDef>
+    <defName>DMSE_RetractableBridgeDeck</defName>
+    <label>bridge walkway</label>
+    <description>The extended walkway of a retractable bridge. Nothing can be built on it.</description>
+    <texturePath>Terrain/Surfaces/GenericFloorTile</texturePath>
+    <color>(0.55, 0.58, 0.6)</color>
+    <isFoundation>true</isFoundation>
+    <layerable>false</layerable>
+    <renderPrecedence>398</renderPrecedence>
+    <edgeType>Hard</edgeType>
+    <fertility>0</fertility>
+    <preventCraters>true</preventCraters>
+    <canEverTerraform>false</canEverTerraform>
+    <holdSnowOrSand>false</holdSnowOrSand>
+    <pathCost>2</pathCost>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <filthAcceptanceMask>
+      <li>Unnatural</li>
+    </filthAcceptanceMask>
+    <modExtensions>
+      <li Class="Fortified.TemporaryDeckExtension" />
+    </modExtensions>
+  </TerrainDef>
+
+</Defs>

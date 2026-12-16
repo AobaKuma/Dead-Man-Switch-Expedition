@@ -203,6 +203,8 @@ namespace DMSE_AutoTest
                 // 野生動物會走進跑道與起降坪淨空區，讓起飛檢查隨機失敗：每一步開始前清掉。Wild animals block take-off lanes at random.
                 ClearWildAnimals();
                 if (only == "aerocraftui") { UiStep(step); if (finished) { return; } }
+                else if (only == "towcart") { TowStep(step); if (finished) { return; } }
+                else if (only == "bridge") { BridgeStep(step); if (finished) { return; } }
                 else if (only == "aerocraft")
                 {
                     switch (step)

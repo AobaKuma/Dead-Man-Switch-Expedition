@@ -59,6 +59,10 @@
       <li Class="Fortified.MissileRoleExtension">
         <role>Interceptor</role>
       </li>
+      <!-- 單兵攜行彈：照原版手持，不上掛彈車。 -->
+      <li Class="Fortified.MissileTowExtension">
+        <disabled>true</disabled>
+      </li>
     </modExtensions>
     <comps>
       <li Class="Fortified.CompProperties_Renameable" />

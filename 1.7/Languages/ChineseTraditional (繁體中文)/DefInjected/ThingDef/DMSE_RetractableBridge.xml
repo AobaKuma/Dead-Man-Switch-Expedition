@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: retractable bridge -->
+  <DMSE_RetractableBridge.label>可收放臨時橋</DMSE_RetractableBridge.label>
+  <!-- EN: see 1.7/Defs/ThingDefs_Buildings/DMSE_RetractableBridge.xml -->
+  <DMSE_RetractableBridge.description>裝在平台或船體邊緣的折疊鋼製步道。展開時可以跨過虛空或水面，接到正前方的甲板或地面，讓人員往來於停靠的船隻與周圍之間。搭載它的轉移船開始起飛倒數時會自動收起。</DMSE_RetractableBridge.description>
+
+</LanguageData>
