@@ -69,11 +69,11 @@
       <li Class="CompProperties_Breakdownable" />
       <li Class="Fortified.CompProperties_TerminalCIWS">
         <projectile>DMSE_Bullet_Vulcan_WingBack_CIWS</projectile>
-        <terminalWindowTicks>1800</terminalWindowTicks>
+        <terminalWindowTicks>1200</terminalWindowTicks>
         <cooldownTicks>30</cooldownTicks>
         <ticksBetweenShots>3</ticksBetweenShots>
         <shotsPerBurst>12</shotsPerBurst>
-        <interceptChance>0.85</interceptChance>
+        <interceptChance>0.5</interceptChance>
         <debrisChance>0.2</debrisChance>
         <aimLeadCells>5</aimLeadCells>
         <aimSweepCells>7</aimSweepCells>

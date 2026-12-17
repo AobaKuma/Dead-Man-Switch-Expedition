@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 測試用拖車、停放點與需要拖車的建築（FFF Plans/Relocation_TowCart.md）。Test-only defs, never shipped. -->
+
+  <ThingDef ParentName="FFF_TowCartBase">
+    <defName>AutoTest_TowCart</defName>
+    <label>test tow cart</label>
+    <description>Test-only tow cart.</description>
+    <graphicData>
+      <texPath>Things/MissileTow/planeTug</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(241,193,44)</color>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="Fortified.CompProperties_TowCart">
+        <tags>
+          <li>AutoTest</li>
+        </tags>
+        <capacity>2</capacity>
+        <mount>Tug</mount>
+        <!-- A 字形牽引架：尖端朝前，兩輪夾住機頭 -->
+        <draw>
+          <frontFraction>0.28</frontFraction>
+          <rearFraction>0.42</rearFraction>
+          <hitchFraction>0.25</hitchFraction>
+          <directions>0</directions>
+          <loadGap>-0.7</loadGap>
+          <drawLink>false</drawLink>
+        </draw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 建築架在車上 -->
+  <ThingDef ParentName="FFF_TowCartBase">
+    <defName>AutoTest_TowCartCarry</defName>
+    <label>test flatbed cart</label>
+    <description>Test-only tow cart that carries the building.</description>
+    <graphicData>
+      <texPath>Things/MissileTow/vehicle</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(232,120,28)</color>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <designationCategory>Misc</designationCategory>
+    <comps>
+      <li Class="Fortified.CompProperties_TowCart">
+        <tags>
+          <li>AutoTest</li>
+        </tags>
+        <capacity>2</capacity>
+        <mount>Carry</mount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TowCartSpotBase">
+    <defName>AutoTest_TowCartSpot</defName>
+    <label>test tow cart spot</label>
+    <description>Test-only tow cart parking spot.</description>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TowCartSpotBase">
+    <defName>AutoTest_TowCartSpotLarge</defName>
+    <label>large test tow cart spot</label>
+    <description>Test-only spot larger than the cart.</description>
+    <size>(2,4)</size>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TowCartSpotBase">
+    <defName>AutoTest_TowCartSpotOther</defName>
+    <label>other test tow cart spot</label>
+    <description>Test-only spot for another kind of cart.</description>
+    <designationCategory>Misc</designationCategory>
+    <comps Inherit="False">
+      <li Class="Fortified.CompProperties_TowCartSpot">
+        <acceptTags>
+          <li>SomethingElse</li>
+        </acceptTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>AutoTest_LoadPreferred</defName>
+    <label>test load (preferred)</label>
+    <description>Test-only building moved with a tow cart.</description>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.4</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>400</Mass>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="Fortified.CompProperties_Relocatable">
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <carryStyle>Tow</carryStyle>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>AutoTest</li>
+        </cartTags>
+        <cartMinCapacity>2</cartMinCapacity>
+        <maxFetchDistance>15</maxFetchDistance>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>AutoTest_LoadRequired</defName>
+    <label>test load (required)</label>
+    <description>Test-only building moved with a tow cart.</description>
+    <graphicData>
+      <texPath>Things/Skyfaller/DMS_Mech_Sparrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.4</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>400</Mass>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="Fortified.CompProperties_Relocatable">
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <carryStyle>Tow</carryStyle>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>AutoTest</li>
+        </cartTags>
+        <cartMinCapacity>2</cartMinCapacity>
+        <maxFetchDistance>15</maxFetchDistance>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

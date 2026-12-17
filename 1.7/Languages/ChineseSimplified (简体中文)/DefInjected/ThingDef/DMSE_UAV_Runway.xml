@@ -19,4 +19,8 @@
   <DMSE_PodItem_Rocket.description>装在飞行器挂点上的非制导火箭荚，以高爆炮弹补弹。装满可扫射两趟。</DMSE_PodItem_Rocket.description>
   <DMSE_PodItem_Relay.label>中继荚舱</DMSE_PodItem_Relay.label>
   <DMSE_PodItem_Relay.description>装在飞行器挂点上的数据链中继荚舱。让周围 4 个世界格内的其他无人机保持连接。</DMSE_PodItem_Relay.description>
+  <DMSE_Building_AircraftTug.label>飞机牵引车</DMSE_Building_AircraftTug.label>
+  <DMSE_Building_AircraftTug.description>夹住飞机鼻轮的有轮牵引架。需要搬动飞机时，殖民者会自行取用，比徒手推更快，用完再停好。\n\n停到最近的空牵引车停放点；没有停放点时送回原本的位置。</DMSE_Building_AircraftTug.description>
+  <DMSE_Building_AircraftTugSpot.label>牵引车停放点</DMSE_Building_AircraftTugSpot.label>
+  <DMSE_Building_AircraftTugSpot.description>标示殖民者用完飞机牵引车后的停放位置。牵引车会按停放点的方向停放。</DMSE_Building_AircraftTugSpot.description>
 </LanguageData>

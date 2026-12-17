@@ -19,4 +19,8 @@
   <DMSE_PodItem_Rocket.description>裝在飛行器掛點上的非導引火箭莢，以高爆砲彈補彈。裝滿可掃射兩趟。</DMSE_PodItem_Rocket.description>
   <DMSE_PodItem_Relay.label>中繼莢艙</DMSE_PodItem_Relay.label>
   <DMSE_PodItem_Relay.description>裝在飛行器掛點上的資料鏈中繼莢艙。讓周圍 4 個世界格內的其他無人機保持連線。</DMSE_PodItem_Relay.description>
+  <DMSE_Building_AircraftTug.label>飛機牽引車</DMSE_Building_AircraftTug.label>
+  <DMSE_Building_AircraftTug.description>夾住飛機鼻輪的有輪牽引架。需要搬動飛機時，殖民者會自行取用，比徒手推更快，用完再停好。\n\n停到最近的空牽引車停放點；沒有停放點時送回原本的位置。</DMSE_Building_AircraftTug.description>
+  <DMSE_Building_AircraftTugSpot.label>牽引車停放點</DMSE_Building_AircraftTugSpot.label>
+  <DMSE_Building_AircraftTugSpot.description>標示殖民者用完飛機牽引車後的停放位置。牽引車會依停放點的方向停放。</DMSE_Building_AircraftTugSpot.description>
 </LanguageData>

@@ -168,7 +168,7 @@
       </li>
       <li Class="Fortified.CompProperties_TerminalCIWS">
         <projectile>DMSE_Bullet_Vulcan_WingBack_CIWS</projectile>
-        <terminalWindowTicks>1800</terminalWindowTicks>
+        <terminalWindowTicks>1200</terminalWindowTicks>
         <cooldownTicks>60</cooldownTicks>
         <ticksBetweenShots>5</ticksBetweenShots>
         <shotsPerBurst>8</shotsPerBurst>

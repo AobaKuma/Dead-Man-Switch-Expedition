@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 防空攔截量化工具（開發者模式 → DMSE → BVR intercept benchmark）的測試組合。
+       只有開發工具會讀，不影響遊戲；標籤不翻譯。說明見 docs/防空攔截量化工具.md。 -->
+  <DMSE.BVRBenchmarkDef>
+    <defName>DMSE_BVRBenchmark</defName>
+    <defenses>
+      <li>
+        <label>早期：聲學＋早期火控
+旋轉架×2 高砲×2</label>
+        <buildings>
+          <DMSE_AcousticEarlyWarningRadar>1</DMSE_AcousticEarlyWarningRadar>
+          <DMSE_EarlyFireControlRadar>1</DMSE_EarlyFireControlRadar>
+          <DMSE_Building_RotaryLauncher>2</DMSE_Building_RotaryLauncher>
+          <DMSE_Turret_LegacyFlak>2</DMSE_Turret_LegacyFlak>
+        </buildings>
+        <interceptor>DMSE_Missile_Rheintochter</interceptor>
+      </li>
+      <li>
+        <label>野戰防空×2</label>
+        <buildings>
+          <DMSE_Building_FieldAirDefense>2</DMSE_Building_FieldAirDefense>
+        </buildings>
+        <interceptor>DMSE_Missile_Grison</interceptor>
+      </li>
+      <li>
+        <label>搜索＋火控
+輕型架×2（攔截彈）</label>
+        <buildings>
+          <DMSE_SearchRadar>1</DMSE_SearchRadar>
+          <DMSE_FireControlRadar>1</DMSE_FireControlRadar>
+          <DMSE_Building_LightMissileLauncher>2</DMSE_Building_LightMissileLauncher>
+        </buildings>
+        <interceptor>DMSE_InterceptorMissile</interceptor>
+      </li>
+      <li>
+        <label>同左，Sparrow彈
+＋Vulcan×2</label>
+        <buildings>
+          <DMSE_SearchRadar>1</DMSE_SearchRadar>
+          <DMSE_FireControlRadar>1</DMSE_FireControlRadar>
+          <DMSE_Building_LightMissileLauncher>2</DMSE_Building_LightMissileLauncher>
+          <DMSE_Turret_Vulcan_WingBack>2</DMSE_Turret_Vulcan_WingBack>
+        </buildings>
+        <interceptor>DMSE_Missile_Sparrow</interceptor>
+      </li>
+      <li>
+        <label>相控陣
+VLS×4 千禧×2</label>
+        <buildings>
+          <DMSE_PhaseArrayRadar>1</DMSE_PhaseArrayRadar>
+          <DMSE_Building_LightMissileVLS>4</DMSE_Building_LightMissileVLS>
+          <DMSE_Turret_Millennium>2</DMSE_Turret_Millennium>
+        </buildings>
+        <interceptor>DMSE_Missile_Sparrow</interceptor>
+      </li>
+      <li>
+        <label>只有千禧×2</label>
+        <buildings>
+          <DMSE_Turret_Millennium>2</DMSE_Turret_Millennium>
+        </buildings>
+      </li>
+      <li>
+        <label>NPC 據點
+工業</label>
+        <doctrine>DMSE_Doctrine_Industrial</doctrine>
+      </li>
+      <li>
+        <label>NPC 據點
+太空</label>
+        <doctrine>DMSE_Doctrine_Spacer</doctrine>
+      </li>
+      <li>
+        <label>NPC
+導彈基地</label>
+        <site>DMSE_MissileBase</site>
+      </li>
+    </defenses>
+    <threats>
+      <li>DMSE_MissileBody_LegacyLoiter</li>
+      <li>DMSE_MissileBody_Loiter</li>
+      <li>DMSE_MissileBody_Shahed</li>
+      <li>DMSE_MissileBody_Sabre</li>
+      <li>DMSE_MissileBody_Light</li>
+      <li>DMSE_MissileBody_Maverick</li>
+      <li>DMSE_MissileBody_AdvancedLight</li>
+      <li>DMSE_MissileBody_AdvancedCruise</li>
+      <li>DMSE_MissileBody_Moskit</li>
+      <li>DMSE_MissileBody_Oniks</li>
+      <li>DMSE_MissileBody_Yj</li>
+      <li>DMSE_MissileBody_Tochka</li>
+      <li>DMSE_MissileBody_LegacyBallistic</li>
+      <li>DMSE_MissileBody_AdvancedBallistic</li>
+      <li>DMSE_MissileBody_ReentryVehicle</li>
+    </threats>
+  </DMSE.BVRBenchmarkDef>
+
+</Defs>

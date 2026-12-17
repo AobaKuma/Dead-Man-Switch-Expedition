@@ -64,6 +64,11 @@ It can only stand on a runway head or a hangar pad.</description>
         <moveSpeedFactor>0.4</moveSpeedFactor>
         <!-- 殖民者在機頭前拉拖桿，飛機隨路線轉向 -->
         <carryStyle>Tow</carryStyle>
+        <!-- 有牽引車就用（比徒手快）；沒有就徒手推，車在忙就等。 -->
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>Aircraft</li>
+        </cartTags>
       </li>
       <!-- 機體油箱：殖民者照原版加化學燃料；容量要等於 AerocraftExtension.fuelCapacity。 -->
       <li Class="CompProperties_Refuelable">
@@ -508,6 +513,68 @@ When no aircraft is parked on it, it can also hold one long-range loitering muni
     <building>
       <isEdifice>false</isEdifice>
     </building>
+  </ThingDef>
+
+  <!-- 飛機牽引車：A 字形牽引架，兩輪夾住機頭。殖民者搬飛機時自己去取，用完停回停放點（FFF Plans/Relocation_TowCart.md）。 -->
+  <ThingDef ParentName="FFF_TowCartBase">
+    <defName>DMSE_Building_AircraftTug</defName>
+    <label>aircraft tug</label>
+    <description>A wheeled towbar that clamps around an aircraft's nose gear. Colonists fetch it on their own when an aircraft has to be moved, which is faster than pushing it by hand, and put it away afterwards.
+
+It is returned to the nearest free tug parking spot, or to where it was taken from if there is none.</description>
+    <graphicData>
+      <texPath>Things/MissileTow/planeTug</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(241,193,44)</color>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <costList>
+      <Steel>150</Steel>
+    </costList>
+    <researchPrerequisites>
+      <li>DMSE_RunwayUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <comps>
+      <li Class="Fortified.CompProperties_TowCart">
+        <tags>
+          <li>Aircraft</li>
+        </tags>
+        <mount>Carry</mount>
+        <draw>
+          <frontFraction>0.28</frontFraction>
+          <rearFraction>0.42</rearFraction>
+          <hitchFraction>0.25</hitchFraction>
+          <loadGap>-0.5</loadGap>
+          <!-- 夾在機頭，和飛機一起轉 -->
+          <carryAtFront>true</carryAtFront>
+        </draw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TowCartSpotBase">
+    <defName>DMSE_Building_AircraftTugSpot</defName>
+    <label>tug parking spot</label>
+    <description>Marks where colonists park an aircraft tug after use. The tug is parked facing the direction of the spot.</description>
+    <graphicData>
+      <texPath>Things/Building/FFF_TowCartSpot_1x2</texPath>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <researchPrerequisites>
+      <li>DMSE_RunwayUAV</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <comps Inherit="False">
+      <li Class="Fortified.CompProperties_TowCartSpot">
+        <acceptTags>
+          <li>Aircraft</li>
+        </acceptTags>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 砲莢（掃射時的 CAS 飛越）：砲莢物品在機械列印台製作，殖民者照掛點指定裝上並補彈藥。貼圖暫用 DMS 既有圖。 -->

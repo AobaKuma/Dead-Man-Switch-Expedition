@@ -104,7 +104,7 @@ namespace DMSE_AutoTest
                 Check(cm > cl, "The cart grows with the missile", cl.ToString("0.00") + " vs " + cm.ToString("0.00"));
                 Info("Reach: Grison " + MissileTowUtility.ReachFor(grison, pl).ToString("0.00") + ", Moskit " + MissileTowUtility.ReachFor(moskit, pm).ToString("0.00"));
             }
-            foreach (string tex in new[] { "Things/MissileTow/Cart", "Things/MissileTow/Handle", "Things/MissileTow/Grip" })
+            foreach (string tex in new[] { "Things/MissileTow/vehicle_north", "Things/MissileTow/vehicle_east", "Things/MissileTow/vehicle_south", "Things/MissileTow/vehicle_northm", "Things/MissileTow/vehicle_eastm", "Things/MissileTow/vehicle_southm", "Things/MissileTow/vehicleSmall_north", "Things/MissileTow/vehicleSmall_east", "Things/MissileTow/vehicleSmall_south", "Things/MissileTow/vehicleSmall_northm", "Things/MissileTow/vehicleSmall_eastm", "Things/MissileTow/vehicleSmall_southm", "Things/MissileTow/vehicle_Handle", "Things/MissileTow/vehicle_Grip" })
             {
                 Texture2D t = ContentFinder<Texture2D>.Get(tex, false);
                 Check(t != null, "Texture " + tex + " is loaded", t != null ? t.width + "x" + t.height : null);

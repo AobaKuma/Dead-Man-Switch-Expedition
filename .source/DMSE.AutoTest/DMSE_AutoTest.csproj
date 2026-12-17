@@ -29,6 +29,7 @@
     <Reference Include="UnityStubs"><HintPath>$(RimWorldDir)UnityStubs.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Waylith"><HintPath>$(RimWorldDir)Waylith.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Fortified"><HintPath>$(RimWorldDir)Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="DMSE"><HintPath>$(RimWorldDir)Mods\_Dead-Man-Switch-Expedition\1.7\Assemblies\DMSE.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="PipeSystem"><HintPath>$(WorkshopDir)2023507013\1.7\Assemblies\PipeSystem.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="VanillaGravshipExpanded"><HintPath>$(WorkshopDir)3609835606\1.7\Assemblies\VanillaGravshipExpanded.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>

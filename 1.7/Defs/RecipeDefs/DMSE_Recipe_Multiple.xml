@@ -314,7 +314,7 @@
   </RecipeDef>
 
   <!-- Shuttle engine, vacuum microgravity cleanroom -->
-  <RecipeDef>
+  <RecipeDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>DMSE_Make_ShuttleEngine</defName>
     <label>Make Shuttle Engine</label>
     <description>Producing a shuttle engine.</description>

@@ -1,6 +1,6 @@
 # DMSE 遠程作戰系統 — 流程與實作總覽
 
-版本：1.3｜日期：2026-12-07｜狀態：第一版定稿後更新
+版本：1.4｜日期：2026-12-17｜狀態：第一版定稿後更新
 
 實作狀態：總覽（三套系統皆已實作；各子系統進度見連結文件）。2026-11-26 起三套系統的程式都在 FFF（`_Fortified-Framework/_Sources/Fortified/Aerospace/`，namespace `Fortified`），框架 Def 在 FFF `1.7/Missiles/Defs/`；DMSE 只留內容 Def（彈體、部件、建築、研究、站點、準則）。本文的型別已改用 FFF 新名，舊名對照見 FFF `FFF_MissileRenames.xml`。
 
@@ -41,7 +41,7 @@ UI 配件（不參與判定）：`CompTurretFacingRenderer`（追最緊急目標
 - `AirDefenseTarget`：`ThingOwner<Thing>`（存檔鍵 `skyfaller`）收起空投艙或 `IIncomingMissile`（`Payload`／`Missile`／`Skyfaller`）；`position`、`stealthLevel`、`speed`、`lockUntil`、`midcourseEngagedUntil`、唯一 `id`。`ContainedPawns` 回傳艙內全部 pawn。
 - 四個裝置註冊表；`Channels`（`FireChannelLedger`）。
 - `AirTargetExtension`（掛在空投艙或落地導彈 def）：`distanceLevel`、`stealthLevel`、`speed`、`altitude`；無擴充時 1／0／15／1000。
-- 地圖層波次常數在 `AirDefenseTuningDef`（defName `FFF_BVRWorldTuning`，FFF `1.7/Missiles/Defs/Missile/FFF_BVRWorld.xml`）：`searchPowerWindowExponent=2`、`mapAntiStealthWindowBonusPerLevel=0.5`、`mapStealthWindowFactor=0.4`、`waveMergeTicks=600`、`windowPenaltyPerExtraTarget=60`、`loiterDiveTicks=600`。
+- 地圖層波次常數在 `AirDefenseTuningDef`（defName `FFF_BVRWorldTuning`，FFF `1.7/Missiles/Defs/Missile/FFF_BVRWorld.xml`）：`searchPowerWindowExponent=2`、`mapAntiStealthWindowBonusPerLevel=0.5`、`mapStealthWindowFactor=0.4`、`waveMergeTicks=600`、`windowPenaltyPerExtraTarget=20`、`loiterDiveTicks=600`。
 
 ### A-3. 目標進入
 
@@ -83,6 +83,8 @@ timeLeft ≤ 末端窗口（或 terminalOnly）→ 另加 CIWS（TerminalDefense
     其他砲塔類別的同名 holdFire 欄位（CE，只認玩家）→ CompTerminalCIWS.CanEngage = false：不開新連射、進行中的連射中止不判定，
     且不算進 TerminalWindowTicks 與世界層已結算導彈的防禦方（ResolveDefender），全部停火時等同沒有 CIWS
   • 整輪打完擲一次 interceptChance；命中後擲 debrisChance → SpawnDebris（殺死艙內 pawn、屍體合併成一個殘骸空投；無 pawn 則乾淨清除）
+末端窗口 = min(最大的 CIWS terminalWindowTicks, terminalWindowMaxTicks 1200) × clamp(terminalWindowRefSpeed 20 ÷ 波次最快的 speed, terminalWindowMinSpeedFactor 0.3, 1)；
+    與單兵防空的窗口（600，不縮短）取大者。每多一枚扣 windowPenaltyPerExtraTarget（20）；末端波次只合併速度倍率相同的導彈
 末端重鎖（2026-11-22，在末端／中過程分流之前）：有效窗口 W = 能接戰 CIWS 窗口，沒有時 terminalMarkerFallbackTicks（1800）；
   剩 min(terminalRetargetTicks 900, W) ticks 時，每枚 CanRetargetInTerminal 的導彈（自主尋標頭）重跑一次導引頭，
   claim 鍵 = 攻擊方（TerminalClaimKey，不同導引頭型別共用）→ ScatterCell 一次寫進 position；不改 tickToImpact、目標集合與分流。

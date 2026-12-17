@@ -192,6 +192,7 @@ namespace DMSE_AutoTest
             {
                 return;
             }
+            DrawSampleIfPlaying(); // 拖車繪製測試要逐格取樣
             if (waitFrames > 0)
             {
                 waitFrames--;
@@ -205,6 +206,8 @@ namespace DMSE_AutoTest
                 if (only == "aerocraftui") { UiStep(step); if (finished) { return; } }
                 else if (only == "towcart") { TowStep(step); if (finished) { return; } }
                 else if (only == "bridge") { BridgeStep(step); if (finished) { return; } }
+                else if (only == "relocation") { RelocationStep(step); if (finished) { return; } }
+                else if (only == "airdefense") { AirDefenseStep(step); if (finished) { return; } }
                 else if (only == "aerocraft")
                 {
                     switch (step)
@@ -227,6 +230,7 @@ namespace DMSE_AutoTest
                         case 15: AerocraftSortieStep(); break;
                         case 16: AerocraftRunwaySortieStep(); break;
                         case 17: RunwayMunitionStep(); break;
+                        case 18: AerocraftTugSortie(); break;
                         default: Finish(); return;
                     }
                 }
