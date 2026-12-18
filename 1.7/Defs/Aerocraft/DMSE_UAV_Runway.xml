@@ -104,17 +104,15 @@ It can only stand on a runway head or a hangar pad.</description>
         <landingProjectile>DMSE_Landing_UAVMedium</landingProjectile>
         <passFlyBy>DMSE_FlyBy_UAVMedium</passFlyBy>
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
-        <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
-          <!-- 由左翼外側到右翼外側；graphicData 座標對應機體貼圖寬 6。 -->
+          <!-- 由左翼外側到右翼外側；graphicData 座標對應機體貼圖寬 6；y 為負 = 畫在機翼下，不寫 drawSize = 掛載物原尺寸。 -->
           <li>
             <sizeClasses>
               <li>Light</li>
             </sizeClasses>
             <acceptsPods>true</acceptsPods>
             <graphicData>
-              <drawOffset>(-1.9,0,0.1)</drawOffset>
-              <drawSize>(0.93,0.93)</drawSize>
+              <drawOffset>(-1.9,-0.03,0.1)</drawOffset>
             </graphicData>
           </li>
           <li>
@@ -123,8 +121,7 @@ It can only stand on a runway head or a hangar pad.</description>
             </sizeClasses>
             <acceptsPods>true</acceptsPods>
             <graphicData>
-              <drawOffset>(-1.2,0,0.25)</drawOffset>
-              <drawSize>(0.93,0.93)</drawSize>
+              <drawOffset>(-1.2,-0.03,0.25)</drawOffset>
             </graphicData>
           </li>
           <li>
@@ -133,8 +130,7 @@ It can only stand on a runway head or a hangar pad.</description>
             </sizeClasses>
             <acceptsPods>true</acceptsPods>
             <graphicData>
-              <drawOffset>(1.2,0,0.25)</drawOffset>
-              <drawSize>(0.93,0.93)</drawSize>
+              <drawOffset>(1.2,-0.03,0.25)</drawOffset>
             </graphicData>
           </li>
           <li>
@@ -143,8 +139,7 @@ It can only stand on a runway head or a hangar pad.</description>
             </sizeClasses>
             <acceptsPods>true</acceptsPods>
             <graphicData>
-              <drawOffset>(1.9,0,0.1)</drawOffset>
-              <drawSize>(0.93,0.93)</drawSize>
+              <drawOffset>(1.9,-0.03,0.1)</drawOffset>
             </graphicData>
           </li>
         </hardpoints>

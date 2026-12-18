@@ -308,7 +308,7 @@ namespace DMSE_AutoTest
             Check(DefDatabase<MissileBodyDef>.AllDefsListForReading.All(b => b.AirLaunchable == (!b.releasedInFlight && (b.airLaunchable ?? b.sizeClass?.allowsAirLaunch ?? false)))
                 && !DefDatabase<MissileBodyDef>.AllDefsListForReading.Any(b => b.releasedInFlight && b.AirLaunchable),
                 "Body AirLaunchable follows the body override, then the size class; released-in-flight bodies never");
-            Check(ext.missileWorldObjectDef != null && ext.hardpointResearch?.defName == "DMSE_UAVStrike", "UAV has a missile world object and the drone strike research gate",
+            Check(ext.missileWorldObjectDef != null && ext.hardpointResearch == null && ext.HardpointsUnlocked, "UAV has a missile world object and its hardpoints need no research",
                 ext.missileWorldObjectDef?.defName + " / " + ext.hardpointResearch?.defName);
             if (maverickDef == null || stingerDef == null || oniksDef == null) { Check(false, "Maverick, Stinger and Oniks defs exist"); return; }
 
@@ -361,13 +361,6 @@ namespace DMSE_AutoTest
             Thing decoyOniks = GenSpawn.Spawn(ThingMaker.MakeThing(oniksDef), uavRailCell + new IntVec3(3, 0, -5), uavMap);
             decoyOniks.SetForbidden(false, false);
             rail.SetArming(true);
-            ResearchProjectDef strikeResearch = ext.hardpointResearch;
-            if (strikeResearch != null && strikeResearch.IsFinished) { Info("Drone strike was already researched; skipped the research gate check."); }
-            else if (strikeResearch != null)
-            {
-                Check(!rail.WantsArming, "Before drone strike research the rail does not ask for missiles");
-                Find.ResearchManager.FinishProject(strikeResearch);
-            }
             Check(rail.WantsArming && AerocraftHardpoints.AvailableOnMap(uavMap).Count() == 3, "The rail asks for missiles; three air-launchable strike missiles are on the map",
                 AerocraftHardpoints.AvailableOnMap(uavMap).Count().ToString());
             // 隨機殖民者可能不會搬運：重抽到會為止。A random colonist may be incapable of hauling: reroll.
@@ -737,6 +730,13 @@ namespace DMSE_AutoTest
             try
             {
                 Check(net.Gate != null && net.Gate.Kind == AirGateKind.Recover, "The net is a recovery gate");
+                foreach (Rot4 rot in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West })
+                {
+                    Texture tex = net.Graphic.MatAt(rot)?.mainTexture;
+                    Vector2 size = rot.IsHorizontal ? net.Graphic.drawSize.Rotated() : net.Graphic.drawSize;
+                    Check(tex != null && tex != BaseContent.BadTex && Mathf.Abs((float)tex.width / tex.height / (size.x / size.y) - 1f) < 0.02f,
+                        "The net texture loads undistorted facing " + rot.ToStringHuman(), tex == null ? "null" : tex.name + " " + tex.width + "x" + tex.height);
+                }
                 Check(Mathf.Abs(Mathf.DeltaAngle(net.ApproachFrom, 0f)) < 0.5f, "A north-facing net is approached from the north", net.ApproachFrom.ToString("0"));
                 Check(net.CanRecover(ThingMaker.MakeThing(UavDef), out string clearWhy), "A clear net can recover the UAV", clearWhy);
 

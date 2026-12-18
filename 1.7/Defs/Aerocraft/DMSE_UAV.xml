@@ -58,17 +58,15 @@
         <landingProjectile>DMSE_Landing_UAVLight_Net</landingProjectile>
         <parachuteProjectile>DMSE_Landing_UAVLight_Parachute</parachuteProjectile>
         <missileWorldObjectDef>DMSE_WorldObject_LightMissile</missileWorldObjectDef>
-        <!-- 掛點研究需求暫時移除：<hardpointResearch>DMSE_UAVStrike</hardpointResearch> -->
         <hardpoints>
-          <!-- 左右翼各一。graphicData 座標對應展開後的 DMSE_Launch_UAVLight 貼圖寬 3.3；
+          <!-- 左右翼各一。graphicData 座標對應展開後的 DMSE_Launch_UAVLight 貼圖寬 3.3；y 為負 = 畫在機翼下，不寫 drawSize = 掛載物原尺寸。
                發射軌上沒有另寫 rackGraphicData，沿用它並跟著架上機體的朝向與大小。 -->
           <li>
             <sizeClasses>
               <li>Light</li>
             </sizeClasses>
             <graphicData>
-              <drawOffset>(-0.75,0,0.05)</drawOffset>
-              <drawSize>(0.73,0.73)</drawSize>
+              <drawOffset>(-0.75,-0.03,0.05)</drawOffset>
             </graphicData>
           </li>
           <li>
@@ -76,8 +74,7 @@
               <li>Light</li>
             </sizeClasses>
             <graphicData>
-              <drawOffset>(0.75,0,0.05)</drawOffset>
-              <drawSize>(0.73,0.73)</drawSize>
+              <drawOffset>(0.75,-0.03,0.05)</drawOffset>
             </graphicData>
           </li>
         </hardpoints>
@@ -358,9 +355,10 @@
     <description>A tall net on two masts that catches a returning light fixed-wing UAV. The lane in front of it must be clear.</description>
     <thingClass>Fortified.Building_AerocraftRecovery</thingClass>
     <graphicData>
-      <texPath>Things/Building/FieldStructures/fieldFrame</texPath>
+      <texPath>Things/Drones/FFF_CaptureNet</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(5,1.6)</drawSize>
+      <drawSize>(5.4,2.11)</drawSize>
+      <drawOffset>(0,0,0.35)</drawOffset>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>

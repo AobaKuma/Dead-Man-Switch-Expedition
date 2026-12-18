@@ -58,7 +58,6 @@ namespace DMSE_AutoTest
                 return;
             }
             AerocraftExtension lightExt = AerocraftExtension.Of(UavDef);
-            if (lightExt.hardpointResearch != null && !lightExt.hardpointResearch.IsFinished) { Find.ResearchManager.FinishProject(lightExt.hardpointResearch); }
             Check(railDef.HasComp(typeof(CompRefuelable)) && railDef.inspectorTabs.Contains(typeof(ITab_Aerocraft)), "The rail has a fuel tank and the aircraft tab");
             Check(gunPod.itemDef != null && gunPod.NeedsAmmo && rocketPod.itemDef != null && rocketPod.NeedsAmmo, "Both pods are items that need ammo",
                 gunPod.itemDef?.defName + " + " + gunPod.ammoDef?.defName + ", " + rocketPod.itemDef?.defName + " + " + rocketPod.ammoDef?.defName);
