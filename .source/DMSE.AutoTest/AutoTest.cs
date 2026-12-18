@@ -1090,6 +1090,22 @@ namespace DMSE_AutoTest
                 Check(lastMined.GetTerrain(map) == surface, "Mined ice leaves ice surface", lastMined.GetTerrain(map).defName);
             }
 
+            // 冰面可用「拆除平台」拆回太空，約一半機率得到冰塊。
+            // The ice surface can be removed down to space with Remove platform, dropping a chunk about half the time.
+            map.fogGrid.ClearAllFog();
+            var remove = new Fortified.Designator_RemovePlatform();
+            List<IntVec3> bare = map.AllCells.Where(c => c.GetTerrain(map) == surface && c.GetThingList(map).Count == 0).Take(20).ToList();
+            int designatable = bare.Count(c => remove.CanDesignateCell(c).Accepted);
+            Check(bare.Count == 20 && designatable == 20, "Remove platform can be designated on the ice surface", designatable + "/" + bare.Count);
+            chunksBefore = map.listerThings.ThingsOfDef(waterIce).Count;
+            foreach (IntVec3 c in bare)
+            {
+                Fortified.PlatformRemovalUtility.Remove(c, map, doLeavings: true);
+            }
+            int recovered = map.listerThings.ThingsOfDef(waterIce).Count - chunksBefore;
+            Check(bare.All(c => c.GetTerrain(map) == TerrainDefOf.Space), "Removing the ice surface leaves space");
+            Check(recovered >= 3 && recovered <= 18, "Removing the ice surface drops ice chunks about half the time", recovered + "/" + bare.Count);
+
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("DMSE_Make_ChemfuelFromIce");
             ThingDef refinery = DefDatabase<ThingDef>.GetNamed("BiofuelRefinery");
             Check(recipe != null && refinery.AllRecipes.Count(r => r == recipe) == 1, "Biofuel refinery offers chemfuel from ice exactly once");

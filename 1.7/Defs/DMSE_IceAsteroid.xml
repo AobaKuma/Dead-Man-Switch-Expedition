@@ -27,6 +27,17 @@
     <spaceEdgeGraphicData>
       <overrideColor>(0.72, 0.72, 0.72, 1)</overrideColor>
     </spaceEdgeGraphicData>
+    <modExtensions>
+      <!-- 可用「拆除平台」拆回太空；工作量同真空岩地面，冰塊機率比照採掘冰岩體
+           Removable with the Remove platform command: work as vacstone ground, chunk chance as mining the ice rock -->
+      <li Class="Fortified.RemovablePlatformExtension">
+        <leavings>
+          <DMSE_IceChunk>1</DMSE_IceChunk>
+        </leavings>
+        <leavingsChance>0.5</leavingsChance>
+        <workAmount>1500</workAmount>
+      </li>
+    </modExtensions>
   </TerrainDef>
 
 
