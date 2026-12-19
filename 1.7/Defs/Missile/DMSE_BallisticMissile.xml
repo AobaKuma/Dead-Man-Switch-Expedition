@@ -77,7 +77,7 @@
     <designWord>Airburst</designWord>
     <description>A warhead that detonates above the target to spread fragments over a wide area. Fitted to an interceptor, it can affect several targets at once.</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_LegacyBallistic</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_AdvancedBallistic</li><li>DMSE_MissileBody_LegacyBallistic</li><li>DMSE_MissileBody_Volna</li></compatibleBodies>
     <warheadEffect Class="Fortified.WarheadEffect_Airburst">
       <groundDamageAmount>120</groundDamageAmount>
     </warheadEffect>

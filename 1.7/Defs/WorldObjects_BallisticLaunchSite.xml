@@ -139,7 +139,7 @@
         <channels>3</channels>
         <interceptorStock>6</interceptorStock>
         <restockPerDay>2</restockPerDay>
-        <interceptorBody>DMSE_MissileBody_Light</interceptorBody>
+        <interceptorBody>DMSE_MissileBody_Sparrow</interceptorBody>
         <interceptorWarhead>DMSE_Light_Warhead_ContinuousRod</interceptorWarhead>
         <launchCooldownTicks>360</launchCooldownTicks>
         <worldInterceptRange>8</worldInterceptRange>

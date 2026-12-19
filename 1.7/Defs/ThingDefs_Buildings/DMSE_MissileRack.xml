@@ -314,6 +314,7 @@
             <li>DMSE_Missile_Oniks</li>
             <li>DMSE_Missile_Yj</li>
             <li>DMSE_Missile_Tochka</li>
+            <li>DMSE_Missile_Volna</li>
           </thingDefs>
         </filter>
       </fixedStorageSettings>
@@ -326,6 +327,7 @@
             <li>DMSE_Missile_Oniks</li>
             <li>DMSE_Missile_Yj</li>
             <li>DMSE_Missile_Tochka</li>
+            <li>DMSE_Missile_Volna</li>
           </thingDefs>
         </filter>
       </defaultStorageSettings>

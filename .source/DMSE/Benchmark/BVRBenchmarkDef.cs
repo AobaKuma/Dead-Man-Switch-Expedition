@@ -55,7 +55,7 @@ namespace DMSE
     public class BVRDefenseModel
     {
         public struct Radar { public float range; public int antiStealth; public float resolution; }
-        public struct Launcher { public int cooldown; public int stock; }
+        public struct Launcher { public int cooldown; public int stock; public int aim; }
         public struct Ciws { public CompProperties_TerminalCIWS props; public float fuel; }
 
         public readonly List<Radar> radars = new List<Radar>();
@@ -69,6 +69,9 @@ namespace DMSE
         public float hitFactor = 1f;
         public float hitBonus;
         public int extraRolls;
+        /// <summary>接戰距離（會合點到陣地的格數；最大值 0 = 不限）。</summary>
+        public float minEngageTiles;
+        public float maxEngageTiles;
         public float interceptorCost;
 
         public static BVRDefenseModel Build(BVRBenchmarkDefense d)
@@ -109,6 +112,8 @@ namespace DMSE
                 WarheadEffect warhead = config.PartFor(MissilePartCategoryDefOf.Warhead)?.warheadEffect;
                 m.interceptorSpeed = config.WorldSpeedFactor;
                 m.hitFactor = config.InterceptHitFactor;
+                m.minEngageTiles = config.MinEngageTiles;
+                m.maxEngageTiles = config.MaxEngageTiles;
                 m.hitBonus = warhead?.InterceptBonus(config.PayloadCapacity) ?? 0f;
                 m.extraRolls = warhead?.ExtraInterceptRolls(config.PayloadCapacity) ?? 0;
             }
@@ -138,7 +143,7 @@ namespace DMSE
                         break;
                     case CompProperties_MissileLauncher launcher when launcher.CanIntercept && d.interceptor != null:
                         int capacity = def.GetModExtension<MissileRackExtension>()?.capacity ?? 1;
-                        launchers.Add(new Launcher { cooldown = launcher.reloadCooldownTicks, stock = capacity * (1 + Mathf.Max(0, d.reloads)) });
+                        launchers.Add(new Launcher { cooldown = launcher.reloadCooldownTicks, stock = capacity * (1 + Mathf.Max(0, d.reloads)), aim = def.GetModExtension<MissileLauncherExtension>()?.aimTicks ?? 0 });
                         break;
                     case CompProperties_TerminalCIWS gun:
                         ciws.Add(new Ciws { props = gun, fuel = def.GetCompProperties<CompProperties_Refuelable>()?.fuelCapacity ?? float.MaxValue });

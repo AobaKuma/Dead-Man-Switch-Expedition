@@ -237,6 +237,76 @@
     </inspectorTabs>
   </ThingDef>
 
+  <!-- ==================== 中型防空導彈「波浪」====================
+       第一款中型攔截彈：T1 材料，市值介於 Grison 與麻雀之間。體型大，只有旋轉發射架能射。 -->
+  <ThingDef ParentName="DMSE_ResourceBase">
+    <defName>DMSE_Missile_Volna</defName>
+    <label>medium surface-to-air missile</label>
+    <description>A two-stage anti-air missile steered by radio command. A large solid-fuel booster throws it off the rail, and its heavy warhead makes up for the crude guidance. It engages farther out than most light missiles, but it is too big for ordinary interceptor launchers.\n\nFired by the fire-control network from a rotary launch rail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
+      <ThingDef>DMSE_CruiseMissileRack</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Missile/Volna/skyFaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.25,3.25)</drawSize>
+      <drawOffset>(0,0,1.22)</drawOffset>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>1950</MarketValue>
+      <Mass>400</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>10.0</DeteriorationRate>
+    </statBases>
+    <!-- 預設零件已折算在下方材料內（T1）。 -->
+    <costList>
+      <Chemfuel>200</Chemfuel>
+      <Tungsteel>65</Tungsteel>
+      <ComponentStamped>8</ComponentStamped>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <researchPrerequisite>DMSE_FireControlNetwork</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <!-- 只作攔截彈：發射軌的對地射擊不會取用它。 -->
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Interceptor</role>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_Renameable" />
+      <li Class="Fortified.CompProperties_MissileConfig">
+        <defaultBody>DMSE_MissileBody_Volna</defaultBody>
+      </li>
+      <li Class="Fortified.CompProperties_DurabilityDecay">
+        <hitPointsPerDay>5</hitPointsPerDay>
+        <destroyWhenDepleted>true</destroyWhenDepleted>
+        <shelterBuildings>
+          <li>DMSE_MissileAssemblyBench</li>
+          <li>DMSE_CruiseMissileRack</li>
+          <li>DMSE_Building_RotaryLauncher</li>
+        </shelterBuildings>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>Fortified.ITab_MissileAssembly</li>
+    </inspectorTabs>
+  </ThingDef>
+
   <!-- ==================== 先進反艦巡航導彈「縞瑪瑙」====================
        以白蛉為底的 T2 彈：市值、耐久、質量為白蛉 2 倍，配方走 T2 材料。研究在白蛉（反艦＋進階導彈工程）之上再要相控陣，不必走到先進導彈工程。 -->
   <ThingDef ParentName="DMSE_ResourceBase">

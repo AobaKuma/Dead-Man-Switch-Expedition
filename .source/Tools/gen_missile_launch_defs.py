@@ -42,6 +42,7 @@ SPECS = [
     ("Stinger",           "DMSE_SkyFaller_Interceptor",      "Things/Weapons/DMSE_Projectile_Stinger",      ("cold", 8)),    # MANPADS soft launch
     ("Maverick",          "DMSE_SkyFaller_LightMissile",     "Things/Missile/AGM65/skyFaller",              ("hot", 0.85)),
     ("Sparrow",           "DMSE_SkyFaller_Interceptor",      "Things/Missile/Aim120/skyFaller",             ("hot", 1.0)),
+    ("Volna",             "DMSE_SkyFaller_Interceptor",      "Things/Missile/Volna/skyFaller",              ("hot", 1.0)),   # boosted SAM off a rail
     ("Moskit",            "DMSE_SkyFaller_CruiseMissile",    "Things/Missile/Moskit/skyFaller",             ("hot", 1.0)),   # booster
     ("Oniks",             "DMSE_SkyFaller_CruiseMissile",    "Things/Missile/Oniks/skyFaller",              ("hot", 1.05)),  # booster
     ("Yj",                "DMSE_SkyFaller_CruiseMissile",    "Things/Missile/YJ20/skyFaller",             ("hot", 1.1)),
@@ -63,6 +64,7 @@ FX_PROFILES = {
     "Stinger": "Manpads",
     "Maverick": "SolidBooster",
     "Sparrow": "SolidBooster",
+    "Volna": "Volna",   # SolidBooster plus Oniks-style booster separation
     "Moskit": "CruiseBooster",
     # Oniks has its own profile: side/retro thrusters, forward jettison of the turning thruster, main thrust (§3.6).
     "Oniks": "Oniks",
@@ -106,6 +108,8 @@ LAUNCH_EFFECT_OVERRIDES = {
     # The art is drawn so both sprites line up; the sustainer's tail is 138 of 512 px below the sprite centre at drawSize 3.71.
     # offsetY: the main plume starts at the booster bottom, 506 of 512 px (-1.81 cells) on skyFaller.png.
     "Oniks": {"offsetY": "-1.81", "separatedTexPath": "Things/Missile/Oniks/skyFaller_incoming", "separatedOffsetY": "-0.95"},
+    # Both sprites line up (like Oniks); drawSize 3.25.
+    "Volna": {"offsetY": "-1.54", "separatedTexPath": "Things/Missile/Volna/skyFaller_incoming", "separatedOffsetY": "-0.55"},
 }
 
 SHARED_COMP_TAGS = ["ignitionSound", "ExhaustFleck", "ExhaustCurve", "SmokeFleck", "SmokeCurve", "launchEffectTrigger", "offsetY", "effecterDef"]

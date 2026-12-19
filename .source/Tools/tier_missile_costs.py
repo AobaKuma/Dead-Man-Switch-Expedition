@@ -26,7 +26,7 @@ ELECTRONICS = {"ComponentIndustrial", "ComponentSpacer", "ComponentStamped"}
 TIERS = {
     "T0": ["DMSE_Missile_LegacyLoiter", "DMSE_Missile_Rheintochter", "DMSE_Missile_Shahed",
            "DMSE_AcousticEarlyWarningRadar", "DMSE_EarlyFireControlRadar"],
-    "T1": ["DMSE_Missile_Termite", "DMSE_Missile_Stinger", "DMSE_Missile_Maverick", "DMSE_Missile_Grison", "DMSE_Missile_Moskit",
+    "T1": ["DMSE_Missile_Termite", "DMSE_Missile_Stinger", "DMSE_Missile_Maverick", "DMSE_Missile_Grison", "DMSE_Missile_Moskit", "DMSE_Missile_Volna",
            "DMSE_Missile_Tochka", "DMSE_InterceptorMissile", "DMSE_SearchRadar", "DMSE_FireControlRadar"],
     "T2": ["DMSE_Missile_Sparrow", "DMSE_Missile_AdvancedLight", "DMSE_Missile_Yj", "DMSE_Missile_Oniks", "DMSE_Missile_AdvancedCruise",
            "DMSE_PhaseArrayRadar"],

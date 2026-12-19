@@ -49,6 +49,14 @@
     </rulePack>
   </RulePackDef>
 
+  <!-- Volna：中型防空彈體（波浪級）：只有彈頭／推進兩槽，彈頭是主體。 -->
+  <RulePackDef>
+    <defName>DMSE_NamerPack_Volna</defName>
+    <rulePack>
+      <rulesStrings>        <li>r_name(p=3)->[designator]-[num][suffix] [warhead]</li>        <li>r_name(p=2)->[designator]-[num] [warhead] [propulsion]</li>        <li>r_name(p=1)->[body] [designator]-[num]</li>      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <!-- Moskit：中型反艦彈體（白蛉級）：戰頭＋導引是主體，推進放次要語序。 -->
   <RulePackDef>
     <defName>DMSE_NamerPack_Moskit</defName>

@@ -19,6 +19,7 @@
          DMSE_MissileBody_Stinger   ← 刺針（FIM-92）    ← 輕型攔截彈／單兵發射具彈藥
          DMSE_MissileBody_Maverick  ← 小牛（AGM-65）    ← 輕型對地彈
          DMSE_MissileBody_Sparrow   ← 麻雀（AIM-7）     ← 輕型半主動攔截彈
+         DMSE_MissileBody_Volna     ← 波浪（M-1，海軍型 S-125） ← 中型無線電指令攔截彈（第一款中型攔截彈）
          DMSE_MissileBody_Moskit    ← 白蛉（P-270）     ← 中型反艦彈
          DMSE_MissileBody_Oniks     ← 縞瑪瑙（P-800）   ← 中型先進反艦巡航彈
          DMSE_MissileBody_Yj        ← 鷹擊（YJ-12 級）  ← 中型高超音速反艦彈
@@ -201,6 +202,8 @@
     <assembleWorkAmount>600</assembleWorkAmount>
     <!-- 小彈頭、紅外導引頭對高速目標吃力：攔截命中率 ×0.85 -->
     <interceptHitFactor>0.85</interceptHitFactor>
+    <!-- 接戰距離（陣地防空）：最內層，3 格以內；單兵發射不受此限 -->
+    <maxEngageTiles>3</maxEngageTiles>
     <incomingSkyfaller>DMSE_Incoming_Stinger</incomingSkyfaller>
     <launchProjectile>DMSE_Launch_Stinger</launchProjectile>
     <slots>
@@ -284,6 +287,9 @@
     <assembleWorkAmount>900</assembleWorkAmount>
     <!-- 半主動雷達導引：攔截命中率 ×1.25 -->
     <interceptHitFactor>1.25</interceptHitFactor>
+    <!-- 接戰距離（陣地防空）：外層，1–10 格 -->
+    <minEngageTiles>1</minEngageTiles>
+    <maxEngageTiles>10</maxEngageTiles>
     <incomingSkyfaller>DMSE_Incoming_Sparrow</incomingSkyfaller>
     <launchProjectile>DMSE_Launch_Sparrow</launchProjectile>
     <slots>
@@ -296,6 +302,53 @@
       <li>DMSE_Light_Guidance_SemiActive</li>
       <li>DMSE_Light_Payload_None</li>
     </defaultParts>
+  </Fortified.MissileBodyDef>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       九之二、中型防空導彈（波浪）— 中型階，兩槽，第一款中型攔截彈。旋轉發射架可裝。
+       導引內建無線電指令，所以只開對攔截有作用的兩槽：彈頭（連續桿＝命中率，空爆＝多目標）與推進（攔截速度）。
+       ══════════════════════════════════════════════════════════════ -->
+  <Fortified.MissileBodyDef>
+    <defName>DMSE_MissileBody_Volna</defName>
+    <label>medium surface-to-air missile body</label>
+    <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
+    <designWord>Medium SAM</designWord>
+    <namer>DMSE_Namer_Volna</namer>
+    <description>A two-stage anti-air missile with a large solid-fuel booster, steered by radio command from a fire-control radar. Its heavy warhead makes up for the crude guidance, and it engages farther out than most light missiles.\n\nHas slots for a warhead and propulsion. Guidance is built in and cannot be changed.</description>
+    <sizeClass>Medium</sizeClass>
+    <!-- 掛在發射軌上射出，沒有垂直發射型 -->
+    <launchMode>Tilt</launchMode>
+    <customizeLocation>Item</customizeLocation>
+    <!-- N = 5：連續桿 +25% 命中率；空爆額外 1 次攔截擲骰（輕型階的 N 不到 5，沒有這次擲骰） -->
+    <payloadCapacity>5</payloadCapacity>
+    <baseExplosionRadius>4.5</baseExplosionRadius>
+    <baseDamageDef>Bomb</baseDamageDef>
+    <baseDamageAmount>110</baseDamageAmount>
+    <baseScatter>4</baseScatter>
+    <baseWorldSpeedFactor>0.85</baseWorldSpeedFactor>
+    <!-- 射程：80 * 3.2 * 0.125 = 32 格（以洲際彈道導彈＝民兵三型 500 格為錨點分級） -->
+    <baseRange>0</baseRange>
+    <baseFuel>80</baseFuel>
+    <baseSpecificImpulse>3.2</baseSpecificImpulse>
+    <rangePerFuelImpulse>0.125</rangePerFuelImpulse>
+    <assembleWorkAmount>1000</assembleWorkAmount>
+    <!-- 無線電指令導引：攔截命中率 ×0.9，靠大型彈頭的加成補回 -->
+    <interceptHitFactor>0.9</interceptHitFactor>
+    <!-- 接戰距離（陣地防空）：中外層，1–8 格 -->
+    <minEngageTiles>1</minEngageTiles>
+    <maxEngageTiles>8</maxEngageTiles>
+    <incomingSkyfaller>DMSE_Incoming_Volna</incomingSkyfaller>
+    <launchProjectile>DMSE_Launch_Volna</launchProjectile>
+    <slots>
+      <li>Warhead</li>
+      <li>Propulsion</li>
+    </slots>
+    <defaultParts>
+      <li>DMSE_Light_Warhead_ContinuousRod</li>
+      <li>DMSE_Propulsion_Standard</li>
+    </defaultParts>
+    <builtInGuidance Class="Fortified.GuidanceType_RadioCommand" />
   </Fortified.MissileBodyDef>
 
 
@@ -637,6 +690,32 @@
         <stealthLevel>0</stealthLevel>
         <speed>32</speed>
         <altitude>3000</altitude>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 波浪：中高空、中速、無隱身（飛行段已拋掉助推器） -->
+  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
+    <defName>DMSE_Incoming_Volna</defName>
+    <label>medium surface-to-air missile (incoming)</label>
+    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
+    <graphicData>
+      <texPath>Things/Missile/Volna/skyFaller_incoming</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>3.25</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(2, 2)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <speed>1</speed>
+      </li>
+      <li Class="Fortified.AirTargetExtension">
+        <distanceLevel>1.2</distanceLevel>
+        <stealthLevel>0</stealthLevel>
+        <speed>28</speed>
+        <altitude>6000</altitude>
       </li>
     </modExtensions>
   </ThingDef>

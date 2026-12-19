@@ -85,6 +85,7 @@
       <li>DMSE_MissileBody_Oniks</li>
       <li>DMSE_MissileBody_Yj</li>
       <li>DMSE_MissileBody_Tochka</li>
+      <li>DMSE_MissileBody_Volna</li>
     </compatibleBodies>
     <worldSpeedFactorOffset>0.8</worldSpeedFactorOffset>
     <specificImpulseOffset>3</specificImpulseOffset>

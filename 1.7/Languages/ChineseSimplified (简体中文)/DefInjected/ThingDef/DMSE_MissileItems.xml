@@ -12,6 +12,8 @@
   <DMSE_Missile_Maverick.description>一种配备电视与红外导引头的轻型对地攻击导弹。適合用於摧毁单一特定目标。</DMSE_Missile_Maverick.description>
   <DMSE_Missile_Sparrow.label>先进防空导弹</DMSE_Missile_Sparrow.label>
   <DMSE_Missile_Sparrow.description>一种半主动雷达制导的中程防空导弹。其射程优秀，但火控雷达必须持续照射目标直到命中。</DMSE_Missile_Sparrow.description>
+  <DMSE_Missile_Volna.label>中型防空导弹</DMSE_Missile_Volna.label>
+  <DMSE_Missile_Volna.description>一种以无线电指令制导的两级式防空导弹。大型固体助推器把它推离发射轨，重型弹头则弥补了制导的粗糙。接战距离比多数轻型导弹更远，但体型太大，普通的拦截弹发射器装不下。\n\n由火控网从旋转发射架发射。</DMSE_Missile_Volna.description>
   <DMSE_Missile_Oniks.label>先进反舰巡航导弹</DMSE_Missile_Oniks.label>
   <DMSE_Missile_Oniks.description>一种冲压发动机推进的先进反舰巡航导弹。射程更远的同时更快、更难探测。倾斜发射架与垂直发射井都能发射。造价昂贵，但远比高超音速导弹便宜。</DMSE_Missile_Oniks.description>
   <DMSE_Missile_Yj.label>高超音速反舰导弹</DMSE_Missile_Yj.label>

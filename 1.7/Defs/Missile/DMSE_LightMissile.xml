@@ -28,6 +28,8 @@
     <baseFuel>70</baseFuel>
     <baseSpecificImpulse>2.5</baseSpecificImpulse>
     <rangePerFuelImpulse>0.2286</rangePerFuelImpulse>
+    <!-- 接戰距離（陣地防空）：內層，5 格以內 -->
+    <maxEngageTiles>5</maxEngageTiles>
     <incomingSkyfaller>DMSE_Incoming_LightMissile</incomingSkyfaller>
     <launchProjectile>DMSE_Launch_Light</launchProjectile>
     <slots>
@@ -93,7 +95,7 @@
     <designWord>Rod</designWord>
     <description>A ring structure that flings out fragments when it detonates, using them to improve the hit chance of interceptors.</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li><li>DMSE_MissileBody_Volna</li></compatibleBodies>
     <warheadEffect Class="Fortified.WarheadEffect_ContinuousRod" />
     <costList>
       <Steel>30</Steel>

@@ -59,6 +59,9 @@
     <launchProjectile>DMSE_Launch_LegacyInterceptor</launchProjectile>
     <!-- 作為攔截彈時命中率 ×0.6：無線電指令導引、靠操作員肉眼，命中率令人沮喪。 -->
     <interceptHitFactor>0.6</interceptHitFactor>
+    <!-- 接戰距離（陣地防空）：中層，0.5–6 格 -->
+    <minEngageTiles>0.5</minEngageTiles>
+    <maxEngageTiles>6</maxEngageTiles>
     <!-- 無 slots：固定構型（連續桿／破片戰鬥部），內建無線電指令導引但不具終端更新能力。 -->
     <builtInGuidance Class="Fortified.GuidanceType_RadioCommand" />
   </Fortified.MissileBodyDef>

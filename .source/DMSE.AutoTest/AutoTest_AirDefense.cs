@@ -42,10 +42,12 @@ namespace DMSE_AutoTest
                 case 8: LiveVsSim(5, "DMSE_MissileBody_Oniks", 4, 30, 60); break;
                 case 9: LiveVsSim(0, "DMSE_MissileBody_Light", 4, 30, 60); break;
                 case 10: TerminalWindowChecks(); break;
-                case 11: AirDefenseReport(); break;
-                case 12: UiShot("bvr_benchmark_result"); break;
-                case 13: BenchmarkWindow.SetTab(true); waitFrames = 30; break;
-                case 14: UiShot("bvr_benchmark_tuning"); break;
+                case 11: EngagementRangeChecks(); break;
+                case 12: ManualAimChecks(); break;
+                case 13: AirDefenseReport(); break;
+                case 14: UiShot("bvr_benchmark_result"); break;
+                case 15: BenchmarkWindow.SetTab(true); waitFrames = 30; break;
+                case 16: UiShot("bvr_benchmark_tuning"); break;
                 default: Finish(); break;
             }
         }
@@ -224,6 +226,161 @@ namespace DMSE_AutoTest
             Check(Mathf.Abs(adSam / total - sim.SamRate) <= killTolerance, "Interceptor kill rate matches", (adSam / total - sim.SamRate).ToStringPercent("0.0") + ", tolerance " + killTolerance.ToStringPercent("0.0"));
             float shotTolerance = 0.12f * Mathf.Max(1f, sim.ShotsPerTarget);
             Check(Mathf.Abs(adShots / total - sim.ShotsPerTarget) <= shotTolerance, "Interceptors fired match", (adShots / total - sim.ShotsPerTarget).ToString("0.00") + ", tolerance " + shotTolerance.ToString("0.00"));
+        }
+
+        private sealed class LayerShot { public string missile; public float tiles; }
+
+        /// <summary>清空發射架再裝入指定的彈（每座各一組），不看正常補彈。</summary>
+        private static void LoadLaunchers(params string[] missiles)
+        {
+            foreach (Building b in adBattery)
+            {
+                if (!(b.GetComp<CompMissileLauncher_Interceptor>() is CompMissileLauncher_Interceptor launcher)) { continue; }
+                LauncherCooldown.SetValue(launcher, 0);
+                ThingOwner held = b.GetComp<CompMissileRackStorage>()?.HeldContainer ?? (b as IThingHolder)?.GetDirectlyHeldThings();
+                held.ClearAndDestroyContents();
+                foreach (string name in missiles) { held.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(name)), false); }
+            }
+        }
+
+        private static int Loaded(string name)
+        {
+            int count = 0;
+            foreach (Building b in adBattery)
+            {
+                ThingOwner held = b.GetComp<CompMissileRackStorage>()?.HeldContainer ?? (b as IThingHolder)?.GetDirectlyHeldThings();
+                if (held == null || b.GetComp<CompMissileLauncher_Interceptor>() == null) { continue; }
+                count += held.Where(t => t.def.defName == name).Sum(t => t.stackCount);
+            }
+            return count;
+        }
+
+        /// <summary>打一枚導彈，攔截彈一律設成不命中，記下每一發用了哪種彈、會合點離陣地幾格。</summary>
+        private static List<LayerShot> FlyThrough(PlanetTile source, MissileBodyDef threat, string[] load, out bool sawRangeDenied)
+        {
+            LoadLaunchers(load);
+            Dictionary<string, int> before = load.Distinct().ToDictionary(n => n, Loaded);
+            var shots = new List<LayerShot>();
+            var seen = new HashSet<int>();
+            sawRangeDenied = false;
+            WorldObject missile = IncomingMissileUtility.Launch(source, uavMap.Tile, MissileConfig.NewWithDefaults(threat), adEnemy, target: uavMap.Parent);
+            Vector3 home = MissileWorldUtility.TileCenter(uavMap.Tile);
+            for (int tick = 0; tick < 60000 && !missile.Destroyed; tick++)
+            {
+                ManBattery();
+                Find.TickManager.DoSingleTick();
+                if (missile is IAirDefenseTrack track && track.State.rangeDenied) { sawRangeDenied = true; }
+                foreach (WorldObject_Interceptor shot in Find.WorldObjects.AllWorldObjects.OfType<WorldObject_Interceptor>().ToList())
+                {
+                    if (shot.launchNode != uavMap.Parent || !seen.Add(shot.ID)) { continue; }
+                    shot.hitChance = 0f;
+                    string used = before.Keys.FirstOrDefault(n => Loaded(n) < before[n]);
+                    if (used != null) { before[used] = Loaded(used); }
+                    shots.Add(new LayerShot { missile = used, tiles = MissileWorldUtility.SurfaceTilesBetween(home, shot.end) });
+                }
+            }
+            foreach (Thing thing in uavMap.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(t => t is IIncomingMissile).ToList()) { thing.Destroy(); }
+            uavMap.GetComponent<MapComponent_AirDefense>().Waves.Clear();
+            Info(string.Join("+", load.Distinct()).Replace("DMSE_Missile_", "") + ": " + (shots.Count == 0 ? "no shots"
+                : string.Join(", ", shots.Select(s => (s.missile ?? "?").Replace("DMSE_Missile_", "") + " @ " + s.tiles.ToString("0.0")))));
+            return shots;
+        }
+
+        /// <summary>接戰距離：短程彈等目標進入範圍，長程彈先打，混裝時依距離選彈。</summary>
+        private static void EngagementRangeChecks()
+        {
+            Section("Engagement range and layered defense");
+            BuildBattery(BenchmarkDef.defenses[2]);
+            ResetBattery(BenchmarkDef.defenses[2]);
+            MissileBodyDef threat = DefDatabase<MissileBodyDef>.GetNamed("DMSE_MissileBody_Light");
+            MissileBodyDef outer = DefDatabase<MissileBodyDef>.GetNamed("DMSE_MissileBody_Sparrow");
+            PlanetTile source = FarTile(uavMap.Tile, 14f);
+            const string sparrow = "DMSE_Missile_Sparrow", grison = "DMSE_Missile_Grison";
+            List<LayerShot> far = FlyThrough(source, threat, new[] { sparrow, sparrow }, out _);
+            List<LayerShot> near = FlyThrough(source, threat, new[] { grison, grison }, out bool denied);
+            List<LayerShot> mixed = FlyThrough(source, threat, new[] { grison, sparrow }, out _);
+            Check(far.Count > 0 && far.All(s => s.tiles >= outer.minEngageTiles - 0.05f && s.tiles <= outer.maxEngageTiles + 0.05f), "The long-range interceptor stays inside its band");
+            Check(near.Count > 0 && near.All(s => s.tiles <= threat.maxEngageTiles + 0.05f), "The short-range interceptor stays inside its band");
+            Check(near.Count > 0 && near[0].tiles > threat.maxEngageTiles - 1f, "It fires as soon as the target enters the band", near.Count > 0 ? near[0].tiles.ToString("0.00") + " tiles" : "no shot");
+            Check(denied, "The track shows 'outside engagement range' before that");
+            Check(far.Count > 0 && near.Count > 0 && far[0].tiles > near[0].tiles + 1f, "The long-range interceptor meets the target farther out");
+            Check(mixed.Count > 1 && mixed[0].missile == sparrow && mixed.Any(s => s.missile == grison), "A mixed load fires the long-range missile first, then the short-range one");
+            Check(mixed.Where(s => s.tiles > threat.maxEngageTiles + 0.05f).All(s => s.missile == sparrow), "Beyond the short range only the long-range missile is used");
+        }
+
+        /// <summary>人工瞄準的四聯裝發射架打世界層導彈：由真的操作工作操作，砲頭對準並追蹤滿時間才射，沒裝滿也不離崗。</summary>
+        private static void ManualAimChecks()
+        {
+            Section("Manually aimed launcher against world-layer missiles");
+            ThingDef def = DefDatabase<ThingDef>.GetNamed("DMSE_Building_RotaryMissileLauncher");
+            BVRBenchmarkDefense setup = new BVRBenchmarkDefense { buildings = new List<ThingDefCountClass>
+            {
+                new ThingDefCountClass(DefDatabase<ThingDef>.GetNamed("DMSE_SearchRadar"), 1),
+                new ThingDefCountClass(DefDatabase<ThingDef>.GetNamed("DMSE_FireControlRadar"), 1),
+                new ThingDefCountClass(def, 1),
+                new ThingDefCountClass(DefDatabase<ThingDef>.GetNamed("DMSE_MissileRack"), 1),
+            } };
+            BuildBattery(setup);
+            Building building = adBattery.First(b => b.def == def);
+            CompMissileLauncher_Interceptor launcher = building.GetComp<CompMissileLauncher_Interceptor>();
+            ITurretFacing turret = TurretFacing.For(building);
+            int aim = MissileLauncherExtension.AimTicksOf(building);
+            CompMannable post = building.GetComp<CompMannable>();
+            Pawn gunner = adCrew[post];
+            const string grison = "DMSE_Missile_Grison";
+            ThingOwner held = ((IThingHolder)building).GetDirectlyHeldThings();
+            ThingOwner spare = ((IThingHolder)adBattery.Last()).GetDirectlyHeldThings();
+            void Man()
+            {
+                gunner.jobs.StopAll();
+                gunner.Position = building.InteractionCell;
+                gunner.jobs.StartJob(JobMaker.MakeJob(FFF_MissileDefOf.FFF_ManMissileLauncher, building));
+            }
+
+            // 沒裝滿、沒有備彈：仍要能操作。
+            held.ClearAndDestroyContents();
+            spare.ClearAndDestroyContents();
+            for (int i = 0; i < 3; i++) { held.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(grison)), false); }
+            Man();
+            TickFor(120);
+            Check(post.MannedNow, "A partly loaded launcher without spare missiles is still manned");
+
+            // 有備彈：接戰期間不離崗，打完威脅才補彈。
+            MissileBodyDef threat = DefDatabase<MissileBodyDef>.GetNamed("DMSE_MissileBody_Light");
+            WorldObject missile = IncomingMissileUtility.Launch(FarTile(uavMap.Tile, 14f), uavMap.Tile, MissileConfig.NewWithDefaults(threat), adEnemy, target: uavMap.Parent);
+            for (int i = 0; i < 60; i++) { Find.TickManager.DoSingleTick(); }
+            for (int i = 0; i < 4; i++) { spare.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(grison)), false); }
+            var seen = new HashSet<int>();
+            var off = new List<float>();
+            var aimed = new List<int>();
+            int tracking = 0, unmanned = 0, shotCount = 0;
+            for (int tick = 0; tick < 60000 && !missile.Destroyed; tick++)
+            {
+                tracking = launcher.AimingTicksLeft(Find.TickManager.TicksGame) > 0 ? tracking + 1 : tracking;
+                float facing = turret.CurRotation;
+                Find.TickManager.DoSingleTick();
+                if (held.Count > 0 && missile is IAirDefenseTrack t && t.State.FactionSees(Faction.OfPlayer, Find.TickManager.TicksGame - 30) && !post.MannedNow) { unmanned++; }
+                foreach (WorldObject_Interceptor shot in Find.WorldObjects.AllWorldObjects.OfType<WorldObject_Interceptor>().ToList())
+                {
+                    if (shot.launchNode != uavMap.Parent || !seen.Add(shot.ID)) { continue; }
+                    shot.hitChance = 0f;
+                    shotCount++;
+                    float? bearing = MissileProjectileMaker.WorldInterceptBearing(uavMap.Tile, shot.end);
+                    off.Add(bearing.HasValue ? Mathf.Abs(Mathf.DeltaAngle(facing, bearing.Value)) : 0f);
+                    aimed.Add(tracking);
+                    tracking = 0;
+                }
+            }
+            Info("Shots " + shotCount + ", aim ticks " + string.Join(", ", aimed) + ", off by " + string.Join(", ", off.Select(o => o.ToString("0.0"))) + " deg, unmanned ticks " + unmanned);
+            Check(shotCount >= 2, "It keeps engaging the world-layer missile with the rounds it has", shotCount + " shots");
+            Check(aimed.Count > 0 && aimed.All(a => a >= aim - 20), "Every shot waits for the aiming time", aim + " ticks");
+            Check(off.Count > 0 && off.All(o => o <= 5f), "The launcher points toward the meeting point when it fires");
+            Check(unmanned == 0, "The operator stays at the post while the threat is inbound");
+            foreach (Thing thing in uavMap.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(t => t is IIncomingMissile).ToList()) { thing.Destroy(); }
+            uavMap.GetComponent<MapComponent_AirDefense>().Waves.Clear();
+            int left = held.Count;
+            for (int i = 0; i < 6000 && held.Count <= left; i++) { Find.TickManager.DoSingleTick(); }
+            Check(held.Count > left, "Once the threat is gone, the operator reloads", left + " -> " + held.Count);
         }
 
         /// <summary>末端窗口依速度縮短、上限，以及不同速度的導彈不互相拖累。</summary>

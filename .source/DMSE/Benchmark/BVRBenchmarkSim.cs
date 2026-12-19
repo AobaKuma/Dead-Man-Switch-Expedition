@@ -41,6 +41,8 @@ namespace DMSE
         DecoyIgnored,
         /// <summary>打過，但都沒命中。</summary>
         Missed,
+        /// <summary>會合點一直不在攔截彈的接戰距離內。</summary>
+        OutOfRange,
         Count,
     }
 
@@ -116,6 +118,9 @@ namespace DMSE
             public int shots;
             public bool decoyRolled;
             public bool decoyKnown;
+            public int aimLauncher;   // 人工瞄準中的發射架編號 + 1；0 = 沒有
+            public int aimUntil;
+            public int aimLast;
             public BVRLeakReason blocked;
         }
 
@@ -141,6 +146,7 @@ namespace DMSE
         private readonly Missile[] missiles;
         private readonly int[] stock;
         private readonly int[] launcherReady;
+        private readonly int[] launcherHeld;   // 操作員正在瞄準別枚，到這個 tick 為止
         private readonly Gun[] guns;
         private readonly List<int> leakers = new List<int>();
         private readonly List<Wave> waves = new List<Wave>();
@@ -162,6 +168,7 @@ namespace DMSE
             missiles = new Missile[Mathf.Max(1, scenario.salvo)];
             stock = new int[defense.launchers.Count];
             launcherReady = new int[defense.launchers.Count];
+            launcherHeld = new int[defense.launchers.Count];
             guns = new Gun[defense.ciws.Count];
             ticksPerTile = tuning.ticksPerTileAtSpeed1 / Mathf.Max(0.01f, threat.speed);
             detectionTiles = defense.DetectionRange(threat.signature);
@@ -239,7 +246,7 @@ namespace DMSE
             {
                 missiles[i] = new Missile { arrive = first + i * scenario.spacingTicks, lockUntil = -1, resolveTick = -1, chaffLeft = threat.chaff, blocked = BVRLeakReason.Undetected };
             }
-            for (int i = 0; i < stock.Length; i++) { stock[i] = defense.launchers[i].stock; launcherReady[i] = 0; }
+            for (int i = 0; i < stock.Length; i++) { stock[i] = defense.launchers[i].stock; launcherReady[i] = 0; launcherHeld[i] = -1; }
 
             WorldPhase(scan, first);
             leakers.Clear();
@@ -377,6 +384,15 @@ namespace DMSE
             }
             if (radar == null) { Block(ref m, BVRLeakReason.OutOfEnvelope); return; }
             if (!Armed()) { Block(ref m, BVRLeakReason.NoAmmo); return; }
+            // 接戰距離：還沒鎖定時看鎖定完成時發射的會合點，已鎖完看現在；鎖定中不重判（同引擎的 WithinReach）。
+            if (m.lockUntil <= now && !(m.lockUntil >= 0 && InReach(eta))
+                && !InReach(eta - CompFireControlRadar.LockOnTicksFor(radar, threat.target)))
+            {
+                // 卡在冷卻、通道或箔條時主因不變；會合不了是來不及，其餘才是距離不合。
+                bool earlier = m.blocked == BVRLeakReason.LauncherCooldown || m.blocked == BVRLeakReason.NoChannel || m.blocked == BVRLeakReason.Jammed;
+                Block(ref m, earlier ? m.blocked : Solvable(eta - CompFireControlRadar.LockOnTicksFor(radar, threat.target)) ? BVRLeakReason.OutOfRange : BVRLeakReason.NoTime);
+                return;
+            }
             if (m.lockUntil < 0)
             {
                 if (ChannelsInUse() >= defense.channels) { m.blocked = BVRLeakReason.NoChannel; return; }
@@ -395,6 +411,7 @@ namespace DMSE
             for (int i = 0; i < stock.Length; i++)
             {
                 if (stock[i] <= 0 || now < launcherReady[i]) { continue; }
+                if (now <= launcherHeld[i] && m.aimLauncher != i + 1) { continue; }
                 if (launcher < 0 || launcherReady[i] < launcherReady[launcher]) { launcher = i; }
             }
             if (launcher < 0) { m.blocked = BVRLeakReason.LauncherCooldown; return; } // 鎖定保留，通道也一直占著
@@ -404,6 +421,18 @@ namespace DMSE
                 // 等發射架等到來不及，主因仍是冷卻。
                 Block(ref m, m.blocked == BVRLeakReason.LauncherCooldown ? BVRLeakReason.LauncherCooldown : BVRLeakReason.NoTime);
                 return;
+            }
+            if (!InReach(eta)) { return; } // 鎖定完成但還沒進入接戰距離：保留鎖定
+            // 人工瞄準：持續追蹤滿 aimTicks 才發射（砲頭轉向的 1–2 秒不計）。
+            int aim = defense.launchers[launcher].aim;
+            if (aim > 0)
+            {
+                int scan = Mathf.Max(1, tuning.scanIntervalTicks);
+                if (m.aimLauncher != launcher + 1 || now - m.aimLast > scan) { m.aimLauncher = launcher + 1; m.aimUntil = now + aim; }
+                m.aimLast = now;
+                launcherHeld[launcher] = now + scan;
+                if (now < m.aimUntil) { return; }
+                m.aimLauncher = 0;
             }
             stock[launcher]--;
             launcherReady[launcher] = now + defense.launchers[launcher].cooldown;
@@ -415,6 +444,19 @@ namespace DMSE
             result.shots++;
             if (result.firstShotChance < 0f) { result.firstShotChance = m.chance; }
         }
+
+        /// <summary>目標還剩 <paramref name="eta"/> ticks 抵達時發射，會合點是否在攔截彈的接戰距離內。</summary>
+        private bool InReach(int eta)
+        {
+            if (defense.minEngageTiles <= 0f && defense.maxEngageTiles <= 0f) { return true; }
+            if (!Solvable(eta)) { return false; }
+            float meet = (eta - FlightTicks(eta)) / ticksPerTile;
+            return meet >= defense.minEngageTiles && (defense.maxEngageTiles <= 0f || meet <= defense.maxEngageTiles);
+        }
+
+        private int FlightTicks(int eta) => Mathf.Max(1, Mathf.CeilToInt(eta / ticksPerTile / closingPerTick));
+
+        private bool Solvable(int eta) => FlightTicks(eta) < eta - tuning.minInterceptMarginTicks;
 
         // ---- 末端（地圖層 CIWS） ----
 

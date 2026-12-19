@@ -12,6 +12,8 @@
   <DMSE_Missile_Maverick.description>一種配備電視與紅外線尋標器的輕型對地攻擊導彈。適合用於摧毀單一特定目標。</DMSE_Missile_Maverick.description>
   <DMSE_Missile_Sparrow.label>先進防空導彈</DMSE_Missile_Sparrow.label>
   <DMSE_Missile_Sparrow.description>一種半主動雷達導引的中程防空導彈。其射程優秀但火控雷達必須持續照射目標直到命中。</DMSE_Missile_Sparrow.description>
+  <DMSE_Missile_Volna.label>中型防空導彈</DMSE_Missile_Volna.label>
+  <DMSE_Missile_Volna.description>一種以無線電指令導引的兩節式防空導彈。大型固體助推器把它推離發射軌，重型彈頭則彌補了導引的粗糙。接戰距離比多數輕型導彈更遠，但體型太大，一般的攔截彈發射器裝不下。\n\n由火控網從旋轉發射架發射。</DMSE_Missile_Volna.description>
   <DMSE_Missile_Oniks.label>先進反艦巡航導彈</DMSE_Missile_Oniks.label>
   <DMSE_Missile_Oniks.description>一種衝壓引擎推進的先進反艦巡航導彈。射程更遠的同時更快、更難偵測。傾斜發射架與垂直發射井都能發射。造價昂貴，但遠比高超音速導彈便宜。</DMSE_Missile_Oniks.description>
   <DMSE_Missile_Yj.label>高超音速反艦導彈</DMSE_Missile_Yj.label>

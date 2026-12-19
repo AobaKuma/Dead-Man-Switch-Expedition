@@ -19,6 +19,8 @@
   <DMSE_MissileBody_Maverick.description>一種輕型對地攻擊導彈彈體，用來把重型彈頭準確送到單一目標上。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_Maverick.description>
   <DMSE_MissileBody_Sparrow.label>先進防空導彈彈體</DMSE_MissileBody_Sparrow.label>
   <DMSE_MissileBody_Sparrow.description>一種細長的半主動雷達導引導彈。即使在急轉彎時也能持續追隨火控雷達的訊號，攔截命中率遠高於舊式導彈。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_Sparrow.description>
+  <DMSE_MissileBody_Volna.label>中型防空導彈彈體</DMSE_MissileBody_Volna.label>
+  <DMSE_MissileBody_Volna.description>一種帶有大型固體助推器的兩節式防空導彈，由火控雷達以無線電指令導引。重型彈頭彌補了導引的粗糙，接戰距離也比多數輕型導彈更遠。\n\n可裝配彈頭與推進。導引為內建，無法更換。</DMSE_MissileBody_Volna.description>
   <DMSE_MissileBody_Moskit.label>超音速反艦導彈彈體</DMSE_MissileBody_Moskit.label>
   <DMSE_MissileBody_Moskit.description>一種衝壓引擎推進的超音速反艦導彈。末段貼著海面飛行，近迫防禦只剩幾秒鐘能反應。\n\n可裝配彈頭、導引、推進與酬載，出廠時配備反艦雷達尋標器。</DMSE_MissileBody_Moskit.description>
   <DMSE_MissileBody_Oniks.label>先進反艦巡航導彈彈體</DMSE_MissileBody_Oniks.label>

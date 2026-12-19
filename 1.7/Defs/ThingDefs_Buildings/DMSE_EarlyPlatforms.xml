@@ -4,12 +4,12 @@
   <!-- ==================== 旋轉發射架（2x2，老資歷）====================
        需要操作員：CompMannableMissileLauncher 讓操作者自己搬彈上軌（DMSE_ManMissileLauncher），
        無人時 CompBVRDevice.Active = false → 不能對地發射、也不能攔截。
-       能裝的彈由 storage filter 決定（巡飛階 V1／白蟻／萊茵女兒＋輕型階）；用途決定誰射它：
+       能裝的彈由 storage filter 決定（巡飛階 V1／白蟻／萊茵女兒＋輕型階＋中型攔截彈波浪）；用途決定誰射它：
        對地彈走 CompMissileLauncher_Rail，攔截／兩用彈走 CompMissileLauncher_Interceptor。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_Building_RotaryLauncher</defName>
     <label>rotary launch rail</label>
-    <description>An old launch rail that turns a full circle by hand crank. It fires early loitering munitions and light missiles, and reloads one round at a time.\n\nNeeds no power, but requires an operator at all times. Detonates when badly damaged while loaded.</description>
+    <description>An old launch rail that turns a full circle by hand crank. It fires early loitering munitions, light missiles and medium interceptors, and reloads one round at a time.\n\nNeeds no power, but requires an operator at all times. Detonates when badly damaged while loaded.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <category>Building</category>
     <uiIconPath>Things/Building/icon_slideLauncher</uiIconPath>
@@ -60,6 +60,7 @@
             <li>DMSE_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
+            <li>DMSE_Missile_Volna</li>
             <li>DMSE_Missile_AdvancedLight</li>
           </thingDefs>
         </filter>
@@ -77,6 +78,7 @@
             <li>DMSE_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
+            <li>DMSE_Missile_Volna</li>
             <li>DMSE_Missile_AdvancedLight</li>
           </thingDefs>
         </filter>
@@ -96,6 +98,8 @@
         <sizeClass>Loitering</sizeClass>
         <extraSizeClasses>
           <li>Light</li>
+          <!-- 中型階只收攔截彈（見上方 filter），對地與反艦的中型彈太重。 -->
+          <li>Medium</li>
         </extraSizeClasses>
         <launchMode>Tilt</launchMode>
         <capacity>1</capacity>
@@ -122,7 +126,7 @@
         <launchCooldownTicks>600</launchCooldownTicks>
         <launchForwardCells>0</launchForwardCells>
       </li>
-      <!-- 攔截：萊茵女兒、刺針、SA-19、麻雀、地獄火（攔截／兩用彈）。 -->
+      <!-- 攔截：萊茵女兒、刺針、SA-19、麻雀、波浪、地獄火（攔截／兩用彈）。 -->
       <li Class="Fortified.CompProperties_MissileLauncher">
         <interceptorSkyfaller>DMSE_Launch_LegacyInterceptor</interceptorSkyfaller>
         <reloadCooldownTicks>600</reloadCooldownTicks>

@@ -80,6 +80,20 @@
     </suffixes>
   </Fortified.MissileNamerDef>
 
+  <!-- 中型防空彈體（波浪級）：V-600 的 6xx 編號帶，M／N／P 改型後綴。 -->
+  <Fortified.MissileNamerDef>
+    <defName>DMSE_Namer_Volna</defName>
+    <designator>Volna</designator>
+    <pack>DMSE_NamerPack_Volna</pack>
+    <numberMin>600</numberMin>
+    <numberMax>699</numberMax>
+    <suffixes>
+      <li>M</li>
+      <li>N</li>
+      <li>P</li>
+    </suffixes>
+  </Fortified.MissileNamerDef>
+
   <!-- 中型反艦彈體（白蛉級）：P-270 的 2xx 編號帶。 -->
   <Fortified.MissileNamerDef>
     <defName>DMSE_Namer_Moskit</defName>

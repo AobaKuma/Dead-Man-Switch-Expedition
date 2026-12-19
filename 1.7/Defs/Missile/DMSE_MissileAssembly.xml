@@ -218,6 +218,7 @@
       <li>DMSE_MissileBody_Oniks</li>
       <li>DMSE_MissileBody_Yj</li>
       <li>DMSE_MissileBody_Tochka</li>
+      <li>DMSE_MissileBody_Volna</li>
     </compatibleBodies>
   </Fortified.MissilePartDef>
 
@@ -232,6 +233,7 @@
       <li>DMSE_MissileBody_Oniks</li>
       <li>DMSE_MissileBody_Yj</li>
       <li>DMSE_MissileBody_Tochka</li>
+      <li>DMSE_MissileBody_Volna</li>
     </compatibleBodies>
     <worldSpeedFactorOffset>0.6</worldSpeedFactorOffset>
     <specificImpulseOffset>2</specificImpulseOffset>

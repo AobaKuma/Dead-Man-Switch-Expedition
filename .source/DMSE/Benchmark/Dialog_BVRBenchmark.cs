@@ -43,7 +43,7 @@ namespace DMSE
 
         private static readonly string[] ReasonLabels =
         {
-            "沒被偵測到", "射高或火控距離外", "火力通道不足", "攔截彈用完", "發射架冷卻中", "鎖定／會合來不及", "被箔條拖延", "識破為誘餌放行", "開火但沒命中",
+            "沒被偵測到", "射高或火控距離外", "火力通道不足", "攔截彈用完", "發射架冷卻中", "鎖定／會合來不及", "被箔條拖延", "識破為誘餌放行", "開火但沒命中", "不在接戰距離內",
         };
 
         private static readonly string[] ReasonAdvice =
@@ -57,6 +57,7 @@ namespace DMSE
             "看：chaffLockDelayTicks、chaffBreakChance",
             "看：火控 decoyDiscrimination",
             "看：火控 maxHitChance、guidanceAccuracyTime、powerLevel；攔截彈 interceptHitFactor",
+            "看：攔截彈 min/maxEngageTiles",
         };
 
         private readonly BVRBenchmarkDef def;

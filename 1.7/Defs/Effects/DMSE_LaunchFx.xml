@@ -39,6 +39,25 @@
     <groundGlow>12</groundGlow>
   </Fortified.LaunchFxProfileDef>
 
+  <!-- 波浪（S-125）：助推段同 SolidBooster；助推器分離同 Oniks（換成不含助推器的貼圖、掉一片殘骸），之後主發動機續推。 -->
+  <Fortified.LaunchFxProfileDef>
+    <defName>DMSE_LaunchFx_Volna</defName>
+    <coreLength>4.8</coreLength>
+    <plumeWidth>1.4</plumeWidth>
+    <flameColor>(1, 0.6, 0.2, 1)</flameColor>
+    <boosterTicks>25</boosterTicks>
+    <sustainThrust>0.6</sustainThrust>
+    <exhaustSpeed>0.4</exhaustSpeed>
+    <smokeSize>1.6</smokeSize>
+    <smokeGrowth>3</smokeGrowth>
+    <smokeShade>0.65</smokeShade>
+    <smokeColor>(1, 0.93, 0.84, 0.42)</smokeColor>
+    <boosterDebris>1</boosterDebris>
+    <groundCloudCount>16</groundCloudCount>
+    <groundCloudColor>(1, 0.92, 0.8, 0.5)</groundCloudColor>
+    <groundGlow>12</groundGlow>
+  </Fortified.LaunchFxProfileDef>
+
   <!-- 冷射垂直發射（參考圖 2）：彈射白燃氣 → 空中點火 → 長直白煙柱。 -->
   <Fortified.LaunchFxProfileDef>
     <defName>DMSE_LaunchFx_ColdVls</defName>

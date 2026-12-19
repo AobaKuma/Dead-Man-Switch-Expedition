@@ -188,7 +188,7 @@
         <channels>4</channels>
         <interceptorStock>8</interceptorStock>
         <restockPerDay>4</restockPerDay>
-        <interceptorBody>DMSE_MissileBody_Light</interceptorBody>
+        <interceptorBody>DMSE_MissileBody_Sparrow</interceptorBody>
         <interceptorWarhead>DMSE_Light_Warhead_ContinuousRod</interceptorWarhead>
         <launchCooldownTicks>240</launchCooldownTicks>
         <!-- NPC 防空警戒第五階段的世界攔截（封鎖）半徑，與探測半徑分開。 -->

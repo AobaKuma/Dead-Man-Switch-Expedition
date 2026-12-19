@@ -36,6 +36,7 @@ ROWS = [
     ("YJ", "Yj", "DMSE_Launch_Yj", "DMSE_Missile_Yj", "Medium"),
     ("Oniks", "Oniks", "DMSE_Launch_Oniks", "DMSE_Missile_Oniks", "Medium"),
     ("Moskit", "Moskit", "DMSE_Launch_Moskit", "DMSE_Missile_Moskit", "Medium"),
+    ("Volna", "Volna", "DMSE_Launch_Volna", "DMSE_Missile_Volna", "Medium"),
     ("Tochka", "Tochka", "DMSE_Launch_Tochka", "DMSE_Missile_Tochka", "Medium"),
     ("V2", "LegacyBallistic", "DMSE_Launch_LegacyBallistic", None, "Ballistic"),
     ("Minuteman", "AdvancedBallistic", "DMSE_Launch_AdvancedBallistic", None, "Ballistic"),

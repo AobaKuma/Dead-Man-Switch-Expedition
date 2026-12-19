@@ -1,6 +1,6 @@
 # DMSE 遠程作戰系統 — 流程與實作總覽
 
-版本：1.4｜日期：2026-12-17｜狀態：第一版定稿後更新
+版本：1.5｜日期：2026-12-19｜狀態：第一版定稿後更新
 
 實作狀態：總覽（三套系統皆已實作；各子系統進度見連結文件）。2026-11-26 起三套系統的程式都在 FFF（`_Fortified-Framework/_Sources/Fortified/Aerospace/`，namespace `Fortified`），框架 Def 在 FFF `1.7/Missiles/Defs/`；DMSE 只留內容 Def（彈體、部件、建築、研究、站點、準則）。本文的型別已改用 FFF 新名，舊名對照見 FFF `FFF_MissileRenames.xml`。
 
@@ -196,7 +196,7 @@ CompAirDefenseDevice
 | 電視 | `TV` | 玩家：暫停手選；敵方：慣性 | — |
 | 雷射 | `Laser` | 攻擊方最近放置、仍有效的雷射標點 | 慣性 |
 | 火控 | `FireControl` | 慣性（較小散布；主要語意是攔截彈半主動） | — |
-| 無線電指令 | `RadioCommand` | 萊茵女兒內建；占外部通道 | — |
+| 無線電指令 | `RadioCommand` | 萊茵女兒、Volna 內建；占外部通道 | — |
 | 主動雷達 | `ActiveRadar` | 耐久最高的敵對建築 | 慣性 |
 | 影像 | `Imaging` | 露天存活敵對 Pawn（戰力、體型、ID 排序） | 慣性 |
 | 反艦 | `AntiShip` | 船圖上耐久最高的敵對建築 → 最大 Pawn；+2 終端更新、20 ticks 檢查 | 慣性 |
@@ -288,13 +288,14 @@ Hook 時機：
 - 無法修改的世界物件用 `AirTrackProvider` 提供包裝。來源不再回傳的物件，下次掃描時狀態就被丟棄。
 - 外部航跡由 `ExternalAirTrack` 包裝，狀態存在 `WorldComponent_AirDefenseNetwork.externalStates`（依世界物件 ID，會存檔）。
 - `Notify_Intercepted` 由航跡決定後果：可以銷毀自己，也可以只受傷繼續飛。
+- `MayBeEngagedBy(陣營)` 回傳 false 時，該陣營照常偵測但不接戰。FortifiedVF 用它處理玩家飛行器飛越中立陣營。
 - 飛彈專屬流程只走 `MissileTracks`：導引干擾、玩家飛彈警示、終端更新。
 - `WorldObject_DropPodTrack` 不再繼承飛彈，直接實作 `IAirDefenseTrack`；存檔鍵沿用，舊存檔可讀。
 
 **武器抽象** `IAirEffector`：世界層節點只透過它使用武器（`AirDefenseNode.Effectors`）。
 
 - 實作者：`CompMissileLauncher_Interceptor`、`AirDefenseEffector`（抽象據點庫存），以及向 `MapComponent_AirEffectors` 註冊的第三方武器。陣營看 `Source.Faction`；該地圖要有同陣營的防空節點（搜索或火控雷達）才會被使用。
-- `UsesFireControl` 為 true：走鎖定、火力通道、火控射程與高度限制，由 `ReadyEffector` 選最閒置的一具。封鎖攔截也走這條。
+- `UsesFireControl` 為 true：走鎖定、火力通道、火控射程與高度限制，由 `PickShot` 挑武器與彈種（見 B-10）。封鎖攔截也走這條。
 - `UsesFireControl` 為 false：點防禦式。不鎖定、不佔通道，不受火控高度限制與在飛攔截彈影響；只要節點陣營本次掃描看得到且政策允許，就詢問 `CanFire`、`CanEngage`。範圍與高度限制由武器自己在 `CanEngage` 判斷。不參與封鎖攔截。
 - `PrepareShot` 回傳 `AirEffectorShot`：`AngularSpeed` 為 0 表示瞬間命中，當場結算；否則產生攔截物。`ShotDef` 可換外觀，類別必須是 `WorldObject_Interceptor`。
 - 地圖層另有 `IMapAirEffector`（瞬間命中，`MapAirPhase` 中過程／末端，`MapAirEngagement`）：向 `MapComponent_AirEffectors` 註冊，在出貨的中過程與 CIWS 之後執行，打得到只存在於地圖波次的目標。出貨的中過程、肩射與 CIWS 仍直接用各自的 Comp。
@@ -304,7 +305,7 @@ Hook 時機：
 **陣營準則** `MissileDoctrineDef`（`_Fortified-Framework/_Sources/Fortified/Aerospace/MissileSites/MissileDoctrineDef.cs`、`1.7/Defs/DMSE_MissileDoctrines.xml`）：
 
 - 陣營用 `FactionDef` 上的 `MissileDoctrineExtension` 指定；沒有時依 `defaultMinTech`–`defaultMaxTech` 選預設。出貨三套：Industrial、Spacer、Ultra 以上；Industrial 以下沒有準則。
-- `settlementDefense`：沒有地圖的一般據點的合成防空（探測半徑、反隱身、通道、庫存、補充、冷卻、火控建築、攔截彈）。null = 沒有合成防空。出貨值與先前寫在程式裡的相同。
+- `settlementDefense`：沒有地圖的一般據點的合成防空（探測半徑、反隱身、通道、庫存、補充、冷卻、火控建築、攔截彈）。null = 沒有合成防空。
 - `threatAssessment`：NPC 地圖節點是否先打雷達截面最大的目標；出貨 Spacer 以上開啟，與先前相同。
 - `targetWorker`（`Fortified.StrikeTargetWorker`）：導彈陣地與發射站選目標。省略 = `StrikeTargetWorker_Players`，只打玩家地圖。`StrikeTargetWorker_Hostile` 會打敵對陣營的據點，包含 NPC，可用 `includePlayer`、`includeNpc`、`requireMap` 調整；設在準則上就有 NPC 互打。射程、跨圖層與自身據點由呼叫端過濾。
 - 交戰規則（警戒階段政策）不在準則內，仍由 `AirDefenseAlertPolicy` 決定。
@@ -348,6 +349,33 @@ Hook 時機：
 - 顏色分段：低空（青，500 m 以下）、中空（綠，5 km 以下）、高空（黃，20 km 以下）、彈道（洋紅）。線寬也隨高度增加。
 - 頭尾的爬升與俯衝只是線條落回地面，模擬裡沒有這段高度變化。
 - 攔截彈的點線會爬到會合點高度；檢視面板顯示目前高度，火控雷達面板顯示攔截高度。
+
+### B-10. 接戰距離與分層防空
+
+彈體的 `minEngageTiles`、`maxEngageTiles`（世界地表格，最大值 0 = 不限）：陣地到**預計會合點**的距離在範圍內才發射。
+
+| 攔截彈 | 彈體 | 範圍 |
+|---|---|---|
+| 攔截彈 `DMSE_InterceptorMissile` | 無 | 不限 |
+| Sparrow；太空級以上 NPC 據點、導彈基地、彈道與海上發射站 | `DMSE_MissileBody_Sparrow` | 1–10 |
+| Volna（第一款中型攔截彈，裝旋轉發射架） | `DMSE_MissileBody_Volna` | 1–8 |
+| 萊茵女兒 | `DMSE_MissileBody_LegacyInterceptor` | 0.5–6 |
+| Grison；工業級 NPC 據點與野戰發射站 | `DMSE_MissileBody_Light` | 0–5 |
+| Stinger（裝在發射架上） | `DMSE_MissileBody_Stinger` | 0–3 |
+
+- **選節點**：搆不到會合點的節點不佔接戰權，由射程合適的節點接手（`WithinReach`）。
+- **鎖定**：以「現在鎖定、鎖完發射」的會合點判斷，目標一進入範圍就能發射。
+- **選彈**（`PickShot`）：就緒的武器裡，最大接戰距離最短的彈優先，長程彈留給遠處目標。同一座發射架混裝時也逐彈種比較（`IMultiRoundEffector`）。
+- 目標還不在範圍內時航跡狀態顯示 `FFF.BVR.World.RangeDenied`。
+- 封鎖違規者不受限：封鎖圈就是接戰範圍。
+- 只用在世界層陣地防空；地圖層、單兵發射與飛行器空射各有自己的射程。
+
+**人工瞄準**（`MissileLauncherExtension.aimTicks`：SAM 發射架 180、手搖旋轉架 360）：世界層與地圖層條件相同——有人操作、砲頭對準會合點方位、對同一目標連續追蹤滿瞄準時間才發射。
+
+- 瞄準在鎖定完成後開始，期間保留鎖定與通道；中斷追蹤或換目標就重新計時。
+- 一座一次只瞄準一個目標，其他目標由別座接手。
+- 世界層每次發射一枚，落空再瞄準下一枚；地圖層依 `interceptorSalvoSize` 連射。
+- 操作員：有來襲目標且還有彈時不離崗；打光，或沒有威脅且找得到備彈時才去補彈。沒裝滿也能操作。
 
 ## C. 超視距火砲（`_Fortified-Framework/_Sources/Fortified/Aerospace/Artillery/`）
 
@@ -398,3 +426,4 @@ Props：`departureProjectileDef`、`worldObjectDef`（必填）、`projectileDef
 | 1.1 | 2026-11-20 | 新增 A-8 攔截表現：空爆、遠距末端、主殘骸、細碎片、屍體空投、預算與音效；連結攔截殘骸特效計畫的歸檔位置。 |
 | 1.2 | 2026-11-22 | A-5 加末端重鎖、A-7 加末端落點標記、B-6 加 `CanRetargetInTerminal`（[末端落點顯示與導引頭重新鎖定](末端落點顯示與導引頭重新鎖定_實作計畫.md)）。 |
 | 1.3 | 2026-12-07 | 程式與框架 Def 搬進 FFF：型別、Def、翻譯鍵、檔案地圖改用 FFF；B-1 部件類別與尺寸改 Def、`sharedTextFrom`、分段爆炸／核彈／實體子母彈效果；B-4 垂直發射朝北與站點射程上限；B-7 行為框架與 MIRV 現況；B-8 否決、`DecoyIdentified`、`IMapAirEffector`、`IAirSensor`、封鎖併入一般接戰；C CE 火砲；E 移除已刪的測試。 |
+| 1.5 | 2026-12-19 | B-10 接戰距離與分層防空；B-8 `MayBeEngagedBy`。 |

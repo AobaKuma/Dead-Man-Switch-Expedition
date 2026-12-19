@@ -45,11 +45,14 @@ MODELS = {
     "Oniks":             (8.9, "Things/Missile/Oniks/skyFaller", ["DMSE_Incoming_Oniks", "DMSE_Missile_Oniks"], ["Things/Missile/Oniks/skyFaller_incoming"]),
     "Yj":                (6.3 * 494 / 281, "Things/Missile/YJ20/skyFaller", ["DMSE_Incoming_Yj", "DMSE_Missile_Yj"], ["Things/Missile/YJ20/skyFaller_incoming"]),
     "Moskit":            (9.7, "Things/Missile/Moskit/skyFaller", ["DMSE_Incoming_Moskit", "DMSE_Missile_Moskit"], ["Things/Missile/Moskit/skyFaller_incoming"]),
+    "Volna":             (5.95, "Things/Missile/Volna/skyFaller", ["DMSE_Incoming_Volna", "DMSE_Missile_Volna"], ["Things/Missile/Volna/skyFaller_incoming"]),
     "Tochka":            (6.4, "Things/Missile/Tochka/skyFaller_incoming", ["DMSE_Incoming_Tochka", "DMSE_Missile_Tochka"], []),
     "LegacyBallistic":   (14.0, "Things/Missile/V2/skyFaller_incoming", ["DMSE_Incoming_LegacyBallisticMissile"], []),
     "AdvancedBallistic": (18.2, "Things/Missile/Minuteman/skyFaller_incoming", ["DMSE_Incoming_AdvancedBallisticMissile"], []),
 }
 OUTLINE_REFERENCE = "LegacyLoiter"  # V1
+# Sizes set by hand instead of by the length formula (Volna: 2026-12-20; the formula gives about 2.8).
+SIZE_OVERRIDES = {"Volna": 3.25}
 
 
 def load(tex):
@@ -92,7 +95,7 @@ def screen_cells(length):
 
 
 def draw_sizes():
-    return {k: round(screen_cells(L) / length_fraction(tex), 2) for k, (L, tex, _, _) in MODELS.items()}
+    return {k: SIZE_OVERRIDES.get(k) or round(screen_cells(L) / length_fraction(tex), 2) for k, (L, tex, _, _) in MODELS.items()}
 
 
 def apply(sizes):

@@ -60,6 +60,19 @@
 					</li>
 				</value>
 			</li>
+			<!-- M-1 Volna（V-600）：60 kg 爆破破片戰鬥部，炸藥約 33 kg。穿甲 48×√33=276；彈片 20×√27≈104 -->
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Volna"]</xpath>
+				<value>
+					<li Class="FortifiedCE.ModExtension_CEExplosion">
+						<armorPenetration>276</armorPenetration>
+						<fragments>
+							<Fragment_Large>26</Fragment_Large>
+							<Fragment_Small>78</Fragment_Small>
+						</fragments>
+					</li>
+				</value>
+			</li>
 			<!-- AGM-65E/G Maverick：136 kg 穿甲爆破戰鬥部（WDU-24/B），炸藥約 39 kg。穿甲 48×√39=300；彈片 20×√97≈197 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Maverick"]</xpath>

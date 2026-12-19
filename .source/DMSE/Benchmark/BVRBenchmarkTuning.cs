@@ -73,19 +73,19 @@ namespace DMSE
             {
                 Add(list, "據點防空", defense.doctrine, settlement, SettlementFields);
                 AddComps(list, settlement.fireControlDef, onlyFireControl: true);
-                Add(list, "攔截彈", settlement.interceptorBody, settlement.interceptorBody, "interceptHitFactor", "baseWorldSpeedFactor");
+                Add(list, "攔截彈", settlement.interceptorBody, settlement.interceptorBody, "interceptHitFactor", "baseWorldSpeedFactor", "minEngageTiles", "maxEngageTiles");
             }
             else if (defense.site != null && defense.SiteProps is WorldObjectCompProperties_AirDefense site)
             {
                 Add(list, "站點防空", defense.site, site, SiteFields);
                 AddComps(list, site.fireControlDef, onlyFireControl: true);
-                Add(list, "攔截彈", site.interceptorBody, site.interceptorBody, "interceptHitFactor", "baseWorldSpeedFactor");
+                Add(list, "攔截彈", site.interceptorBody, site.interceptorBody, "interceptHitFactor", "baseWorldSpeedFactor", "minEngageTiles", "maxEngageTiles");
             }
             else
             {
                 foreach (ThingDefCountClass entry in defense.buildings ?? new List<ThingDefCountClass>()) { AddComps(list, entry.thingDef, onlyFireControl: false); }
                 MissileBodyDef body = BVRBenchmarkUtility.BodyOf(defense.interceptor);
-                if (body != null) { Add(list, "攔截彈", body, body, "interceptHitFactor", "baseWorldSpeedFactor"); }
+                if (body != null) { Add(list, "攔截彈", body, body, "interceptHitFactor", "baseWorldSpeedFactor", "minEngageTiles", "maxEngageTiles"); }
             }
             AirTargetExtension signature = threat.incomingSkyfaller?.GetModExtension<AirTargetExtension>();
             if (signature != null) { Add(list, "威脅特徵", threat.incomingSkyfaller, signature, SignatureFields); }
@@ -108,6 +108,7 @@ namespace DMSE
                     Add(list, "發射架", def, comp, "reloadCooldownTicks");
                     MissileRackExtension rack = def.GetModExtension<MissileRackExtension>();
                     if (rack != null) { Add(list, "發射架", def, rack, "capacity"); }
+                    if (rack is MissileLauncherExtension { aimTicks: > 0 }) { Add(list, "發射架", def, rack, "aimTicks"); }
                 }
                 if (comp is CompProperties_TerminalCIWS) { Add(list, "CIWS", def, comp, CiwsFields); }
             }
