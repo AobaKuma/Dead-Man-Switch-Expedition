@@ -61,6 +61,18 @@ VLS×4 千禧×2</label>
           <DMSE_Turret_Millennium>2</DMSE_Turret_Millennium>
         </buildings>
       </li>
+      <!-- 自動測試（AutoTest_AirDefense）用編號取用上面六欄，新的組合加在這之後。 -->
+      <li>
+        <label>搜索＋火控
+旋轉架×4
+Volna彈</label>
+        <buildings>
+          <DMSE_SearchRadar>1</DMSE_SearchRadar>
+          <DMSE_FireControlRadar>1</DMSE_FireControlRadar>
+          <DMSE_Building_RotaryLauncher>4</DMSE_Building_RotaryLauncher>
+        </buildings>
+        <interceptor>DMSE_Missile_Volna</interceptor>
+      </li>
       <li>
         <label>NPC 據點
 工業</label>
