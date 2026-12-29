@@ -89,8 +89,8 @@
           <li>
             <label>air patrol</label>
             <slots>
-              <li><slot>0</slot><missile>DMSE_Missile_Stinger</missile></li>
-              <li><slot>1</slot><missile>DMSE_Missile_Stinger</missile></li>
+              <li><slot>0</slot><missile>FFF_Missile_Stinger</missile></li>
+              <li><slot>1</slot><missile>FFF_Missile_Stinger</missile></li>
             </slots>
           </li>
         </loadouts>
@@ -105,7 +105,7 @@
     </comps>
   </ThingDef>
 
-  <!-- 升空：照軍刀的冷發射，彈體放大。 -->
+  <!-- 升空：照輕型巡飛彈的冷發射，彈體放大。 -->
   <ThingDef ParentName="DMSE_MissileLaunchProjectileBase">
     <defName>DMSE_Launch_UAVLight</defName>
     <label>light fixed-wing UAV (launching)</label>

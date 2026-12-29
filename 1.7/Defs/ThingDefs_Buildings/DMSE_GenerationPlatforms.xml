@@ -75,7 +75,7 @@
         <filter>
           <thingDefs>
             <li>DMSE_Missile_Grison</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_InterceptorMissile</li>
           </thingDefs>
         </filter>
@@ -85,7 +85,7 @@
         <filter>
           <thingDefs>
             <li>DMSE_Missile_Grison</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_InterceptorMissile</li>
           </thingDefs>
         </filter>

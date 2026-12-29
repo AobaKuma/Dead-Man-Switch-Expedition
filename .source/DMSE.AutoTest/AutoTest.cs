@@ -206,8 +206,20 @@ namespace DMSE_AutoTest
                 if (only == "aerocraftui") { UiStep(step); if (finished) { return; } }
                 else if (only == "towcart") { TowStep(step); if (finished) { return; } }
                 else if (only == "bridge") { BridgeStep(step); if (finished) { return; } }
+                else if (only == "abandon") { AbandonStep(step); if (finished) { return; } }
+                else if (only == "compactradar") { CompactRadarStep(step); if (finished) { return; } }
+                else if (only == "bvrguide") { BVRGuideStep(step); if (finished) { return; } }
                 else if (only == "relocation") { RelocationStep(step); if (finished) { return; } }
+                else if (only == "engagerange") { if (step == 0) { AirDefenseSetup(); } else if (step <= 6) { EngagementRangeChecks(); } else { Finish(); return; } }
                 else if (only == "airdefense") { AirDefenseStep(step); if (finished) { return; } }
+                else if (only == "podaim") { PodAimStep(step); if (finished) { return; } }
+                else if (only == "lightloiter") { LightLoiterStep(step); if (finished) { return; } }
+                else if (only == "cebridge") { CEBridgeStep(step); if (finished) { return; } }
+                else if (only == "ceshelling") { CEShellingStep(step); if (finished) { return; } }
+                else if (only == "ceciws") { CECiwsStep(step); if (finished) { return; } }
+                else if (only == "cemarks") { CEMarksStep(step); if (finished) { return; } }
+                else if (only == "cetracks") { CETracksStep(step); if (finished) { return; } }
+                else if (only == "shells") { VanillaShellsStep(step); if (finished) { return; } }
                 else if (only == "aerocraft")
                 {
                     switch (step)
@@ -1606,6 +1618,8 @@ namespace DMSE_AutoTest
                 StringBuilder text = new StringBuilder();
                 text.AppendLine("DMSE auto test - The Deviant (orbital shipyard) under VGE");
                 text.AppendLine("Written " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", " + clock.Elapsed.TotalSeconds.ToString("0") + " s after mod load, world seed \"" + seed + "\"");
+                ModContentPack ce = LoadedModManager.RunningModsListForReading.FirstOrDefault(m => m.PackageIdPlayerFacing.EqualsIgnoreCase("ceteam.combatextended"));
+                if (ce != null) { text.AppendLine("Combat Extended " + ce.ModMetaData.ModVersion + " from " + ce.RootDir); }
                 text.AppendLine((finished ? "FINISHED" : "IN PROGRESS (phase: " + phase + ")") + " - " + passed + " passed, " + failed + " failed, "
                     + errors.Count + " errors and " + warnings.Count + " warnings logged");
                 text.Append(body);

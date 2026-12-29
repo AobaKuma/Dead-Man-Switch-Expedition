@@ -84,7 +84,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -97,7 +97,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -213,7 +213,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -226,7 +226,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -331,7 +331,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -344,7 +344,7 @@
             <li>DMSE_Missile_Grison</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_AdvancedCruise</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>

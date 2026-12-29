@@ -5,14 +5,25 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_RadarBasis</defName>
     <label>early warning and manual fire control</label>
-    <description>Unlocks the passive acoustic warning mirror, the manually operated one-channel fire-control radar, the early rotary rail, and legacy flak gun. These low-power systems provide short-range warning and limited interception before an active radar network is available.</description>
+    <description>Unlocks the passive acoustic warning mirror, the manually operated early fire-control radar, the early rotary rail, and legacy flak gun. These low-power systems provide short-range warning and limited interception before an active radar network is available.</description>
     <baseCost>1000</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <prerequisites>
       <li>DMS_UAVBasis</li>
     </prerequisites>
+    <teachConcept>FFF_FirstAirDefense</teachConcept>
     <researchViewX>1.00</researchViewX>
     <researchViewY>0.40</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.BannerEntry</bannerKey>
+        <confirmTitleKey>DMSE.BVRIntro.Entry.Title</confirmTitleKey>
+        <confirmTextKey>DMSE.BVRIntro.Entry.Text</confirmTextKey>
+        <letterLabelKey>DMSE.BVRIntro.Letter.Label</letterLabelKey>
+        <letterTextKey>DMSE.BVRIntro.Letter.Text</letterTextKey>
+        <letterStartedKey>DMSE.BVRIntro.Letter.Started</letterStartedKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
 </Defs>

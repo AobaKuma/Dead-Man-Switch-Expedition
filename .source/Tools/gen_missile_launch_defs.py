@@ -34,12 +34,11 @@ SPECS = [
     ("LegacyBallistic",   "DMSE_SkyFaller_BallisticMissile", "Things/Missile/V2/skyFaller_incoming",        ("hot", 1.2)),   # V2 lifts off its pad
     ("LegacyLoiter",      "DMSE_SkyFaller_Loiter",           "Things/Missile/V1/skyFaller_incoming",        ("hot", 0.7)),   # V1 off its ramp
     ("Shahed",            "DMSE_SkyFaller_Loiter",           "Things/Missile/Shahed/skyFaller_incoming",    ("hot", 0.5)),   # rail booster
-    ("Sabre",             "DMSE_SkyFaller_Loiter",           "Things/Missile/S570/skyFaller",               ("cold", 6)),    # tube ejection, wings unfold
     ("LegacyInterceptor", "DMSE_SkyFaller_Interceptor",      "Things/Missile/Rheintochter/skyFaller",       ("hot", 1.0)),   # boosted SAM
     ("AdvancedLight",     "DMSE_SkyFaller_LightMissile",     "Things/Missile/Hellfire/skyFaller_incoming",  ("hot", 0.75)),  # small rail missile
     ("AdvancedBallistic", "DMSE_SkyFaller_BallisticMissile", "Things/Missile/Minuteman/skyFaller_incoming", ("cold", 75)),   # silo ejection: delay = emergeTicks (ignite while hovering above the mouth)
     ("AdvancedCruise",    "DMSE_SkyFaller_CruiseMissile",    "Things/Missile/Tomahawk/skyFaller_incoming",  ("cold", 40)),   # canister ejection
-    ("Stinger",           "DMSE_SkyFaller_Interceptor",      "Things/Weapons/DMSE_Projectile_Stinger",      ("cold", 8)),    # MANPADS soft launch
+    # The Stinger and the light loitering munition are not here: their defs are in FFF (1.7/Missiles/Defs/Missile/FFF_Stinger.xml, FFF_LightLoiter.xml).
     ("Maverick",          "DMSE_SkyFaller_LightMissile",     "Things/Missile/AGM65/skyFaller",              ("hot", 0.85)),
     ("Sparrow",           "DMSE_SkyFaller_Interceptor",      "Things/Missile/Aim120/skyFaller",             ("hot", 1.0)),
     ("Volna",             "DMSE_SkyFaller_Interceptor",      "Things/Missile/Volna/skyFaller",              ("hot", 1.0)),   # boosted SAM off a rail
@@ -56,12 +55,10 @@ FX_PROFILES = {
     "LegacyBallistic": "LiquidBallistic",
     "LegacyLoiter": "Pulsejet",
     "Shahed": "SolidBooster",
-    "Sabre": "Manpads",
     "LegacyInterceptor": "SolidBooster",
     "AdvancedLight": "SolidBooster",
     "AdvancedBallistic": "SiloColdLaunch",   # strategic silo: gas-generator ejection, pallet drop, air ignition with downwash
     "AdvancedCruise": "ColdVls",
-    "Stinger": "Manpads",
     "Maverick": "SolidBooster",
     "Sparrow": "SolidBooster",
     "Volna": "Volna",   # SolidBooster plus Oniks-style booster separation

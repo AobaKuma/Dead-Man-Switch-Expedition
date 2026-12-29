@@ -6,8 +6,6 @@
   <DMSE_Missile_AdvancedCruise.label>先进巡航导弹</DMSE_Missile_AdvancedCruise.label>
   <DMSE_Missile_AdvancedCruise.description>一种沿地形低空飞行的隐身巡航导弹。\n\n出厂配备穿透弹头、地形匹配制导与涡轮风扇发动机，可在装配分页更换部件。</DMSE_Missile_AdvancedCruise.description>
 
-  <DMSE_Missile_Stinger.label>轻型防空导弹</DMSE_Missile_Stinger.label>
-  <DMSE_Missile_Stinger.description>一种纤细的便携式红外防空导弹。射程短、弹头小，对付高速或灵活的目标相当吃力，但几乎任何发射器都装得下。</DMSE_Missile_Stinger.description>
   <DMSE_Missile_Maverick.label>对地攻击导弹</DMSE_Missile_Maverick.label>
   <DMSE_Missile_Maverick.description>一种配备电视与红外导引头的轻型对地攻击导弹。適合用於摧毁单一特定目标。</DMSE_Missile_Maverick.description>
   <DMSE_Missile_Sparrow.label>先进防空导弹</DMSE_Missile_Sparrow.label>

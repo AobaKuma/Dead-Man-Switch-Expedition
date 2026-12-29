@@ -33,6 +33,14 @@
 				</value>
 			</li>
 
+			<!-- CE 下的對地射程加成（規則見 MissileRange_CE.xml）：老式巡飛彈 24 → 79；攔截彈不加 -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_LegacyLoiter"]/baseRange</xpath>
+				<value>
+					<baseRange>55</baseRange>
+				</value>
+			</li>
+
 		</operations>
 	</Operation>
 

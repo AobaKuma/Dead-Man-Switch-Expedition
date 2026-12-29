@@ -404,7 +404,7 @@
               <rack>DMSE_Building_FieldAirDefense</rack>
               <missiles>
                 <li>DMSE_InterceptorMissile</li>
-                <li>DMSE_Missile_Stinger</li>
+                <li>FFF_Missile_Stinger</li>
               </missiles>
             </li>
           </loadouts>

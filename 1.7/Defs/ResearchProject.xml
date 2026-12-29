@@ -28,6 +28,11 @@
     </prerequisites>
     <researchViewX>2.00</researchViewX>
     <researchViewY>0.40</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <ResearchProjectDef ParentName="DMS_BaseTech">
@@ -101,6 +106,16 @@
     </prerequisites>
     <researchViewX>7.00</researchViewX>
     <researchViewY>0.00</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+        <confirmTitleKey>DMSE.BVRIntro.Ballistics.Title</confirmTitleKey>
+        <confirmTextKey>DMSE.BVRIntro.Ballistics.Text</confirmTextKey>
+        <letterLabelKey>DMSE.BVRIntro.Letter.Label</letterLabelKey>
+        <letterTextKey>DMSE.BVRIntro.Letter.Text</letterTextKey>
+        <letterStartedKey>DMSE.BVRIntro.Letter.Started</letterStartedKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 分導彈頭（docs/MIRV分導彈頭與誘餌載荷_實作計畫.md §9.1）：彈道平台之後，解鎖 MIRV 與 MIRV＋誘餌兩種匯流排載荷。
@@ -117,6 +132,11 @@
     </prerequisites>
     <researchViewX>8.00</researchViewX>
     <researchViewY>0.00</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 雷達探測網：主動搜索與 NPC 世界層防空圈的研究閘門。 -->
@@ -133,6 +153,16 @@
     <teachConcept>FFF_NPCAirDefenseCircles</teachConcept>
     <researchViewX>4.00</researchViewX>
     <researchViewY>0.40</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+        <confirmTitleKey>DMSE.BVRIntro.Network.Title</confirmTitleKey>
+        <confirmTextKey>DMSE.BVRIntro.Network.Text</confirmTextKey>
+        <letterLabelKey>DMSE.BVRIntro.Letter.Label</letterLabelKey>
+        <letterTextKey>DMSE.BVRIntro.Letter.Text</letterTextKey>
+        <letterStartedKey>DMSE.BVRIntro.Letter.Started</letterStartedKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 火控與攔截導引：主動搜索雷達之後的電子化防空線。 -->
@@ -148,6 +178,11 @@
     </prerequisites>
     <researchViewX>5.00</researchViewX>
     <researchViewY>0.00</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 進階導彈工程（原「精準導引與戰術導彈」）：沿用既有 defName，保留舊存檔識別碼。 -->
@@ -163,6 +198,11 @@
     </prerequisites>
     <researchViewX>5.00</researchViewX>
     <researchViewY>0.70</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 戰略投送：武器線終點，不再以 Aerospace 作隱藏前置。 -->
@@ -178,6 +218,11 @@
     </prerequisites>
     <researchViewX>6.00</researchViewX>
     <researchViewY>0.70</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 相控陣與整合防空：高階軍事電子獨立於逆重船材料線。 -->
@@ -193,6 +238,11 @@
     </prerequisites>
     <researchViewX>6.00</researchViewX>
     <researchViewY>0.00</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 反艦導彈（三代裝備體系 §9-2）：白蟻；白蛉另需進階導彈工程，縞瑪瑙另需進階導彈工程與相控陣，鷹擊另需先進導彈工程。 -->
@@ -208,6 +258,11 @@
     </prerequisites>
     <researchViewX>3.00</researchViewX>
     <researchViewY>0.00</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 電子戰（docs/電子戰建築_實作計畫.md §3.7）：到干擾機為止累積 2500 + 3000 + 5000 = 10500 點。 -->
@@ -223,6 +278,11 @@
     </prerequisites>
     <researchViewX>5.00</researchViewX>
     <researchViewY>1.20</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <ResearchProjectDef ParentName="DMS_BaseTech">
@@ -237,6 +297,11 @@
     </prerequisites>
     <researchViewX>6.00</researchViewX>
     <researchViewY>1.20</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.Banner</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <!-- 固定翼無人機（docs/固定翼UAV_出擊回收_實作計畫.md §7.2）。 -->
@@ -253,6 +318,11 @@
     </prerequisites>
     <researchViewX>2.00</researchViewX>
     <researchViewY>3.85</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.BannerDependent</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 
   <ResearchProjectDef ParentName="DMS_BaseTech">
@@ -269,5 +339,10 @@
     </prerequisites>
     <researchViewX>6.00</researchViewX>
     <researchViewY>3.85</researchViewY>
+    <modExtensions>
+      <li Class="Fortified.ResearchNoticeExtension">
+        <bannerKey>DMSE.BVRIntro.BannerDependent</bannerKey>
+      </li>
+    </modExtensions>
   </ResearchProjectDef>
 </Defs>

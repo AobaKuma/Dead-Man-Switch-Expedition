@@ -294,6 +294,8 @@
         <threatPoints>300~2000</threatPoints>
         <spawnedLetterKey>DMSE.EarlyLaunchSite.SpawnedLetter</spawnedLetterKey>
         <requiredResearch>DMSE_RadarBasis</requiredResearch>
+        <!-- 研究完成後 15 天內不出現，讓玩家先蓋第一套防空。 -->
+        <graceDaysAfterResearch>15</graceDaysAfterResearch>
         <gateResearch>DMSE_RadarNetwork</gateResearch>
         <minPointsBeforeResearch>1500</minPointsBeforeResearch>
         <chanceFactorAfterResearch>0.5</chanceFactorAfterResearch>

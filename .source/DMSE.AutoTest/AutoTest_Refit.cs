@@ -14,6 +14,19 @@ namespace DMSE_AutoTest
     /// </summary>
     public static partial class AutoTest
     {
+        /// <summary>Reads one thing as a save file holds it, with a def name from an older version.</summary>
+        private static Thing LoadOld(string thingClass, string defName, string data)
+        {
+            string path = System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath, "OldThing.xml");
+            System.IO.File.WriteAllText(path, "<save><thing Class=\"" + thingClass + "\"><def>" + defName + "</def><id>" + defName + "1</id><health>80</health><stackCount>1</stackCount>" + data + "</thing></save>");
+            Thing thing = null;
+            Scribe.loader.InitLoading(path);
+            try { Scribe_Deep.Look(ref thing, "thing"); }
+            finally { Scribe.loader.FinalizeLoading(); }
+            System.IO.File.Delete(path);
+            return thing;
+        }
+
         private static Pawn MakeWorker(IntVec3 cell, params WorkTypeDef[] work)
         {
             Pawn p = null;
@@ -49,7 +62,7 @@ namespace DMSE_AutoTest
             ThingDef railDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Building_UAVLauncher");
             ThingDef padDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Building_HangarPad");
             ThingDef maverickDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Maverick");
-            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Stinger");
+            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("FFF_Missile_Stinger");
             AerocraftWeaponPodDef gunPod = DefDatabase<AerocraftWeaponPodDef>.GetNamedSilentFail("DMSE_Pod_Gun");
             AerocraftWeaponPodDef rocketPod = DefDatabase<AerocraftWeaponPodDef>.GetNamedSilentFail("DMSE_Pod_Rocket");
             if (uavMap == null || railDef == null || padDef == null || MediumUavDef == null || maverickDef == null || stingerDef == null || gunPod == null || rocketPod == null)
@@ -57,6 +70,23 @@ namespace DMSE_AutoTest
                 Check(false, "UAV base, rail, pad, missile and pod defs exist");
                 return;
             }
+            // The Stinger moved to FFF: names kept as plain strings (loadouts, saved designs) must still find it
+            Thing renamed = ThingMaker.MakeThing(stingerDef);
+            string currentKey = StrikeRoundUtility.GroupKey(renamed.TryGetComp<CompMissileConfig>()?.config, renamed);
+            string oldKey = StrikeRoundUtility.CurrentGroupKey("DMSE_MissileBody_Stinger|DMSE_Light_Guidance_IR|DMSE_Light_Warhead_HE");
+            Check(oldKey == currentKey, "A loadout saved with the old Stinger names still matches", oldKey + " / " + currentKey);
+            MissileDesignBlueprint oldDesign = new MissileDesignBlueprint { bodyDefName = "ROCA_MissileBody_Stinger", partDefNames = new List<string> { "ROCA_Stinger_Warhead", "ROCA_Stinger_Guidance" } };
+            Check(oldDesign.ToConfig()?.parts.Count == 2, "And so does a saved design", oldDesign.unusableReason);
+            MissileBodyDef currentBody = renamed.TryGetComp<CompMissileConfig>()?.config?.body;
+            renamed.Destroy();
+            // Items as they stand in old saves. ROCA's had no assembly data: it must come back with its warhead, not as an empty body.
+            const string oldConfig = "<body>DMSE_MissileBody_Stinger</body><parts><li>DMSE_Light_Warhead_HE</li><li>DMSE_Light_Guidance_IR</li></parts>";
+            MissileConfig fromRoca = LoadOld("ThingWithComps", "ROCA_Missile_Stinger", "")?.TryGetComp<CompMissileConfig>()?.config;
+            Check(fromRoca?.body == currentBody && fromRoca.parts.Count == 2, "A ROCA Stinger from an old save keeps its warhead and seeker", fromRoca?.body?.defName + ", " + fromRoca?.parts.Count + " parts");
+            MissileConfig fromDmse = LoadOld("ThingWithComps", "DMSE_Missile_Stinger", "<config>" + oldConfig + "</config><defaultsSeeded>False</defaultsSeeded>")?.TryGetComp<CompMissileConfig>()?.config;
+            Check(fromDmse?.body == currentBody && fromDmse.parts.Count == 2 && !fromDmse.parts.Contains(null), "So does DMSE's own", fromDmse?.body?.defName + ", " + fromDmse?.parts.Count + " parts");
+            CompManPortableSAM oldLauncher = LoadOld("Apparel", "DMSE_Apparel_SamLauncher", "<remainingCharges>1</remainingCharges><manPortableSamLoadedConfigs><li>" + oldConfig + "</li></manPortableSamLoadedConfigs>")?.TryGetComp<CompManPortableSAM>();
+            Check(oldLauncher?.RemainingCharges == 1 && oldLauncher.NextConfig?.body == currentBody && oldLauncher.NextConfig.parts.Count == 2, "And a loaded launcher", oldLauncher?.parent.def.defName + ", " + oldLauncher?.RemainingCharges + " loaded");
             AerocraftExtension lightExt = AerocraftExtension.Of(UavDef);
             Check(railDef.HasComp(typeof(CompRefuelable)) && railDef.inspectorTabs.Contains(typeof(ITab_Aerocraft)), "The rail has a fuel tank and the aircraft tab");
             Check(gunPod.itemDef != null && gunPod.NeedsAmmo && rocketPod.itemDef != null && rocketPod.NeedsAmmo, "Both pods are items that need ammo",

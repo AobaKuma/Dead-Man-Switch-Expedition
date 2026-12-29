@@ -23,14 +23,10 @@
   <DMSE_Payload_Cluster.description>在目標上空開啟，放出一團雙用途子炸彈，在落點周圍逐一落下引爆。子炸彈能打穿薄屋頂，但會被厚岩頂擋下。</DMSE_Payload_Cluster.description>
   <DMSE_Payload_EMP.label>EMP 子彈藥</DMSE_Payload_EMP.label>
   <DMSE_Payload_EMP.description>在落點周圍釋放第二波電磁脈衝，能夠癱瘓電子設備。</DMSE_Payload_EMP.description>
-  <DMSE_Light_Warhead_HE.label>輕型高爆彈頭</DMSE_Light_Warhead_HE.label>
-  <DMSE_Light_Warhead_HE.description>一枚尺寸配合輕型導彈的小型高爆彈頭。</DMSE_Light_Warhead_HE.description>
   <DMSE_Light_Warhead_Incendiary.label>燃燒彈頭</DMSE_Light_Warhead_Incendiary.label>
   <DMSE_Light_Warhead_Incendiary.description>命中時灑出燃燒的鋁熱劑，點燃半徑內的一切。</DMSE_Light_Warhead_Incendiary.description>
   <DMSE_Light_Warhead_ContinuousRod.label>連續桿彈頭</DMSE_Light_Warhead_ContinuousRod.label>
   <DMSE_Light_Warhead_ContinuousRod.description>一圈在引爆時能夠飛射出破片的末端結構，能夠用破片提高攔截彈的命中率。</DMSE_Light_Warhead_ContinuousRod.description>
-  <DMSE_Light_Guidance_IR.label>熱訊號導引頭</DMSE_Light_Guidance_IR.label>
-  <DMSE_Light_Guidance_IR.description>一種追蹤熱源的被動紅外線尋標器。若有室內房間比室外熱至少 15°C，會鎖定其中最熱的一間；沒有任何有效目標時會按照慣性墜落。</DMSE_Light_Guidance_IR.description>
   <DMSE_Light_Guidance_AntiRadiation.label>反輻射導引頭</DMSE_Light_Guidance_AntiRadiation.label>
   <DMSE_Light_Guidance_AntiRadiation.description>一種追蹤雷達電波的尋標器。會鎖定目標地圖上功率最大的運行雷達；沒有任何有效目標時會按照慣性墜落。</DMSE_Light_Guidance_AntiRadiation.description>
   <DMSE_Light_Payload_HighExplosive.label>高爆酬載</DMSE_Light_Payload_HighExplosive.label>

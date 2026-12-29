@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 緊湊雷達與步兵雷達：數值設計見 docs/緊湊與步兵雷達_數值設計.md。
+       貼圖 Things/Building/CompactRadar/ 由 .source/Art/krita_compact_radars.py 畫出，頭部一律朝北。 -->
+
+  <!-- ==================== 緊湊搜索雷達（1x3）====================
+       搜索雷達的一半價格與耗電；反隱身 0：隱身目標的偵測距離與預警窗口只剩四成。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_CompactSearchRadar</defName>
+    <label>compact search radar</label>
+    <description>A mechanically scanned radar built for small escort ships and civilian sea platforms. It takes up little space but has practically no ability to resist jamming or detect stealthy targets. It cannot guide missiles.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <uiIconPath>Things/Building/CompactRadar/CompactSearchIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/CompactRadar/CompactSearchBase</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,4)</drawSize>
+      <damageData>
+        <rect>(0,0,1,3)</rect>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.3</staticSunShadowHeight>
+    <fillPercent>0.6</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>42</pathCost>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>110</Mass>
+      <Flammability>0.25</Flammability>
+    </statBases>
+    <size>(1,3)</size>
+    <costList>
+      <Steel>80</Steel>
+      <Tungsteel>50</Tungsteel>
+      <ComponentStamped>6</ComponentStamped>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <buildingTags>
+        <li>DMSE_InterceptRadar</li>
+      </buildingTags>
+    </building>
+    <researchPrerequisites>
+      <li>DMSE_RadarNetwork</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1200</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="Fortified.CompProperties_PowerThrottle" />
+      <li Class="Fortified.CompProperties_SearchRadar">
+        <worldDetectionRange>9</worldDetectionRange>
+        <searchDistance>150</searchDistance>
+        <powerLevel>1</powerLevel>
+        <antiStealthLevel>0</antiStealthLevel>
+        <ticksPerDistance>8</ticksPerDistance>
+      </li>
+      <li Class="Fortified.CompProperties_TurretFacingRenderer">
+        <texPath>Things/Building/CompactRadar/CompactSearchHead</texPath>
+        <drawSize>(3.2,3.2)</drawSize>
+        <altitudeOffset>0.01</altitudeOffset>
+        <rotationSpeedDegPerTick>3</rotationSpeedDegPerTick>
+        <idleTurnDegreesPerTick>2</idleTurnDegreesPerTick>
+        <idleTurnDuration>600</idleTurnDuration>
+        <idleTurnIntervalMin>1</idleTurnIntervalMin>
+        <idleTurnIntervalMax>2</idleTurnIntervalMax>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 緊湊火控雷達（2x2）====================
+       與火控雷達同為 4 通道，鎖定時間 1.5 倍（150 → 225）；命中、射程較低，不引導砲擊。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DMSE_CompactFireControlRadar</defName>
+    <label>compact fire control radar</label>
+    <description>A compact system meant for mobile deployment and flexible pairing with launchers. Its radio beam and infrared sight can guide surface-to-air or strike missiles from launch to the locked target. It guides as many missiles at once as a full-size fire control radar, but takes longer to lock on. It cannot direct artillery.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <uiIconPath>Things/Building/CompactRadar/CompactFireControlIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/FacilityBase_Green</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.3</staticSunShadowHeight>
+    <fillPercent>0.7</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>42</pathCost>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>110</Mass>
+      <Flammability>0.25</Flammability>
+    </statBases>
+    <size>(2,2)</size>
+    <costList>
+      <Steel>120</Steel>
+      <Tungsteel>130</Tungsteel>
+      <ComponentStamped>8</ComponentStamped>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <buildingTags>
+        <li>DMSE_InterceptRadar</li>
+      </buildingTags>
+    </building>
+    <researchPrerequisites>
+      <li>DMSE_FireControlNetwork</li>
+    </researchPrerequisites>
+    <designationCategory>DMSE_BVRCategory</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="Fortified.CompProperties_PowerThrottle" />
+      <li Class="Fortified.CompProperties_FireControlRadar">
+        <maxTargets>4</maxTargets>
+        <powerLevel>1</powerLevel>
+        <decoyDiscrimination>0.15</decoyDiscrimination>
+        <guidanceAccuracyTime>800</guidanceAccuracyTime>
+        <maxRangeTicks>4500</maxRangeTicks>
+        <minInterceptAltitude>50</minInterceptAltitude>
+        <maxInterceptAltitude>30000</maxInterceptAltitude>
+        <maxHitChance>0.8</maxHitChance>
+        <stealthMissFactor>0.55</stealthMissFactor>
+        <!-- 火控雷達 150 的 1.5 倍 -->
+        <lockOnTicks>225</lockOnTicks>
+        <supportsStrikeGuidance>true</supportsStrikeGuidance>
+        <supportsArtilleryGuidance>false</supportsArtilleryGuidance>
+      </li>
+      <li Class="Fortified.CompProperties_TurretFacingRenderer">
+        <texPath>Things/Building/Pantsir</texPath>
+        <drawSize>(2.2,1.925)</drawSize>
+        <altitudeOffset>0.01</altitudeOffset>
+        <rotationSpeedDegPerTick>4</rotationSpeedDegPerTick>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 步兵可部署裝置共用 ====================
+       工作台製作 → 放進背包 → 徵召後以按鈕部署到相鄰格 → 「拾起」收回背包。
+       配方要掛在建築上，產物會自動收成 FFF_MinifiedTurret；掛在收起型態上只會做出空殼。
+       內置電池見 Fortified.CompBuiltInBattery：離網時供電，放在電網附近會自動接線充電。 -->
+  <ThingDef Name="DMSE_InfantryDeviceBase" ParentName="BuildingBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/CompactRadar/InfantryStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>30</pathCost>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>FFF_MinifiedTurret</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>DMS_TableMachinePrinter</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+
+  <!-- ==================== 步兵搜索雷達（1x1）====================
+       預警距離只有搜索雷達的三成；慢速的巡飛彈與自殺無人機仍有約 700–1000 ticks 預警，快速導彈則幾乎沒有。
+       90 Wd ÷ 120 W = 18 小時。 -->
+  <ThingDef ParentName="DMSE_InfantryDeviceBase">
+    <defName>DMSE_InfantrySearchRadar</defName>
+    <label>infantry search radar</label>
+    <description>A lightweight search radar that warns an infantry squad of loitering munitions and suicide drones. Its range is short, so fast missiles arrive almost without warning. It cannot guide missiles.\n\nCarried in the inventory and set up on an adjacent cell while drafted. A built-in battery runs it in the field for a while and recharges when it is set up near a power grid.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <uiIconPath>Things/Building/CompactRadar/InfantrySearchIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>12</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <Tungsteel>15</Tungsteel>
+      <ComponentStamped>3</ComponentStamped>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>DMSE_RadarNetwork</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
+      <li Class="Fortified.CompProperties_BuiltInBattery">
+        <capacity>90</capacity>
+        <chargeWatts>400</chargeWatts>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="Fortified.CompProperties_SearchRadar">
+        <worldDetectionRange>3.5</worldDetectionRange>
+        <searchDistance>80</searchDistance>
+        <powerLevel>1</powerLevel>
+        <antiStealthLevel>0</antiStealthLevel>
+        <ticksPerDistance>8</ticksPerDistance>
+      </li>
+      <li Class="Fortified.CompProperties_TurretFacingRenderer">
+        <texPath>Things/Building/CompactRadar/InfantrySearchHead</texPath>
+        <drawSize>(1.3,1.3)</drawSize>
+        <altitudeOffset>0.01</altitudeOffset>
+        <rotationSpeedDegPerTick>4</rotationSpeedDegPerTick>
+        <idleTurnDegreesPerTick>3</idleTurnDegreesPerTick>
+        <idleTurnDuration>600</idleTurnDuration>
+        <idleTurnIntervalMin>1</idleTurnIntervalMin>
+        <idleTurnIntervalMax>2</idleTurnIntervalMax>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/CompactRadar/InfantrySearchPack</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== 步兵火控瞄準具（1x1）====================
+       單通道、需要操作員；只有操作時才耗電，60 Wd ÷ 100 W = 14.4 小時。 -->
+  <ThingDef ParentName="DMSE_InfantryDeviceBase">
+    <defName>DMSE_InfantryFireControlSight</defName>
+    <label>infantry fire control sight</label>
+    <description>An integrated sighting system that lets an infantry squad guide missiles. It guides one missile at a time, against air or ground targets, and works only at short range. It cannot direct artillery.\n\nCarried in the inventory and set up on an adjacent cell while drafted. Requires an operator. A built-in battery runs it in the field for a while and recharges when it is set up near a power grid.\n\nThe sight's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <uiIconPath>Things/Building/CompactRadar/InfantrySightIcon</uiIconPath>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>7000</WorkToBuild>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>10</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <Tungsteel>25</Tungsteel>
+      <ComponentStamped>2</ComponentStamped>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>DMSE_FireControlNetwork</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
+      <li Class="Fortified.CompProperties_BuiltInBattery">
+        <capacity>60</capacity>
+        <chargeWatts>400</chargeWatts>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="CompProperties_Mannable">
+        <planetLayerWhitelist>
+          <li>Surface</li>
+          <li MayRequire="Ludeon.RimWorld.Odyssey">Orbit</li>
+        </planetLayerWhitelist>
+      </li>
+      <li Class="Fortified.CompProperties_FireControlRadar">
+        <maxTargets>1</maxTargets>
+        <powerLevel>1</powerLevel>
+        <decoyDiscrimination>0.1</decoyDiscrimination>
+        <guidanceAccuracyTime>450</guidanceAccuracyTime>
+        <maxRangeTicks>2500</maxRangeTicks>
+        <minInterceptAltitude>20</minInterceptAltitude>
+        <maxInterceptAltitude>10000</maxInterceptAltitude>
+        <maxHitChance>0.8</maxHitChance>
+        <stealthMissFactor>0.55</stealthMissFactor>
+        <lockOnTicks>180</lockOnTicks>
+        <supportsStrikeGuidance>true</supportsStrikeGuidance>
+        <supportsArtilleryGuidance>false</supportsArtilleryGuidance>
+      </li>
+      <li Class="Fortified.CompProperties_TurretFacingRenderer">
+        <texPath>Things/Building/CompactRadar/InfantrySightHead</texPath>
+        <drawSize>(1.3,1.3)</drawSize>
+        <altitudeOffset>0.01</altitudeOffset>
+        <rotationSpeedDegPerTick>4</rotationSpeedDegPerTick>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/CompactRadar/InfantrySightPack</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

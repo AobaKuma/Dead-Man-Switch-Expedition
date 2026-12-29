@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- ==================================================================
+	     CE 下的對地導彈射程。
+
+	     CE 的世界砲擊射程很遠（ShellingProps.range）：152／155 mm 60 格、105 mm 30 格、120 mm 18 格。
+	     DMSE 的短程導彈只有 24～48 格，會被一般榴彈砲壓過；導彈陣地也還擊不到砲擊來源。
+
+	     加成 = 60 ×（1 − 原射程／240），取 5 的倍數：短程彈加最多，240 格以上不加。
+	     結果每種對地導彈都超過 60 格；除了長程巡飛彈，原本的射程排序不變。
+
+	     加在 baseRange（固定加成），不改燃料、比衝與換算係數：推進部件給的格數與原版相同，
+	     只有酬載的射程倍率（例如鎢針空爆 ×0.75）會連加成一起乘。
+
+	     不調整：
+	       - 攔截彈（Sparrow、Volna、萊茵女兒、刺針）：接戰距離看 maxEngageTiles，與對地射程無關。
+	       - 輕型巡飛彈：單兵武器，不該超過榴彈砲。
+	       - YJ（235 格）、先進彈道導彈與再入載具（500 格）：已遠超過 CE 火砲。
+	     老式巡飛彈（LegacyLoiter）的加成在 EarlyMissiles_CE.xml。
+	     站點平時的射程上限（WorldObjectCompProperties_MissileBase.range）不受影響。
+	     ================================================================== -->
+
+	<!-- 反艦巡飛彈 32 → 82；對地攻擊導彈 32 → 82；輕型導彈 40 → 90；先進通用導彈 48 → 98 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Loiter" or defName="DMSE_MissileBody_Maverick" or defName="DMSE_MissileBody_Light" or defName="DMSE_MissileBody_AdvancedLight"]/baseRange</xpath>
+		<value>
+			<baseRange>50</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 超音速反艦導彈 70 → 110 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Moskit"]/baseRange</xpath>
+		<value>
+			<baseRange>40</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 老式彈道導彈 95 → 130 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_LegacyBallistic"]/baseRange</xpath>
+		<value>
+			<baseRange>35</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 戰術彈道導彈 125 → 155 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Tochka"]/baseRange</xpath>
+		<value>
+			<baseRange>30</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 先進反艦巡航導彈 140 → 165 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Oniks"]/baseRange</xpath>
+		<value>
+			<baseRange>25</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 先進巡航導彈 150 → 170 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_AdvancedCruise"]/baseRange</xpath>
+		<value>
+			<baseRange>20</baseRange>
+		</value>
+	</Operation>
+
+	<!-- 長程巡飛彈 115 → 120（例外：便宜的早期彈，只略高於原版，不套用上面的公式） -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Shahed"]/baseRange</xpath>
+		<value>
+			<baseRange>5</baseRange>
+		</value>
+	</Operation>
+
+</Patch>

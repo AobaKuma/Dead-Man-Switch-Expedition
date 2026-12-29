@@ -218,6 +218,8 @@
         <worldInterceptRange>6</worldInterceptRange>
       </li>
       <li Class="Fortified.WorldObjectCompProperties_MissileBase">
+        <!-- 基本彈：輕型導彈。留空會退回資料庫裡的第一個彈體，隨載入順序改變。 -->
+        <missileBody>DMSE_MissileBody_Light</missileBody>
         <missileFireIntervalDays>
           <min>3</min>
           <max>4</max>
@@ -334,7 +336,7 @@
               <rack>DMSE_Building_FieldAirDefense</rack>
               <missiles>
                 <li>DMSE_InterceptorMissile</li>
-                <li>DMSE_Missile_Stinger</li>
+                <li>FFF_Missile_Stinger</li>
               </missiles>
             </li>
           </loadouts>

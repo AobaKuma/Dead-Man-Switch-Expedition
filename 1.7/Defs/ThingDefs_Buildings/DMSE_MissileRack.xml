@@ -50,7 +50,7 @@
             <li>DMSE_Missile_Termite</li>
             <li>DMSE_Missile_LegacyLoiter</li>
             <li>DMSE_Missile_Shahed</li>
-            <li>DMSE_Missile_Sabre</li>
+            <li>FFF_Missile_LightLoiter</li>
             <li>DMSE_Missile_Rheintochter</li>
           </thingDefs>
         </filter>
@@ -62,7 +62,7 @@
             <li>DMSE_Missile_Termite</li>
             <li>DMSE_Missile_LegacyLoiter</li>
             <li>DMSE_Missile_Shahed</li>
-            <li>DMSE_Missile_Sabre</li>
+            <li>FFF_Missile_LightLoiter</li>
             <li>DMSE_Missile_Rheintochter</li>
           </thingDefs>
         </filter>
@@ -157,7 +157,7 @@
             <li>DMSE_InterceptorMissile</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_Grison</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>
@@ -170,7 +170,7 @@
             <li>DMSE_InterceptorMissile</li>
             <li>DMSE_Missile_AdvancedLight</li>
             <li>DMSE_Missile_Grison</li>
-            <li>DMSE_Missile_Stinger</li>
+            <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
           </thingDefs>

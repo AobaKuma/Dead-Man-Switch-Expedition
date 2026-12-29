@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_CompactSearchRadar.label>緊湊搜索雷達</DMSE_CompactSearchRadar.label>
+  <DMSE_CompactSearchRadar.description>一種用於小型護衛艦或海上民用平台的機械掃描式雷達，體積緊湊但基本上沒有任何的抗干擾或反匿蹤能力。無法導引導彈。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_CompactSearchRadar.description>
+  <DMSE_CompactFireControlRadar.label>緊湊火控雷達</DMSE_CompactFireControlRadar.label>
+  <DMSE_CompactFireControlRadar.description>一種用於機動部署與靈活搭配發射裝置使用的緊湊系統，具有無線電波束與紅外瞄準儀，能夠引導防空導彈或攻擊導彈升空飛向鎖定的目標。能同時引導的導彈數與火控雷達相同，但鎖定較慢。無法引導砲擊。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_CompactFireControlRadar.description>
+  <DMSE_InfantrySearchRadar.label>步兵搜索雷達</DMSE_InfantrySearchRadar.label>
+  <DMSE_InfantrySearchRadar.description>一種用於提供步兵班組預警巡飛彈與自殺式無人機的輕量化搜索雷達。探測距離很短，面對高速導彈幾乎沒有預警時間。無法導引導彈。\n\n可放在背包中攜帶，徵召後部署到相鄰的格子。具備內置電池，能在野戰環境中使用一段時間，部署在電網附近時會自動充電。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_InfantrySearchRadar.description>
+  <DMSE_InfantrySearchRadar.comps.CompUsable.useLabel>拾起{0_label}</DMSE_InfantrySearchRadar.comps.CompUsable.useLabel>
+  <DMSE_InfantryFireControlSight.label>步兵火控瞄準具</DMSE_InfantryFireControlSight.label>
+  <DMSE_InfantryFireControlSight.description>一種用於提供步兵班組為導彈提供導引的綜合瞄準系統。一次只能引導一枚攔截或攻擊用的導彈，有效距離很短。無法引導砲擊。\n\n可放在背包中攜帶，徵召後部署到相鄰的格子，需要人工架設與操作。具備內置電池，能在野戰環境中使用一段時間，部署在電網附近時會自動充電。\n\n瞄準具工作時產生的訊號會被反輻射導彈追蹤。</DMSE_InfantryFireControlSight.description>
+  <DMSE_InfantryFireControlSight.comps.CompUsable.useLabel>拾起{0_label}</DMSE_InfantryFireControlSight.comps.CompUsable.useLabel>
+
+</LanguageData>

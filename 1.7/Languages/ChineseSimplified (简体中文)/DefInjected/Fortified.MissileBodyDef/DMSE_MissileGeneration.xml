@@ -13,8 +13,6 @@
   <DMSE_MissileBody_AdvancedCruise.label>先进巡航导弹弹体</DMSE_MissileBody_AdvancedCruise.label>
   <DMSE_MissileBody_AdvancedCruise.description>一种现代隐身巡航导弹弹体。沿地形低空飞行，精度远胜旧式的射门手导弹。\n\n可装配弹头、制导、推进与载荷。</DMSE_MissileBody_AdvancedCruise.description>
 
-  <DMSE_MissileBody_Stinger.label>轻型防空导弹弹体</DMSE_MissileBody_Stinger.label>
-  <DMSE_MissileBody_Stinger.description>一种纤细的便携式红外防空导弹。射程短、弹头小，拦截精度也不如大型防空导弹，但几乎任何发射器都装得下。\n\n可装配弹头与制导。</DMSE_MissileBody_Stinger.description>
   <DMSE_MissileBody_Maverick.label>对地攻击导弹弹体</DMSE_MissileBody_Maverick.label>
   <DMSE_MissileBody_Maverick.description>一种轻型对地攻击导弹弹体，用来把重型弹头准确送到单一目标上。\n\n可装配弹头、制导与载荷。</DMSE_MissileBody_Maverick.description>
   <DMSE_MissileBody_Sparrow.label>先进防空导弹弹体</DMSE_MissileBody_Sparrow.label>

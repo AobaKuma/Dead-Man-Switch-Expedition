@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 防空教學：入口研究、每一步建議蓋的東西、第一套配置（docs/BVR內容鎖與防空教學_設計規劃.md §4）。
+       每一步依序挑還缺研究最少的一項；完成與否看現場狀態，不限於這裡列的建築。 -->
+  <Fortified.AirDefenseGuideDef>
+    <defName>DMSE_AirDefenseGuide</defName>
+    <entryResearch>DMSE_RadarBasis</entryResearch>
+    <suggestions>
+      <li><step>Terminal</step><things><li>DMSE_Turret_LegacyFlak</li></things></li>
+      <li><step>Warning</step><things><li>DMSE_AcousticEarlyWarningRadar</li></things></li>
+      <li><step>Interceptor</step><things><li>DMSE_Missile_Rheintochter</li></things></li>
+      <li><step>FireControl</step><things><li>DMSE_EarlyFireControlRadar</li></things></li>
+      <li><step>Launcher</step><things><li>DMSE_Building_LoiteringLauncher</li><li>DMSE_Building_RotaryLauncher</li></things></li>
+    </suggestions>
+    <kit>
+      <DMSE_Turret_LegacyFlak>2</DMSE_Turret_LegacyFlak>
+      <DMSE_AcousticEarlyWarningRadar>1</DMSE_AcousticEarlyWarningRadar>
+      <DMSE_EarlyFireControlRadar>1</DMSE_EarlyFireControlRadar>
+      <DMSE_Building_LoiteringLauncher>2</DMSE_Building_LoiteringLauncher>
+      <DMSE_Missile_Rheintochter>4</DMSE_Missile_Rheintochter>
+    </kit>
+  </Fortified.AirDefenseGuideDef>
+
+</Defs>

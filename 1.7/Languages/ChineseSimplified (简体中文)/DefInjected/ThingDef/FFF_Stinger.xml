@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 刺針發射具在 FFF，這裡只翻譯 Patch_FFF_Stinger.xml 加上的輕型巡飛彈射擊模式。EN: launch loitering munition -->
+  <FFF_Apparel_StingerLauncher.verbs.launch_loitering_munition.label>发射巡飞弹</FFF_Apparel_StingerLauncher.verbs.launch_loitering_munition.label>
+</LanguageData>

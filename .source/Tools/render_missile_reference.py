@@ -23,7 +23,7 @@ sizes.TEX = TEX
 
 # (label, model key in sizes.MODELS, launch def, item def or None, class)
 ROWS = [
-    ("Stinger", "Stinger", "DMSE_Launch_Stinger", "DMSE_Missile_Stinger", "Light"),
+    ("Stinger", "Stinger", "FFF_Launch_Stinger", "FFF_Missile_Stinger", "Light"),
     ("Hellfire", "AdvancedLight", "DMSE_Launch_AdvancedLight", "DMSE_Missile_AdvancedLight", "Light"),
     ("AGM-65", "Maverick", "DMSE_Launch_Maverick", "DMSE_Missile_Maverick", "Light"),
     ("Grison", "Light", "DMSE_Launch_Light", "DMSE_Missile_Grison", "Light"),
@@ -46,9 +46,11 @@ PREVIEW_TEXTURES = {}
 
 
 def def_graphics():
-    """defName -> (texPath, drawSize) for every ThingDef in 1.7/Defs."""
+    """defName -> (texPath, drawSize) for every ThingDef in 1.7/Defs and in FFF's Stinger file."""
     out = {}
-    for path in glob.glob(os.path.join(ROOT, "1.7", "Defs", "**", "*.xml"), recursive=True):
+    paths = glob.glob(os.path.join(ROOT, "1.7", "Defs", "**", "*.xml"), recursive=True)
+    paths.append(os.path.join(ROOT, "..", "_Fortified-Framework", "1.7", "Missiles", "Defs", "Missile", "FFF_Stinger.xml"))
+    for path in paths:
         text = open(path, encoding="utf-8").read()
         for m in re.finditer(r'<ThingDef (?:Name|ParentName|Class)[^>]*>.*?\n[ \t]*</ThingDef>', text, re.S):
             block = m.group(0)
@@ -64,11 +66,7 @@ def def_graphics():
 
 
 def sprite(tex, draw_size, px_per_cell):
-    for suffix in (".png", "_north.png"):
-        p = os.path.join(TEX, tex + suffix)
-        if os.path.exists(p):
-            im = Image.open(p).convert("RGBA")
-            break
+    im = Image.open(sizes.texture_path(tex)).convert("RGBA")
     s = max(2, int(draw_size * px_per_cell))
     im = im.resize((s, s), Image.LANCZOS)
     return im.crop(im.getbbox())

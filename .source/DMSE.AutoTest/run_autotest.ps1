@@ -6,12 +6,14 @@
   scenario by itself, runs the checks, writes the report and quits.
 
   Report: .source\DMSE.AutoTest\bin\run\DMSE_AutoTest_Report.txt
-  Usage:  powershell -ExecutionPolicy Bypass -File .source\DMSE.AutoTest\run_autotest.ps1 [-Seed abc] [-TimeoutMinutes 20] [-Only aerocraft]
+  Usage:  powershell -ExecutionPolicy Bypass -File .source\DMSE.AutoTest\run_autotest.ps1 [-Seed abc] [-TimeoutMinutes 20] [-Only aerocraft] [-CE] [-LocalCE]
 #>
 param(
     [string]$Seed = "dmseautotest",
     [int]$TimeoutMinutes = 20,
-    [string]$Only = ""
+    [string]$Only = "",
+    [switch]$CE,     # load Combat Extended too (needed by -Only cebridge); the Workshop copy when there is one
+    [switch]$LocalCE # with -CE: the copy in Mods\CombatExtended instead
 )
 
 $ErrorActionPreference = 'Stop'
@@ -54,6 +56,15 @@ $mods = @(
     $vef, 'vanillaexpanded.gravship',
     'aoba.framework', 'aoba.deadmanswitch.core', 'aoba.deadmanswitch.expedition', 'aoba.deadmanswitch.expedition.autotest'
 )
+if ($CE) {
+    # Same packageId twice: the game loads the Workshop copy as <id>_steam.
+    $local = Test-Path (Join-Path $game 'Mods\CombatExtended\About\About.xml')
+    $workshop = Test-Path (Join-Path $game '..\..\workshop\content\294100\2890901044\About\About.xml')
+    if ($LocalCE -and -not $local) { throw '-LocalCE needs a copy of Combat Extended in Mods\CombatExtended.' }
+    $ceId = 'ceteam.combatextended'
+    if ($local -and $workshop -and -not $LocalCE) { $ceId += '_steam' }
+    $mods = $mods | ForEach-Object { if ($_ -eq 'aoba.framework') { $ceId }; $_ }
+}
 $dlcs = @('ludeon.rimworld.royalty', 'ludeon.rimworld.ideology', 'ludeon.rimworld.biotech', 'ludeon.rimworld.anomaly', 'ludeon.rimworld.odyssey')
 
 $xml = @('<?xml version="1.0" encoding="utf-8"?>', '<ModsConfigData>', "  <version>$version</version>", '  <activeMods>')

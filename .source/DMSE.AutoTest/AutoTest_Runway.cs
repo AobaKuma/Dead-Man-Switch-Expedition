@@ -52,7 +52,11 @@ namespace DMSE_AutoTest
             Check(uavMap.areaManager.NoRoof[laneCell], "The runway lane is in the no-roof area");
 
             Check(!GenConstruct.CanPlaceBlueprintAt_NewTemp(planeDef, padCell + new IntVec3(0, 0, 12), Rot4.North, uavMap).Accepted, "The aircraft cannot be built off a pad");
-            Check(GenConstruct.CanPlaceBlueprintAt_NewTemp(planeDef, padCell, Rot4.North, uavMap).Accepted, "It can be built on a hangar pad");
+            AcceptanceReport onPadReport = GenConstruct.CanPlaceBlueprintAt_NewTemp(planeDef, padCell, Rot4.North, uavMap);
+            Check(onPadReport.Accepted, "It can be built on a hangar pad", onPadReport.Accepted ? null : onPadReport.Reason + "; no support: "
+                + string.Join(", ", CellRect.FromLimits(padCell.x - 5, 3, headCell.x + 7, headCell.z + 50).ClipInsideMap(uavMap)
+                    .Where(x => !x.SupportsStructureType(uavMap, TerrainAffordanceDefOf.Light)).GroupBy(x => x.GetTerrain(uavMap).defName + " over " + uavMap.terrainGrid.TopTerrainAt(x)?.defName)
+                    .Select(g => g.Count() + " " + g.Key + " from " + g.First())));
 
             rwPlane = (Building_Aerocraft)GenSpawn.Spawn(MakeBuilding(planeDef), headCell, uavMap, Rot4.North);
             CompAerocraft comp = rwPlane.Aerocraft;

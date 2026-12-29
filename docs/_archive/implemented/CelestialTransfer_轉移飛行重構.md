@@ -75,7 +75,7 @@ t_coast= d × 2 h；t_total = 2×t_burn + t_coast
 4. 物件依 `ThingSpawnPriority` 排序 → `PreSwapMap()` → `DeSpawn(WillReplace)`；pawn 先停工、放下搬運物、非玩家 pawn 脫離原 Lord。`BeingTransportedOnGravship` 讓原版數十處生成／拆除副作用略過——DMSE 自己有副作用的 Comp 也要檢查。
 5. 原地圖清理：footprint 設為 `Space`（**不能**用 `RemoveGravshipTerrainUnsafe`：它還原 under 層，小行星岩地不會變虛空）、清屋頂、氣體、designation，檢查屋頂崩塌；移除後呼叫原地圖 `UpdatePowerNetsAndConnections_First`（否則重新接線報「PowerNet registered connector it already had」）。
 6. 船體地圖：開啟 `regionAndRoomUpdater` → 地基 → 地形 → 氣體 → zones → 物件 → pawn（恢復徵召、倒地者上床）→ 屋頂 → areas → designation。
-7. 收尾：`UpdateBillDestinations`、電力還原、`PostSwapMap()`、溫度／真空、迷霧、`storyState`、`autoSlaughterManager`；口袋地圖改指；原地圖去留（`SpaceMapParent` 自理；無人 Settlement 棄置；否則保留）；扣燃料，進入 DepartureBurn。
+7. 收尾：`UpdateBillDestinations`、電力還原、`PostSwapMap()`、溫度／真空、迷霧、`storyState`、`autoSlaughterManager`；口袋地圖改指；原地圖去留（`SpaceMapParent` 自理；無人 Settlement 棄置；否則保留，玩家可從世界地圖放棄（`TransferSiteAbandonUtility`））；扣燃料，進入 DepartureBurn。
 
 必測矩陣（未完整實測）：儲存區／種植區／儲存群組、bill 目標、床上倒地者、囚犯奴隸、動物區域、徵召、搬運中、藍圖框架、Minified、電網與電池、溫度真空、迷霧、屋頂、船上的逆重船、BVR 裝置重新註冊、導彈架、真空密封室、跨界建築（一般與爭議格邊界）、`bringAlongOnGravship`、樁連結與施工單。
 

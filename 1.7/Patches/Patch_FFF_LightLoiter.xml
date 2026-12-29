@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 輕型巡飛彈在 FFF（1.7/Missiles/Defs/Missile/FFF_LightLoiter.xml）。
+       這裡是 DMSE 的部分：製作條件、買賣、耐久衰減、圖示與點火音效；單兵發射具的射擊模式在 Patch_FFF_Stinger.xml。
+       .source/Tools/check_missile_content.py 會套用本檔再檢查；只用 Add／Replace／Remove。 -->
+
+  <!-- 製作 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <li>DMS_TableMachinePrinter</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>DMSE_FireControlNetwork</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/costList</xpath>
+    <value>
+      <costList>
+        <Chemfuel>20</Chemfuel>
+        <Tungsteel>5</Tungsteel>
+        <ComponentStamped>3</ComponentStamped>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/statBases/WorkToMake</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/statBases</xpath>
+    <value>
+      <MarketValue>650</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/statBases/DeteriorationRate</xpath>
+    <value>
+      <DeteriorationRate>10</DeteriorationRate>
+    </value>
+  </Operation>
+
+  <!-- 買賣 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/tradeability</xpath>
+    <value>
+      <tradeability>Sellable</tradeability>
+    </value>
+  </Operation>
+
+  <!-- 買賣標籤、重新命名與耐久衰減 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]</xpath>
+    <value>
+      <tradeTags>
+        <li>ExoticMisc</li>
+      </tradeTags>
+      <healthAffectsPrice>false</healthAffectsPrice>
+      <tickerType>Rare</tickerType>
+      <comps>
+        <li Class="Fortified.CompProperties_Renameable" />
+        <li Class="Fortified.CompProperties_DurabilityDecay">
+          <hitPointsPerDay>3</hitPointsPerDay>
+          <destroyWhenDepleted>true</destroyWhenDepleted>
+          <shelterBuildings>
+            <li>DMSE_LoiteringRack</li>
+            <li>DMSE_Building_LoiteringLauncher</li>
+            <li>DMSE_Building_RotaryLauncher</li>
+          </shelterBuildings>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/descriptionHyperlinks</xpath>
+    <value>
+      <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
+      <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
+      <ThingDef>DMSE_LoiteringRack</ThingDef>
+    </value>
+  </Operation>
+
+  <!-- 圖示與點火音效 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="FFF_MissileBody_LightLoiter"]</xpath>
+    <value>
+      <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_V1</expandingIconPath>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Launch_LightLoiter"]/comps/li[@Class="Fortified.CompProperties_EffecterColdLaunch"]/ignitionSound</xpath>
+    <value>
+      <ignitionSound>DMSE_Missile_Flight</ignitionSound>
+    </value>
+  </Operation>
+</Patch>

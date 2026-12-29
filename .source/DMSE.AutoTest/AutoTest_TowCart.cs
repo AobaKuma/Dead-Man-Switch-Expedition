@@ -67,7 +67,7 @@ namespace DMSE_AutoTest
             Section("Tow cart: props, textures, move speed");
             ThingDef light = DefDatabase<ThingDef>.GetNamed("DMSE_Missile_Grison");
             ThingDef medium = DefDatabase<ThingDef>.GetNamed("DMSE_Missile_Moskit");
-            ThingDef stinger = DefDatabase<ThingDef>.GetNamed("DMSE_Missile_Stinger");
+            ThingDef stinger = DefDatabase<ThingDef>.GetNamed("FFF_Missile_Stinger");
             ThingDef loiter = DefDatabase<ThingDef>.GetNamed("DMSE_Missile_Termite");
 
             Check(MissileSizeClassDefOf.Light.tow != null && MissileSizeClassDefOf.Medium.tow != null, "Light and Medium size classes have tow props");

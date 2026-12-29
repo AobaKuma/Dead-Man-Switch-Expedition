@@ -25,6 +25,7 @@ Checks:
  15. every customizable body has its own Fortified.MissileNamerDef (existing pack, translated, slots it opens),
      every namer is referenced by a body, and no fixed body declares one.
 """
+import copy
 import os
 import re
 import sys
@@ -97,12 +98,42 @@ for path in def_files():
         errors.append(f'{rel(path)}: {exc}')
 
 
+def apply_patch(path):
+    """Apply a patch file made of Add / Replace / Remove operations with simple xpaths to the parsed defs."""
+    for op in parse(path).findall('Operation'):
+        kind, xpath = op.get('Class'), (op.findtext('xpath') or '').strip().lstrip('/')
+        names = re.search(r'\[\(?((?:defName="\w+"(?: or )?)+)\)?\](.*)$', xpath)
+        if kind not in ('PatchOperationAdd', 'PatchOperationReplace', 'PatchOperationRemove') or not names:
+            errors.append(f'{rel(path)}: unsupported operation {kind} {xpath}')
+            continue
+        for name in re.findall(r'"(\w+)"', names.group(1)):
+            node, below = get(name), names.group(2).strip('/')
+            targets = [] if node is None else node.findall(below) if below else [node]
+            require(targets, f'{rel(path)}: {xpath} finds nothing in {name}')
+            for target in targets:
+                values = [copy.deepcopy(v) for v in op.findall('value/*')]
+                if kind == 'PatchOperationAdd':
+                    target.extend(values)
+                    continue
+                parent = next(p for p in node.iter() if target in list(p))
+                at = list(parent).index(target)
+                parent.remove(target)
+                if kind == 'PatchOperationReplace':
+                    parent[at:at] = values
+
+
 def get(name):
     entries = defs.get(name, [])
     if len(entries) != 1:
         errors.append(f'{name}: expected one definition, found {len(entries)}')
         return None
     return entries[0][0]
+
+
+# The Stinger lives in FFF (shared with ROCA); this patch makes it DMSE's: assembly tab, namer, shelters, compatible bodies.
+apply_patch(root / '1.7/Patches/Patch_FFF_Stinger.xml')
+# The same for the light loitering munition: recipe, shelters, icon.
+apply_patch(root / '1.7/Patches/Patch_FFF_LightLoiter.xml')
 
 
 def tag(node):

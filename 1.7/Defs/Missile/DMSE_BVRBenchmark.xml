@@ -88,12 +88,43 @@ Volna彈</label>
 導彈基地</label>
         <site>DMSE_MissileBase</site>
       </li>
+      <li>
+        <label>緊湊搜索＋緊湊火控
+輕型架×2（攔截彈）</label>
+        <buildings>
+          <DMSE_CompactSearchRadar>1</DMSE_CompactSearchRadar>
+          <DMSE_CompactFireControlRadar>1</DMSE_CompactFireControlRadar>
+          <DMSE_Building_LightMissileLauncher>2</DMSE_Building_LightMissileLauncher>
+        </buildings>
+        <interceptor>DMSE_InterceptorMissile</interceptor>
+      </li>
+      <li>
+        <label>步兵雷達＋瞄準具
+輕型架×1（Grison）</label>
+        <buildings>
+          <DMSE_InfantrySearchRadar>1</DMSE_InfantrySearchRadar>
+          <DMSE_InfantryFireControlSight>1</DMSE_InfantryFireControlSight>
+          <DMSE_Building_LightMissileLauncher>1</DMSE_Building_LightMissileLauncher>
+        </buildings>
+        <interceptor>DMSE_Missile_Grison</interceptor>
+      </li>
+      <li>
+        <label>教學建議配置
+軌道架×2 高砲×2</label>
+        <buildings>
+          <DMSE_Turret_LegacyFlak>2</DMSE_Turret_LegacyFlak>
+          <DMSE_AcousticEarlyWarningRadar>1</DMSE_AcousticEarlyWarningRadar>
+          <DMSE_EarlyFireControlRadar>1</DMSE_EarlyFireControlRadar>
+          <DMSE_Building_LoiteringLauncher>2</DMSE_Building_LoiteringLauncher>
+        </buildings>
+        <interceptor>DMSE_Missile_Rheintochter</interceptor>
+      </li>
     </defenses>
     <threats>
       <li>DMSE_MissileBody_LegacyLoiter</li>
       <li>DMSE_MissileBody_Loiter</li>
       <li>DMSE_MissileBody_Shahed</li>
-      <li>DMSE_MissileBody_Sabre</li>
+      <li>FFF_MissileBody_LightLoiter</li>
       <li>DMSE_MissileBody_Light</li>
       <li>DMSE_MissileBody_Maverick</li>
       <li>DMSE_MissileBody_AdvancedLight</li>

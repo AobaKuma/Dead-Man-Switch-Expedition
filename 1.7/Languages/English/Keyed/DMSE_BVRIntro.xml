@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 導彈科技的內容提醒（Fortified.ResearchNoticeExtension） -->
+  <DMSE.BVRIntro.BannerEntry>&lt;b&gt;Experimental content: beyond-visual-range (BVR) combat&lt;/b&gt;\nDMSE adds experimental BVR content that lets both sides attack and defend from far beyond visual range. It changes vanilla combat a great deal. If you do not want it, simply do not research the missile technologies.</DMSE.BVRIntro.BannerEntry>
+  <DMSE.BVRIntro.Banner>Part of the experimental beyond-visual-range (BVR) combat content.</DMSE.BVRIntro.Banner>
+  <DMSE.BVRIntro.BannerDependent>Its prerequisites include experimental beyond-visual-range (BVR) combat technologies.</DMSE.BVRIntro.BannerDependent>
+  <DMSE.BVRIntro.Entry.Title>Enable beyond-visual-range combat?</DMSE.BVRIntro.Entry.Title>
+  <DMSE.BVRIntro.Entry.Text>DMSE adds experimental BVR content that lets both sides attack and defend from far beyond visual range. Because it changes the vanilla combat experience a great deal, you can leave the missile technologies unresearched if you do not want it.\n\nAfter this research is finished:\n  - Hostile factions may set up missile positions near your colony and strike you from the world map. None will appear for at least 15 days.\n  - Ordinary walls and turrets cannot stop missiles. You will need an air defense system.\n  - Later missile technologies bring stronger enemy missiles.\n\nWithout this research, DMSE's enemy missile positions never appear. Space and transfer ship content is not affected. Finished research cannot be undone.</DMSE.BVRIntro.Entry.Text>
+  <DMSE.BVRIntro.Network.Title>Expand beyond-visual-range combat?</DMSE.BVRIntro.Network.Title>
+  <DMSE.BVRIntro.Network.Text>After this research is finished:\n  - Enemies will deploy field launch sites and sea launch stations with more firepower than crude positions.\n  - Hostile settlements will detect and intercept your missiles, and may close their airspace to drop pods and shuttles.\n\nA working air defense system is recommended first. Finished research cannot be undone.</DMSE.BVRIntro.Network.Text>
+  <DMSE.BVRIntro.Ballistics.Title>Enter the strategic missile stage?</DMSE.BVRIntro.Ballistics.Title>
+  <DMSE.BVRIntro.Ballistics.Text>After this research is finished, enemies may build ballistic launch sites. They have extreme range, never relocate, and fire every few days until destroyed.\n\nFinished research cannot be undone.</DMSE.BVRIntro.Ballistics.Text>
+  <DMSE.BVRIntro.Letter.Label>Beyond-visual-range combat enabled</DMSE.BVRIntro.Letter.Label>
+  <DMSE.BVRIntro.Letter.Text>Research started or finished: {0}.\n\nThis is part of DMSE's experimental beyond-visual-range (BVR) combat content. Once it is finished, hostile factions may strike your colony with missiles from far away, and ordinary walls and turrets cannot stop them.\n\nAir defense equipment is in the BVR warfare tab of the architect menu. The air defense alert on the right explains how to build your first system.</DMSE.BVRIntro.Letter.Text>
+  <DMSE.BVRIntro.Letter.Started>If you do not want this content, you can still switch to another research project now.</DMSE.BVRIntro.Letter.Started>
+
+</LanguageData>

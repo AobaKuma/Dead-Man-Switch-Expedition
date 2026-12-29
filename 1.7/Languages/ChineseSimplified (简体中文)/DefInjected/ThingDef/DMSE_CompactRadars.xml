@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <DMSE_CompactSearchRadar.label>紧凑搜索雷达</DMSE_CompactSearchRadar.label>
+  <DMSE_CompactSearchRadar.description>一种用于小型护卫舰或海上民用平台的机械扫描式雷达，体积紧凑但基本上没有任何抗干扰或反隐身能力。无法制导导弹。\n\n雷达工作时产生的信号会被反辐射导弹追踪。</DMSE_CompactSearchRadar.description>
+  <DMSE_CompactFireControlRadar.label>紧凑火控雷达</DMSE_CompactFireControlRadar.label>
+  <DMSE_CompactFireControlRadar.description>一种用于机动部署与灵活搭配发射装置使用的紧凑系统，具有无线电波束与红外瞄准仪，能够引导防空导弹或攻击导弹升空飞向锁定的目标。能同时引导的导弹数与火控雷达相同，但锁定较慢。无法引导炮击。\n\n雷达工作时产生的信号会被反辐射导弹追踪。</DMSE_CompactFireControlRadar.description>
+  <DMSE_InfantrySearchRadar.label>步兵搜索雷达</DMSE_InfantrySearchRadar.label>
+  <DMSE_InfantrySearchRadar.description>一种为步兵班组预警巡飞弹与自杀式无人机的轻量化搜索雷达。探测距离很短，面对高速导弹几乎没有预警时间。无法制导导弹。\n\n可放在背包中携带，征召后部署到相邻的格子。具备内置电池，能在野战环境中使用一段时间，部署在电网附近时会自动充电。\n\n雷达工作时产生的信号会被反辐射导弹追踪。</DMSE_InfantrySearchRadar.description>
+  <DMSE_InfantrySearchRadar.comps.CompUsable.useLabel>拾起{0_label}</DMSE_InfantrySearchRadar.comps.CompUsable.useLabel>
+  <DMSE_InfantryFireControlSight.label>步兵火控瞄准具</DMSE_InfantryFireControlSight.label>
+  <DMSE_InfantryFireControlSight.description>一种供步兵班组为导弹提供引导的综合瞄准系统。一次只能引导一枚拦截或攻击用的导弹，有效距离很短。无法引导炮击。\n\n可放在背包中携带，征召后部署到相邻的格子，需要人工架设与操作。具备内置电池，能在野战环境中使用一段时间，部署在电网附近时会自动充电。\n\n瞄准具工作时产生的信号会被反辐射导弹追踪。</DMSE_InfantryFireControlSight.description>
+  <DMSE_InfantryFireControlSight.comps.CompUsable.useLabel>拾起{0_label}</DMSE_InfantryFireControlSight.comps.CompUsable.useLabel>
+
+</LanguageData>

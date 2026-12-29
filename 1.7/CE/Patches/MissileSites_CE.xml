@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- ==================================================================
+	     世界砲擊打導彈陣地（docs/CE整合_導彈與超視距火砲.md §4）。
+
+	     CE 只給 Settlement、Site、PeaceTalks 掛據點血量；DMSE 的站點是自己的 WorldObjectDef，要另外補。
+	     兩個元件缺一不可：少了任何一個，CE 的 TravelingShell 就不扣血。
+	     ================================================================== -->
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/WorldObjectDef[defName="DMSE_MissileBase" or defName="DMSE_FieldLaunchSite" or defName="DMSE_EarlyLaunchSite" or defName="DMSE_SeaLaunchSite" or defName="DMSE_BallisticLaunchSite"]/comps</xpath>
+		<value>
+			<li Class="CombatExtended.WorldObjects.WorldObjectCompProperties_Health" />
+			<li Class="CombatExtended.WorldObjects.WorldObjectCompProperties_Hostility" />
+		</value>
+	</Operation>
+
+	<!-- healthModifier 2：比一般據點耐打（太空級陣營約 32 發 155 mm 高爆）。
+	     CE 的反砲擊與反襲擊關閉，改由陣地的導彈還擊（Fortified.MissileBaseRetaliation）。 -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/SitePartDef[defName="DMSE_MissileBaseSitePart" or defName="DMSE_FieldLaunchSitePart" or defName="DMSE_EarlyLaunchSitePart" or defName="DMSE_SeaLaunchSitePart" or defName="DMSE_BallisticLaunchSitePart"]</xpath>
+		<value>
+			<li Class="CombatExtended.WorldObjectHealthExtension">
+				<healthModifier>2</healthModifier>
+			</li>
+			<li Class="CombatExtended.WorldObjectHostilityExtension">
+				<AbleToRaidResponse>false</AbleToRaidResponse>
+				<AbleToShellingResponse>false</AbleToShellingResponse>
+			</li>
+		</value>
+	</Operation>
+</Patch>

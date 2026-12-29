@@ -1,7 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- 導彈設計名稱用的短詞（MissileDesignNamer）。 -->
-  <DMSE_Light_Warhead_HE.designWord>高爆</DMSE_Light_Warhead_HE.designWord>
   <DMSE_Light_Warhead_Incendiary.designWord>燃烧</DMSE_Light_Warhead_Incendiary.designWord>
   <DMSE_Light_Warhead_ContinuousRod.designWord>连杆</DMSE_Light_Warhead_ContinuousRod.designWord>
   <DMSE_Warhead_HE.designWord>高爆</DMSE_Warhead_HE.designWord>
@@ -13,7 +12,6 @@
   <DMSE_AdvLight_Warhead_BlastFrag.designWord>破片</DMSE_AdvLight_Warhead_BlastFrag.designWord>
   <DMSE_AdvLight_Warhead_Thermobaric.designWord>温压</DMSE_AdvLight_Warhead_Thermobaric.designWord>
   <DMSE_AdvLight_Warhead_Kinetic.designWord>动能刃</DMSE_AdvLight_Warhead_Kinetic.designWord>
-  <DMSE_Light_Guidance_IR.designWord>红外</DMSE_Light_Guidance_IR.designWord>
   <DMSE_Light_Guidance_AntiRadiation.designWord>反辐射</DMSE_Light_Guidance_AntiRadiation.designWord>
   <DMSE_Light_Guidance_SemiActive.designWord>半主动</DMSE_Light_Guidance_SemiActive.designWord>
   <DMSE_Guidance_ActiveRadar.designWord>主动雷达</DMSE_Guidance_ActiveRadar.designWord>
@@ -41,7 +39,6 @@
   <DMSE_AdvLight_Payload_HE.designWord>加强爆破</DMSE_AdvLight_Payload_HE.designWord>
   <DMSE_AdvLight_Payload_FragSleeve.designWord>破片套</DMSE_AdvLight_Payload_FragSleeve.designWord>
   <DMSE_AdvLight_Payload_Chaff.designWord>干扰</DMSE_AdvLight_Payload_Chaff.designWord>
-  <DMSE_Payload_Loiter.designWord>盘旋</DMSE_Payload_Loiter.designWord>
   <DMSE_Ballistic_Warhead_Thermonuclear.designWord>热核</DMSE_Ballistic_Warhead_Thermonuclear.designWord>
   <DMSE_Ballistic_Warhead_Airburst.designWord>空爆</DMSE_Ballistic_Warhead_Airburst.designWord>
   <DMSE_Ballistic_Warhead_ClusterBomblet.designWord>子母</DMSE_Ballistic_Warhead_ClusterBomblet.designWord>

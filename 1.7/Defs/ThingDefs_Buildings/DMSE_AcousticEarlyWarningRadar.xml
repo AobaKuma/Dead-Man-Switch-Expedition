@@ -35,12 +35,11 @@
       <Flammability>0</Flammability>
     </statBases>
     <size>(5,3)</size>
-    <costStuffCount>750</costStuffCount>
+    <costStuffCount>1250</costStuffCount>
     <stuffCategories>
       <li>Stony</li>
     </stuffCategories>
     <costList>
-      <BlocksGranite>500</BlocksGranite>
       <Steel>40</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>

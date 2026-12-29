@@ -32,7 +32,7 @@ ANCHOR_LENGTH, ANCHOR_CELLS, POWER, MIN_CELLS = 9.7, 3.9, 0.75, 1.2
 # Reference lengths: the real model where there is one; AGM-65 and YJ are known without booster, so the boosted
 # length follows from the art (full sprite length / no-booster sprite length): AGM-65 2.49 x 482/347, YJ 6.3 x 494/281.
 MODELS = {
-    "Stinger":           (1.52, "Things/Weapons/DMSE_Projectile_Stinger", ["DMSE_Incoming_Stinger", "DMSE_Missile_Stinger"], []),
+    # The Stinger (1.52 m) and the light loitering munition are in FFF (FFF_Stinger.xml, FFF_LightLoiter.xml), drawn at 1.33.
     "AdvancedLight":     (1.63, "Things/Missile/Hellfire/skyFaller_incoming", ["DMSE_Incoming_AdvancedLightMissile", "DMSE_Missile_AdvancedLight"], ["Things/Missile/Hellfire/ammo"]),
     "Maverick":          (2.49 * 482 / 347, "Things/Missile/AGM65/skyFaller", ["DMSE_Incoming_Maverick", "DMSE_Missile_Maverick"], ["Things/Missile/AGM65/skyFaller_incoming", "Things/Missile/AGM65/ammo"]),
     "Light":             (2.56, "Things/Missile/Grison/skyFaller", ["DMSE_SkyFaller_LightMissile", "DMSE_Incoming_LightMissile", "DMSE_SkyFaller_Interceptor", "DMSE_Missile_Grison", "DMSE_InterceptorMissile"], ["Things/Missile/Grison/ammo"]),
@@ -55,12 +55,18 @@ OUTLINE_REFERENCE = "LegacyLoiter"  # V1
 SIZE_OVERRIDES = {"Volna": 3.25}
 
 
-def load(tex):
-    for suffix in (".png", "_north.png"):
-        p = os.path.join(TEX, tex + suffix)
-        if os.path.exists(p):
-            return np.asarray(Image.open(p).convert("RGBA"), np.float32) / 255.0
+def texture_path(tex):
+    """The picture file, in this mod or in FFF (which holds the Stinger)."""
+    for folder in (TEX, os.path.join(ROOT, "..", "_Fortified-Framework", "1.7", "Missiles", "Textures")):
+        for suffix in (".png", "_north.png"):
+            p = os.path.join(folder, tex + suffix)
+            if os.path.exists(p):
+                return p
     raise FileNotFoundError(tex)
+
+
+def load(tex):
+    return np.asarray(Image.open(texture_path(tex)).convert("RGBA"), np.float32) / 255.0
 
 
 def length_fraction(tex):

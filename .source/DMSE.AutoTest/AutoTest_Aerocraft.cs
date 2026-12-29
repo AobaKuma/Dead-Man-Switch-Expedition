@@ -300,7 +300,7 @@ namespace DMSE_AutoTest
             Section("UAV: hardpoints and world strike");
             if (uavMap == null) { Check(false, "UAV base exists"); return; }
             ThingDef maverickDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Maverick");
-            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Stinger");
+            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("FFF_Missile_Stinger");
             ThingDef oniksDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Oniks");
             AerocraftExtension ext = AerocraftExtension.Of(UavDef);
             Check(MissileSizeClassDefOf.Light.allowsAirLaunch && !MissileSizeClassDefOf.Ballistic.allowsAirLaunch && !MissileSizeClassDefOf.Medium.allowsAirLaunch,
@@ -469,7 +469,7 @@ namespace DMSE_AutoTest
         {
             Section("UAV: air-to-air");
             if (uavMap == null) { Check(false, "UAV base exists"); return; }
-            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Stinger");
+            ThingDef stingerDef = DefDatabase<ThingDef>.GetNamedSilentFail("FFF_Missile_Stinger");
             ThingDef sparrowDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Sparrow");
             ThingDef maverickDef = DefDatabase<ThingDef>.GetNamedSilentFail("DMSE_Missile_Maverick");
             if (stingerDef == null || sparrowDef == null || maverickDef == null) { Check(false, "Stinger, Sparrow and Maverick defs exist"); return; }

@@ -1,6 +1,6 @@
 # DMSE 遠程作戰系統 — 流程與實作總覽
 
-版本：1.5｜日期：2026-12-19｜狀態：第一版定稿後更新
+版本：1.6｜日期：2026-12-28｜狀態：第一版定稿後更新
 
 實作狀態：總覽（三套系統皆已實作；各子系統進度見連結文件）。2026-11-26 起三套系統的程式都在 FFF（`_Fortified-Framework/_Sources/Fortified/Aerospace/`，namespace `Fortified`），框架 Def 在 FFF `1.7/Missiles/Defs/`；DMSE 只留內容 Def（彈體、部件、建築、研究、站點、準則）。本文的型別已改用 FFF 新名，舊名對照見 FFF `FFF_MissileRenames.xml`。
 
@@ -172,7 +172,7 @@ CompAirDefenseDevice
 世界航跡基底 `WorldObject_Missile`（玩家 `WorldObject_OutgoingMissile`、敵方 `WorldObject_IncomingMissile`）：運動見世界層文件；`targetParent`、終端更新、落空；抵達時 `ResolveArrivalMap`。
 
 - **玩家**：選靶（`CanTargetTile`、`CanEngage`：射程、跨圖層需導引能力；游標顯示距離與「將會落空」）→ `TryLaunchRound` → 發射 Projectile 升空轉向飛出邊緣 → 世界航跡 → `OnArrived`（`AllowGenerateTargetMap = true`；非敵對陣營轉敵對；`GameComponent_StrikeMapTimers` 保圖 2 天）→ 導引決定落點（TV 暫停讓玩家選；其餘自動）→ `SpawnIncoming`（進入方位 = 最後一段）→ 敵方 BVR。
-- **敵方**：`IncomingMissileUtility.Launch`（可帶 `maxRange`：NPC 站點傳自己的射程，`WorldObject_Missile.LimitRange` 讓終端更新也不追出站點射程；2026-12-07，FFF 未發布）→ `OnArrived`（`AllowGenerateTargetMap = false`）→ `PickCell`（TV 退化慣性）→ 落地彈 → BVR；落點為玩家家園時發威脅信件。
+- **敵方**：`IncomingMissileUtility.Launch`（可帶 `maxRange`：NPC 站點傳自己的射程，`WorldObject_Missile.LimitRange` 讓終端更新也不追出站點射程；2026-12-07，已隨 FFF `release-20261210` 發布）→ `OnArrived`（`AllowGenerateTargetMap = false`）→ `PickCell`（TV 退化慣性）→ 落地彈 → BVR；落點為玩家家園時發威脅信件。
 - **NPC 陣地**：見 [NPC 導彈站點](敵對NPC導彈發射站點_生成與彈藥選型計畫書.md) §3；地圖層以 `CompMissileLauncher_WorldTargeting` 辨識發射器，全滅時陣地摧毀。
 - **落點結算** `MissileImpactUtility.Detonate`：散布偏移 → 主爆炸 → `warheadEffect.Apply` → `payloadEffect.Apply` → 閃光。無 config 時 5 格 Bomb 後備。歸因於發射建築（`MissileImpactUtility.Instigator`）。高角護盾見 Projectile 文件。
 
@@ -361,7 +361,7 @@ Hook 時機：
 | Volna（第一款中型攔截彈，裝旋轉發射架） | `DMSE_MissileBody_Volna` | 1–8 |
 | 萊茵女兒 | `DMSE_MissileBody_LegacyInterceptor` | 0.5–6 |
 | Grison；工業級 NPC 據點與野戰發射站 | `DMSE_MissileBody_Light` | 0–5 |
-| Stinger（裝在發射架上） | `DMSE_MissileBody_Stinger` | 0–3 |
+| Stinger（裝在發射架上） | `FFF_MissileBody_Stinger` | 0–3 |
 
 - **選節點**：搆不到會合點的節點不佔接戰權，由射程合適的節點接手（`WithinReach`）。
 - **鎖定**：以「現在鎖定、鎖完發射」的會合點判斷，目標一進入範圍就能發射。
@@ -427,3 +427,4 @@ Props：`departureProjectileDef`、`worldObjectDef`（必填）、`projectileDef
 | 1.2 | 2026-11-22 | A-5 加末端重鎖、A-7 加末端落點標記、B-6 加 `CanRetargetInTerminal`（[末端落點顯示與導引頭重新鎖定](末端落點顯示與導引頭重新鎖定_實作計畫.md)）。 |
 | 1.3 | 2026-12-07 | 程式與框架 Def 搬進 FFF：型別、Def、翻譯鍵、檔案地圖改用 FFF；B-1 部件類別與尺寸改 Def、`sharedTextFrom`、分段爆炸／核彈／實體子母彈效果；B-4 垂直發射朝北與站點射程上限；B-7 行為框架與 MIRV 現況；B-8 否決、`DecoyIdentified`、`IMapAirEffector`、`IAirSensor`、封鎖併入一般接戰；C CE 火砲；E 移除已刪的測試。 |
 | 1.5 | 2026-12-19 | B-10 接戰距離與分層防空；B-8 `MayBeEngagedBy`。 |
+| 1.6 | 2026-12-28 | 更新射程上限的發布狀態。 |

@@ -47,7 +47,7 @@
     <category>Warhead</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Light</li>
-      <li>DMSE_MissileBody_Stinger</li>
+      <li>FFF_MissileBody_Stinger</li>
       <li>DMSE_MissileBody_Maverick</li>
       <li>DMSE_MissileBody_Sparrow</li>
       <li>DMSE_MissileBody_AdvancedLight</li>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 刺針飛彈、發射具與兩個輕型部件在 FFF（2026-12 移入，與 ROCA 共用：1.7/Missiles/Defs/Missile/FFF_Stinger.xml）。
+       這裡是 DMSE 的部分：製作條件、買賣、裝配介面、耐久衰減，以及發射具的輕型巡飛彈射擊模式。
+       .source/Tools/check_missile_content.py 會套用本檔再檢查；只用 Add／Replace／Remove。 -->
+
+  <!-- 製作 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <li>DMS_TableMachinePrinter</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>DMSE_FireControlNetwork</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/costList</xpath>
+    <value>
+      <costList>
+        <Chemfuel>30</Chemfuel>
+        <Tungsteel>7</Tungsteel>
+        <ComponentStamped>2</ComponentStamped>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/statBases/WorkToMake</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/statBases</xpath>
+    <value>
+      <MarketValue>800</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/statBases/DeteriorationRate</xpath>
+    <value>
+      <DeteriorationRate>10</DeteriorationRate>
+    </value>
+  </Operation>
+
+  <!-- 買賣 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/tradeability</xpath>
+    <value>
+      <tradeability>All</tradeability>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/generateCommonality</xpath>
+    <value>
+      <generateCommonality>1</generateCommonality>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/tradeability</xpath>
+    <value>
+      <tradeability>Sellable</tradeability>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]</xpath>
+    <value>
+      <tradeTags>
+        <li>ExoticMisc</li>
+      </tradeTags>
+      <healthAffectsPrice>false</healthAffectsPrice>
+    </value>
+  </Operation>
+
+  <!-- 裝配介面與耐久衰減（取代固定構型） -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/modExtensions/li[@Class="Fortified.MissileItemExtension"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]</xpath>
+    <value>
+      <tickerType>Rare</tickerType>
+      <comps>
+        <li Class="Fortified.CompProperties_Renameable" />
+        <li Class="Fortified.CompProperties_MissileConfig">
+          <defaultBody>FFF_MissileBody_Stinger</defaultBody>
+        </li>
+        <li Class="Fortified.CompProperties_DurabilityDecay">
+          <hitPointsPerDay>5</hitPointsPerDay>
+          <destroyWhenDepleted>true</destroyWhenDepleted>
+          <shelterBuildings>
+            <li>DMSE_MissileAssemblyBench</li>
+            <li>DMSE_MissileRack</li>
+            <li>DMSE_Building_LightMissileLauncher</li>
+            <li>DMSE_Building_LightMissileVLS</li>
+            <li>DMSE_Building_NLOSLauncher</li>
+            <li>DMSE_Building_RotaryLauncher</li>
+            <li>DMSE_Building_RotaryMissileLauncher</li>
+            <li>DMSE_Building_FieldAirDefense</li>
+          </shelterBuildings>
+        </li>
+      </comps>
+      <inspectorTabs>
+        <li>Fortified.ITab_MissileAssembly</li>
+      </inspectorTabs>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/descriptionHyperlinks</xpath>
+    <value>
+      <ThingDef>DMSE_Building_RotaryMissileLauncher</ThingDef>
+      <ThingDef>DMSE_Building_FieldAirDefense</ThingDef>
+      <ThingDef>DMSE_Building_LightMissileLauncher</ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="FFF_MissileBody_Stinger"]</xpath>
+    <value>
+      <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
+      <namer>DMSE_Namer_Stinger</namer>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Light_Warhead_HE" or defName="FFF_Light_Guidance_IR"]/compatibleBodies</xpath>
+    <value>
+      <li>DMSE_MissileBody_Light</li>
+      <li>DMSE_MissileBody_Maverick</li>
+      <li>DMSE_MissileBody_Sparrow</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Launch_Stinger"]/comps/li[@Class="Fortified.CompProperties_EffecterColdLaunch"]/ignitionSound</xpath>
+    <value>
+      <ignitionSound>DMSE_Missile_Flight</ignitionSound>
+    </value>
+  </Operation>
+
+  <!-- 發射具也能手動裝填輕型巡飛彈（右鍵選單；原版自動裝填只找刺針），只能對地。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/descriptionHyperlinks</xpath>
+    <value>
+      <ThingDef>FFF_Missile_LightLoiter</ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/comps/li[@Class="Fortified.CompProperties_ManPortableSAM"]</xpath>
+    <value>
+      <extraAmmoDefs>
+        <li>FFF_Missile_LightLoiter</li>
+      </extraAmmoDefs>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/verbs</xpath>
+    <value>
+      <!-- 輕型巡飛彈（docs/輕型巡飛彈_單兵發射與再入.md）：Fortified.Verb_LaunchManPortableLoiter 不直射投射物，
+           改從射手位置垂直升空（FFF_Launch_LightLoiter），reentryDelayTicks 後在指定點附近以 FFF_Incoming_LightLoiter 落回本圖；
+           影像尋標頭只在 seekRadius 格內找目標，找到就進入 BVR 末端俯衝，找不到就盤旋，盤旋用完落在指定點。
+           射手在厚岩頂下不能發射。defaultProjectile 只給原版射程顯示與後備射擊用。 -->
+      <li Class="Fortified.VerbProperties_ManPortableMissile">
+        <ammoDef>FFF_Missile_LightLoiter</ammoDef>
+        <seekRadius>12</seekRadius>
+        <reentryDelayTicks>90</reentryDelayTicks>
+        <label>launch loitering munition</label>
+        <commandIcon>Things/Weapon/FFF_LightLoiter/Folded</commandIcon>
+        <verbClass>Fortified.Verb_LaunchManPortableLoiter</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>FFF_Projectile_LightLoiter</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <accuracyTouch>0.9</accuracyTouch>
+        <accuracyShort>0.95</accuracyShort>
+        <accuracyMedium>0.95</accuracyMedium>
+        <accuracyLong>0.95</accuracyLong>
+        <!-- 爆炸投射物：原版要求設 forcedMissRadius；有導引所以很小。 -->
+        <forcedMissRadius>1</forcedMissRadius>
+        <minRange>6.9</minRange>
+        <range>55.9</range>
+        <requireLineOfSight>false</requireLineOfSight>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -165,9 +165,9 @@ It can only stand on a runway head or a hangar pad.</description>
           <li>
             <label>escort relay</label>
             <slots>
-              <li><slot>0</slot><missile>DMSE_Missile_Stinger</missile></li>
+              <li><slot>0</slot><missile>FFF_Missile_Stinger</missile></li>
               <li><slot>1</slot><kind>Pod</kind><pod>DMSE_Pod_Relay</pod></li>
-              <li><slot>3</slot><missile>DMSE_Missile_Stinger</missile></li>
+              <li><slot>3</slot><missile>FFF_Missile_Stinger</missile></li>
             </slots>
           </li>
         </loadouts>

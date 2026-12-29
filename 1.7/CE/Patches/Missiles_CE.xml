@@ -34,19 +34,6 @@
 
 			<!-- ==================== 彈體（主爆炸的實際戰鬥部）==================== -->
 
-			<!-- FIM-92 Stinger：3 kg 環形爆破破片戰鬥部，炸藥約 1 kg。穿甲 48×√1=48→下限 62；彈片 20×√2≈28 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Stinger"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<armorPenetration>62</armorPenetration>
-						<fragments>
-							<Fragment_Large>7</Fragment_Large>
-							<Fragment_Small>21</Fragment_Small>
-						</fragments>
-					</li>
-				</value>
-			</li>
 			<!-- AIM-7F/M Sparrow：40 kg 環形爆破破片戰鬥部，炸藥約 15 kg TNT 當量。穿甲 48×√15=186；彈片 20×√25≈100 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Sparrow"]</xpath>
@@ -147,19 +134,6 @@
 						<fragments>
 							<Fragment_Large>30</Fragment_Large>
 							<Fragment_Small>60</Fragment_Small>
-						</fragments>
-					</li>
-				</value>
-			</li>
-			<!-- 肩射輕型巡飛彈（Switchblade 300／Hero-30 級）：約 0.5 kg 戰鬥部。穿甲 48×√0.3=26→下限 62；彈片 20×√0.2≈9 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Sabre"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<armorPenetration>62</armorPenetration>
-						<fragments>
-							<Fragment_Large>2</Fragment_Large>
-							<Fragment_Small>7</Fragment_Small>
 						</fragments>
 					</li>
 				</value>
@@ -371,13 +345,6 @@
 			<!-- 子母酬載的雙用途子炸彈：已有原版 armorPenetrationBase，換成 CE 刻度。 -->
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[defName="DMSE_Bullet_ClusterBomblet"]/projectile/armorPenetrationBase</xpath>
-				<value>
-					<armorPenetrationBase>62</armorPenetrationBase>
-				</value>
-			</li>
-			<!-- 分開寫：上面這筆的 def 會被 Fortification - Ballistic 單獨載入時的複本（sync_early_standalone.py）帶走。 -->
-			<li Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="DMSE_Projectile_Stinger" or defName="DMSE_Projectile_Sabre"]/projectile</xpath>
 				<value>
 					<armorPenetrationBase>62</armorPenetrationBase>
 				</value>

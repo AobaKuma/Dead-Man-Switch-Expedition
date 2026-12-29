@@ -16,7 +16,7 @@
          DMSE_MissileBody_AdvancedCruise     ← 戰斧（BGM-109）   ← 輕型（小型）導彈
 
        三代裝備體系（docs/三代裝備體系_實作計畫.md §4）新增的彈體也放在本檔：
-         DMSE_MissileBody_Stinger   ← 刺針（FIM-92）    ← 輕型攔截彈／單兵發射具彈藥
+         FFF_MissileBody_Stinger    ← 刺針（FIM-92）    ← 在 FFF（FFF_Stinger.xml），與 ROCA 共用
          DMSE_MissileBody_Maverick  ← 小牛（AGM-65）    ← 輕型對地彈
          DMSE_MissileBody_Sparrow   ← 麻雀（AIM-7）     ← 輕型半主動攔截彈
          DMSE_MissileBody_Volna     ← 波浪（M-1，海軍型 S-125） ← 中型無線電指令攔截彈（第一款中型攔截彈）
@@ -175,49 +175,6 @@
 
 
   <!-- ══════════════════════════════════════════════════════════════
-       七、輕型防空導彈（刺針）— 輕型階，兩槽，攔截彈與單兵發射具彈藥
-       ══════════════════════════════════════════════════════════════ -->
-  <Fortified.MissileBodyDef>
-    <defName>DMSE_MissileBody_Stinger</defName>
-    <label>light surface-to-air missile body</label>
-    <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
-    <designWord>SAM</designWord>
-    <namer>DMSE_Namer_Stinger</namer>
-    <description>A slim, man-portable heat-seeking anti-air missile. It has a short range and a small warhead, and is a less accurate interceptor than a full-size missile, but it fits in almost any launcher.\n\nHas slots for a warhead and guidance.</description>
-    <sizeClass>Light</sizeClass>
-    <launchMode>Both</launchMode>
-    <customizeLocation>Item</customizeLocation>
-    <payloadCapacity>3</payloadCapacity>
-    <baseExplosionRadius>3</baseExplosionRadius>
-    <baseDamageDef>Bomb</baseDamageDef>
-    <baseDamageAmount>60</baseDamageAmount>
-    <baseScatter>2</baseScatter>
-    <baseWorldSpeedFactor>0.85</baseWorldSpeedFactor>
-    <!-- 射程：70 * 3 * 0.0952 ≈ 20 格（以洲際彈道導彈＝民兵三型 500 格為錨點分級） -->
-    <baseRange>0</baseRange>
-    <terminalUpdates>1</terminalUpdates>
-    <baseFuel>70</baseFuel>
-    <baseSpecificImpulse>3</baseSpecificImpulse>
-    <rangePerFuelImpulse>0.0952</rangePerFuelImpulse>
-    <assembleWorkAmount>600</assembleWorkAmount>
-    <!-- 小彈頭、紅外導引頭對高速目標吃力：攔截命中率 ×0.85 -->
-    <interceptHitFactor>0.85</interceptHitFactor>
-    <!-- 接戰距離（陣地防空）：最內層，3 格以內；單兵發射不受此限 -->
-    <maxEngageTiles>3</maxEngageTiles>
-    <incomingSkyfaller>DMSE_Incoming_Stinger</incomingSkyfaller>
-    <launchProjectile>DMSE_Launch_Stinger</launchProjectile>
-    <slots>
-      <li>Warhead</li>
-      <li>Guidance</li>
-    </slots>
-    <defaultParts>
-      <li>DMSE_Light_Warhead_HE</li>
-      <li>DMSE_Light_Guidance_IR</li>
-    </defaultParts>
-  </Fortified.MissileBodyDef>
-
-
-  <!-- ══════════════════════════════════════════════════════════════
        八、對地攻擊導彈（小牛）— 輕型階，三槽
        ══════════════════════════════════════════════════════════════ -->
   <Fortified.MissileBodyDef>
@@ -251,7 +208,7 @@
       <li>Payload</li>
     </slots>
     <defaultParts>
-      <li>DMSE_Light_Warhead_HE</li>
+      <li>FFF_Light_Warhead_HE</li>
       <!-- 物品描述為「電視與紅外線尋標器」：用光電影像尋標，而非單純熱源尋標。 -->
       <li>DMSE_AdvLight_Guidance_Imaging</li>
       <li>DMSE_Light_Payload_None</li>
@@ -612,32 +569,6 @@
         <stealthLevel>2</stealthLevel>
         <speed>28</speed>
         <altitude>50</altitude>
-      </li>
-    </modExtensions>
-  </ThingDef>
-
-  <!-- 刺針：小、中低空、無隱身（貼圖暫借單兵發射具的投射物圖） -->
-  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
-    <defName>DMSE_Incoming_Stinger</defName>
-    <label>light surface-to-air missile (incoming)</label>
-    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
-    <graphicData>
-      <texPath>Things/Weapons/DMSE_Projectile_Stinger</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.33</drawSize>
-    </graphicData>
-    <size>(1,1)</size>
-    <modExtensions>
-      <li Class="Fortified.MissileFlightExtension">
-        <shadowSize>(1.5, 1.5)</shadowSize>
-        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
-        <speed>1</speed>
-      </li>
-      <li Class="Fortified.AirTargetExtension">
-        <distanceLevel>1</distanceLevel>
-        <stealthLevel>0</stealthLevel>
-        <speed>26</speed>
-        <altitude>300</altitude>
       </li>
     </modExtensions>
   </ThingDef>

@@ -35,7 +35,7 @@
   <DMSE_StrategicSystems.description>解鎖戰略發射井、垂直發射系統、先進巡航導彈及其地形比對與雙向資料鏈導引，並解鎖子彈藥與反碉堡載荷、高超音速反艦武器、主動防空攔截彈及熱核彈頭。</DMSE_StrategicSystems.description>
 
   <DMSE_RadarNetwork.label>長程預警雷達</DMSE_RadarNetwork.label>
-  <DMSE_RadarNetwork.description>解鎖主動搜索雷達、主動雷達與毫米波導引頭、雷達誘餌載荷。這種雷達工作的電磁波頻段能夠傳遞得非常遠，雖然其回波無法用於鎖定目標，但足以在遠距離揭示飛行物體的接近並拉響防空警報。完成研究後，殖民地也能透過被動回波探明本星球上其他陣營據點的預警雷達範圍。</DMSE_RadarNetwork.description>
+  <DMSE_RadarNetwork.description>解鎖主動搜索雷達、主動雷達與毫米波導引頭、雷達誘餌載荷。這種雷達工作的電磁波頻段能夠傳遞得非常遠，雖然其回波無法用於鎖定目標，但足以在遠距離揭示飛行物體的接近並拉響防空警報。完成研究後，殖民地也能透過被動回波探明本星球上其他陣營據點的預警雷達範圍；與此同時，敵方據點會開始偵測並攔截你的導彈。</DMSE_RadarNetwork.description>
 
   <DMSE_FireControlNetwork.label>火控與攔截導引</DMSE_FireControlNetwork.label>
   <DMSE_FireControlNetwork.description>解鎖具備多目標鎖定能力的半自動火控雷達、多通道防空發射器、更先進的防空攔截彈、雷射標定器與尋標器，以及能破壞敵方火控鎖定的導彈箔條載荷。搜索雷達負責發現與追蹤；火控雷達負責鎖定並支援需要外部導引的攔截彈。</DMSE_FireControlNetwork.description>

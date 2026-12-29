@@ -103,6 +103,7 @@
       <effectWorking>Smith</effectWorking>
       <soundWorking>Recipe_Smith</soundWorking>
       <recipeUsers Inherit="False">
+        <li>TableMachining</li>
         <li>DMS_TableMachinePrinter</li>
       </recipeUsers>
       <researchPrerequisite>DMSE_LoiteringMunitions</researchPrerequisite>

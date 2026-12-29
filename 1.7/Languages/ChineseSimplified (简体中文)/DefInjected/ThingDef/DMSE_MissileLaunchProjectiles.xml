@@ -4,12 +4,10 @@
   <DMSE_Launch_Light.label>轻型导弹（升空）</DMSE_Launch_Light.label>
   <DMSE_Launch_Loiter.label>巡飞弹（升空）</DMSE_Launch_Loiter.label>
   <DMSE_Launch_Shahed.label>远程巡飞弹（升空）</DMSE_Launch_Shahed.label>
-  <DMSE_Launch_Sabre.label>轻型巡飞弹（升空）</DMSE_Launch_Sabre.label>
   <DMSE_Launch_LegacyInterceptor.label>老式拦截巡飞弹（升空）</DMSE_Launch_LegacyInterceptor.label>
   <DMSE_Launch_AdvancedLight.label>先进通用导弹（升空）</DMSE_Launch_AdvancedLight.label>
   <DMSE_Launch_AdvancedBallistic.label>先进弹道导弹（升空）</DMSE_Launch_AdvancedBallistic.label>
   <DMSE_Launch_AdvancedCruise.label>先进巡航导弹（升空）</DMSE_Launch_AdvancedCruise.label>
-  <DMSE_Launch_Stinger.label>轻型防空导弹（升空）</DMSE_Launch_Stinger.label>
   <DMSE_Launch_Maverick.label>对地攻击导弹（升空）</DMSE_Launch_Maverick.label>
   <DMSE_Launch_Sparrow.label>先进防空导弹（升空）</DMSE_Launch_Sparrow.label>
   <DMSE_Launch_Volna.label>中型防空导弹（升空）</DMSE_Launch_Volna.label>

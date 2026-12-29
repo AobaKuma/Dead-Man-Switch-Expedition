@@ -39,7 +39,7 @@
     </slots>
     <!-- 建造時自帶：材料已含在物品 costList 內。 -->
     <defaultParts>
-      <li>DMSE_Light_Warhead_HE</li>
+      <li>FFF_Light_Warhead_HE</li>
       <li>DMSE_Light_Guidance_Inertial</li>
       <li>DMSE_Light_Payload_None</li>
     </defaultParts>
@@ -49,23 +49,7 @@
        使用新式 Class 欄位，與舊式 explosionRadiusOffset 並存（各自獨立）。 -->
 
   <!-- == Warhead == -->
-
-  <!-- 標準高爆：純炸藥，無特殊效果。 -->
-  <Fortified.MissilePartDef>
-    <defName>DMSE_Light_Warhead_HE</defName>
-    <label>light HE warhead</label>
-    <designWord>HE</designWord>
-    <description>A compact high-explosive warhead sized for light missiles.</description>
-    <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
-    <explosionRadiusOffset>1</explosionRadiusOffset>
-    <damageAmountOffset>30</damageAmountOffset>
-    <damageDefOverride>Bomb</damageDefOverride>
-    <costList>
-      <Steel>20</Steel>
-      <Chemfuel>15</Chemfuel>
-    </costList>
-  </Fortified.MissilePartDef>
+  <!-- 輕型高爆彈頭與紅外尋標頭在 FFF（FFF_Light_Warhead_HE、FFF_Light_Guidance_IR），與刺針共用；相容彈體見 1.7/Patches/Patch_FFF_Stinger.xml。 -->
 
   <!-- 燒夷戰鬥部：N 半徑點燃。 -->
   <Fortified.MissilePartDef>
@@ -74,7 +58,7 @@
     <designWord>Incendiary</designWord>
     <description>Scatters burning thermite on impact, setting fire to everything in its radius.</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>FFF_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
     <warheadEffect Class="Fortified.WarheadEffect_Incendiary" />
     <costList>
       <Steel>15</Steel>
@@ -95,7 +79,7 @@
     <designWord>Rod</designWord>
     <description>A ring structure that flings out fragments when it detonates, using them to improve the hit chance of interceptors.</description>
     <category>Warhead</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li><li>DMSE_MissileBody_Volna</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>FFF_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li><li>DMSE_MissileBody_Volna</li></compatibleBodies>
     <warheadEffect Class="Fortified.WarheadEffect_ContinuousRod" />
     <costList>
       <Steel>30</Steel>
@@ -111,32 +95,9 @@
     <sharedTextFrom>DMSE_Guidance_Inertial</sharedTextFrom>
     <omitFromDesignName>true</omitFromDesignName>
     <category>Guidance</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>FFF_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
     <guidanceType Class="Fortified.GuidanceType_Inertial" />
     <scatterOffset>0</scatterOffset>
-  </Fortified.MissilePartDef>
-
-  <!-- 紅外制導：優先攻擊熱源；散布降低。 -->
-  <Fortified.MissilePartDef>
-    <defName>DMSE_Light_Guidance_IR</defName>
-    <label>heat-signature seeker</label>
-    <designWord>IR</designWord>
-    <description>A passive infrared seeker that homes on heat. It targets the hottest indoor room if it is at least 15°C warmer than outside, and falls on inertial guidance if there is no valid target.</description>
-    <category>Guidance</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
-    <guidanceType Class="Fortified.GuidanceType_HeatSource">
-      <minRoomTempAboveOutdoor>15</minRoomTempAboveOutdoor>
-    </guidanceType>
-    <!-- 空對空（攔截彈從無人機發射時）：紅外尋標可以往下看到貼地飛行的巡航導彈，往上爬升有限。 -->
-    <airToAirEnvelope>
-      <climbAbove>3000</climbAbove>
-      <lookDown>3000</lookDown>
-      <minAltitude>30</minAltitude>
-    </airToAirEnvelope>
-    <scatterOffset>-1.5</scatterOffset>
-    <costList>
-      <ComponentIndustrial>2</ComponentIndustrial>
-    </costList>
   </Fortified.MissilePartDef>
 
   <!-- 反輻射制導：優先打雷達建築。 -->
@@ -146,7 +107,7 @@
     <designWord>ARM</designWord>
     <description>A seeker that homes on radar emissions. It targets the most powerful enemy radar that is switched on, and falls on inertial guidance if there is no valid target.</description>
     <category>Guidance</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>FFF_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
     <guidanceType Class="Fortified.GuidanceType_AntiRadiation" />
     <scatterOffset>-1</scatterOffset>
     <costList>
@@ -158,7 +119,7 @@
     <defName>DMSE_Light_Guidance_Laser</defName>
     <sharedTextFrom>DMSE_Guidance_Laser</sharedTextFrom>
     <category>Guidance</category>
-    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>DMSE_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
+    <compatibleBodies><li>DMSE_MissileBody_Light</li><li>FFF_MissileBody_Stinger</li><li>DMSE_MissileBody_Maverick</li><li>DMSE_MissileBody_Sparrow</li></compatibleBodies>
     <guidanceType Class="Fortified.GuidanceType_Laser" />
     <scatterOffset>-1.5</scatterOffset>
     <researchPrerequisites>

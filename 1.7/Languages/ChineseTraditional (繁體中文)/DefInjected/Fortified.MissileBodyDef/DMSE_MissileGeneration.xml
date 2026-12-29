@@ -13,8 +13,6 @@
   <DMSE_MissileBody_AdvancedCruise.label>先進巡航導彈彈體</DMSE_MissileBody_AdvancedCruise.label>
   <DMSE_MissileBody_AdvancedCruise.description>一種先進的匿蹤巡航導彈。能夠透過對地探測器來沿著地形低空飛行，精度優秀且能夠避開雷達的搜索。\n\n可裝配彈頭、導引、推進與酬載。</DMSE_MissileBody_AdvancedCruise.description>
 
-  <DMSE_MissileBody_Stinger.label>輕型防空導彈彈體</DMSE_MissileBody_Stinger.label>
-  <DMSE_MissileBody_Stinger.description>一種纖細的攜行式紅外線防空導彈。射程短、彈頭小，攔截精度也不如大型防空導彈，但幾乎任何發射器都裝得下。\n\n可裝配彈頭與導引。</DMSE_MissileBody_Stinger.description>
   <DMSE_MissileBody_Maverick.label>對地攻擊導彈彈體</DMSE_MissileBody_Maverick.label>
   <DMSE_MissileBody_Maverick.description>一種輕型對地攻擊導彈彈體，用來把重型彈頭準確送到單一目標上。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_Maverick.description>
   <DMSE_MissileBody_Sparrow.label>先進防空導彈彈體</DMSE_MissileBody_Sparrow.label>

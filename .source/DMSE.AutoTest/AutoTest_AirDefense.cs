@@ -10,6 +10,8 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 
 namespace DMSE_AutoTest
 {
@@ -44,11 +46,25 @@ namespace DMSE_AutoTest
                 case 10: TerminalWindowChecks(); break;
                 case 11: EngagementRangeChecks(); break;
                 case 12: ManualAimChecks(); break;
-                case 13: AirDefenseReport(); break;
-                case 14: UiShot("bvr_benchmark_result"); break;
-                case 15: BenchmarkWindow.SetTab(true); waitFrames = 30; break;
-                case 16: UiShot("bvr_benchmark_tuning"); break;
+                case 13: ManualAimPodChecks(1); break;
+                case 14: ManualAimPodChecks(2); break;
+                case 15: AirDefenseReport(); break;
+                case 16: UiShot("bvr_benchmark_result"); break;
+                case 17: BenchmarkWindow.SetTab(true); waitFrames = 30; break;
+                case 18: UiShot("bvr_benchmark_tuning"); break;
                 default: Finish(); break;
+            }
+        }
+
+        /// <summary>只跑空投艙的人工瞄準檢查（-Only podaim），不跑耗時的量化矩陣。</summary>
+        private static void PodAimStep(int n)
+        {
+            switch (n)
+            {
+                case 0: AirDefenseSetup(); break;
+                case 1: ManualAimPodChecks(1); break;
+                case 2: ManualAimPodChecks(2); break;
+                default: AirCombatEvents.Raised -= OnAirCombat; Finish(); break;
             }
         }
 
@@ -72,6 +88,26 @@ namespace DMSE_AutoTest
             adEnemy = Find.FactionManager.RandomEnemyFaction(allowHidden: false, allowDefeated: false, allowNonHumanlike: false);
             Check(adEnemy != null, "Found an enemy faction", adEnemy?.Name);
             AirCombatEvents.Raised += OnAirCombat;
+            var harmony = new HarmonyLib.Harmony("dmse.autotest.airdefense");
+            // 說書人的突襲會拆掉、偷走陣地的雷達：測試期間不產生隨機事件。
+            var skip = new HarmonyLib.HarmonyMethod(typeof(AutoTest), nameof(SkipOriginal));
+            harmony.Patch(HarmonyLib.AccessTools.Method(typeof(Storyteller), nameof(Storyteller.StorytellerTick)), prefix: skip);
+            harmony.Patch(HarmonyLib.AccessTools.Method(typeof(IncidentQueue), nameof(IncidentQueue.IncidentQueueTick)), prefix: skip);
+            harmony.Patch(HarmonyLib.AccessTools.Method(typeof(Building), nameof(Building.DeSpawn)),
+                prefix: new HarmonyLib.HarmonyMethod(typeof(AutoTest), nameof(WatchBattery)));
+        }
+
+        private static bool SkipOriginal() => false;
+
+        /// <summary>陣地的建築在測試途中被移出地圖時，記下是誰移除的（隨機事件會讓後面的檢查全部失敗）。</summary>
+        private static void WatchBattery(Building __instance)
+        {
+            if (!adBattery.Contains(__instance)) { return; }
+            string stack = new System.Diagnostics.StackTrace(1, false).ToString();
+            if (stack.Contains("BuildBattery") || stack.Contains("AutoTest.Bg") || stack.Contains("CompactRadar")) { return; }
+            Pawn by = __instance.Map.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.CurJob != null && p.CurJob.AnyTargetIs(__instance));
+            string who = by == null ? "nobody" : by.KindLabel + " of " + (by.Faction?.Name ?? "no faction") + ", job " + by.CurJob.def.defName + " from " + by.CurJob.jobGiver?.GetType().Name + "/" + by.CurJob.workGiverDef?.defName + ", mental " + by.MentalStateDef?.defName + ", lord " + by.GetLord()?.LordJob?.GetType().Name;
+            Info("REMOVED " + __instance.def.defName + " at " + __instance.Position + " hp " + __instance.HitPoints + " by " + who + ": " + stack.Replace("\r", "").Replace("\n", " < "));
         }
 
         private static void OnAirCombat(AirCombatEvent e)
@@ -136,6 +172,7 @@ namespace DMSE_AutoTest
                 b.HitPoints = b.MaxHitPoints;
                 b.GetComp<CompBreakdownable>()?.Notify_Repaired();
                 if (b.GetComp<CompPowerTrader>() is CompPowerTrader power) { power.PowerOn = true; }
+                if (b.GetComp<CompBuiltInBattery>() is CompBuiltInBattery cell) { cell.Stored = cell.Props.capacity; }
                 if (b.GetComp<CompRefuelable>() is CompRefuelable fuel) { fuel.Refuel(Mathf.Max(0f, fuel.Props.fuelCapacity - fuel.Fuel)); }
                 if (b.GetComp<CompTerminalCIWS>() is CompTerminalCIWS ciws) { ciws.cooldownUntil = 0; }
                 if (b.GetComp<CompMissileLauncher_Interceptor>() is CompMissileLauncher_Interceptor launcher && defense.interceptor != null)
@@ -283,6 +320,14 @@ namespace DMSE_AutoTest
             uavMap.GetComponent<MapComponent_AirDefense>().Waves.Clear();
             Info(string.Join("+", load.Distinct()).Replace("DMSE_Missile_", "") + ": " + (shots.Count == 0 ? "no shots"
                 : string.Join(", ", shots.Select(s => (s.missile ?? "?").Replace("DMSE_Missile_", "") + " @ " + s.tiles.ToString("0.0")))));
+            if (shots.Count < load.Length)
+            {
+                // 偶發停擺時查原因：故障、斷電、沒人操作或地圖狀態（日焰等）。
+                Info("  devices: " + string.Join(", ", adBattery.Select(b => b.def.defName + " ready " + CompAirDefenseDevice.IsReady(b)
+                    + " broken " + (b.GetComp<CompBreakdownable>()?.BrokenDown == true) + " power " + (b.GetComp<CompPowerTrader>()?.PowerOn.ToString() ?? "-") + " switch " + (b.GetComp<CompFlickable>()?.SwitchIsOn.ToString() ?? "-") + " step " + (b.GetComp<CompPowerThrottle>()?.Step.ToString() ?? "-")
+                    + " stun " + (b.GetComp<CompStunnable>()?.StunHandler?.StunTicksLeft.ToString() ?? "-") + " spawned " + b.Spawned + " hp " + b.HitPoints + "/" + b.MaxHitPoints)));
+                Info("  conditions: " + string.Join(", ", uavMap.gameConditionManager.ActiveConditions.Select(c => c.def.defName)));
+            }
             return shots;
         }
 
@@ -381,6 +426,77 @@ namespace DMSE_AutoTest
             int left = held.Count;
             for (int i = 0; i < 6000 && held.Count <= left; i++) { Find.TickManager.DoSingleTick(); }
             Check(held.Count > left, "Once the threat is gone, the operator reloads", left + " -> " + held.Count);
+        }
+
+        /// <summary>
+        /// 多個空投艙同時被鎖定（地圖層）：人工瞄準的發射架要逐一瞄準、逐一發射，不能讓目標輪流重置瞄準計時；
+        /// 有兩座時各瞄各的。
+        /// </summary>
+        private static void ManualAimPodChecks(int launcherCount)
+        {
+            Section("Manually aimed launcher against several drop pods, launchers: " + launcherCount);
+            ThingDef def = DefDatabase<ThingDef>.GetNamed("DMSE_Building_RotaryMissileLauncher");
+            BuildBattery(new BVRBenchmarkDefense { buildings = new List<ThingDefCountClass>
+            {
+                new ThingDefCountClass(DefDatabase<ThingDef>.GetNamed("DMSE_SearchRadar"), 1),
+                new ThingDefCountClass(DefDatabase<ThingDef>.GetNamed("DMSE_FireControlRadar"), 1),
+                new ThingDefCountClass(def, launcherCount),
+            } });
+            List<Building> racks = adBattery.Where(b => b.def == def).ToList();
+            int aim = MissileLauncherExtension.AimTicksOf(racks[0]);
+            void Refill(Building rack)
+            {
+                ThingOwner held = ((IThingHolder)rack).GetDirectlyHeldThings();
+                held.ClearAndDestroyContents();
+                for (int i = 0; i < 4; i++) { held.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("DMSE_Missile_Grison")), false); }
+            }
+            racks.ForEach(Refill);
+
+            MapComponent_AirDefense manager = uavMap.GetComponent<MapComponent_AirDefense>();
+            manager.Waves.Clear();
+            for (int i = 0; i < 8; i++)
+            {
+                Pawn raider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(adEnemy.RandomPawnKind(), adEnemy, forceGenerateNewPawn: true));
+                ActiveTransporterInfo info = new ActiveTransporterInfo();
+                info.innerContainer.TryAdd(raider);
+                DropPodUtility.MakeDropPodAt(uavMap.Center + new IntVec3(-14 + i * 4, 0, 26), uavMap, info);
+            }
+            Check(manager.Waves.Sum(w => w.targets.Count) == 8, "The search radar picks up every drop pod", manager.Waves.Sum(w => w.targets.Count) + " targets");
+            // 固定攔截窗口，不受雷達預警與合併縮短影響。
+            int start = Find.TickManager.TicksGame;
+            foreach (AirDefenseWave wave in manager.Waves) { wave.tickToImpact = start + 2500; }
+
+            var shots = new List<(int tick, Thing rack, Thing pod)>();
+            int maxLocked = 0;
+            void OnShot(AirCombatEvent e)
+            {
+                if (e.Kind == AirCombatEventKind.InterceptorLaunched && e.Layer == AirCombatLayer.Map && e.Site == uavMap.Parent)
+                {
+                    shots.Add((Find.TickManager.TicksGame - start, e.Effector, e.TargetThing));
+                }
+            }
+            AirCombatEvents.Raised += OnShot;
+            for (int tick = 0; tick < 2000 && manager.Waves.Count > 0; tick++)
+            {
+                ManBattery();
+                Find.TickManager.DoSingleTick();
+                maxLocked = Mathf.Max(maxLocked, manager.Waves.Sum(w => w.targets.Count(t => t.lockUntil >= 0)));
+                // 射空就補滿：只看瞄準與分配，不看操作員補彈。
+                foreach (Building rack in racks) { if (((IThingHolder)rack).GetDirectlyHeldThings().Count == 0) { Refill(rack); } }
+            }
+            AirCombatEvents.Raised -= OnShot;
+            manager.Waves.Clear();
+
+            Info("Locked at once: " + maxLocked + "; shots at ticks " + string.Join(", ", shots.Select(s => s.tick + " (rack " + racks.IndexOf(s.rack as Building) + ")")));
+            Check(maxLocked >= 2, "Several drop pods are locked at the same time", maxLocked + " locked");
+            Check(shots.Count >= 3 * launcherCount, "The launcher keeps firing while several drop pods are locked", shots.Count + " salvos");
+            Check(shots.Select(s => s.pod).Distinct().Count() >= 2, "It moves on to another drop pod after a salvo");
+            foreach (Building rack in racks)
+            {
+                List<int> ticks = shots.Where(s => s.rack == rack).Select(s => s.tick).ToList();
+                Check(ticks.Count > 0, "Launcher " + racks.IndexOf(rack) + " takes part", ticks.Count + " salvos");
+                Check(ticks.Zip(ticks.Skip(1), (a, b) => b - a).All(gap => gap >= aim), "Every salvo of launcher " + racks.IndexOf(rack) + " waits for the aiming time", aim + " ticks");
+            }
         }
 
         /// <summary>末端窗口依速度縮短、上限，以及不同速度的導彈不互相拖累。</summary>
