@@ -155,7 +155,7 @@
         <filter>
           <thingDefs>
             <li>DMSE_InterceptorMissile</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
             <li>DMSE_Missile_Grison</li>
             <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>
@@ -168,7 +168,7 @@
         <filter>
           <thingDefs>
             <li>DMSE_InterceptorMissile</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
             <li>DMSE_Missile_Grison</li>
             <li>FFF_Missile_Stinger</li>
             <li>DMSE_Missile_Maverick</li>

@@ -32,8 +32,7 @@ ANCHOR_LENGTH, ANCHOR_CELLS, POWER, MIN_CELLS = 9.7, 3.9, 0.75, 1.2
 # Reference lengths: the real model where there is one; AGM-65 and YJ are known without booster, so the boosted
 # length follows from the art (full sprite length / no-booster sprite length): AGM-65 2.49 x 482/347, YJ 6.3 x 494/281.
 MODELS = {
-    # The Stinger (1.52 m) and the light loitering munition are in FFF (FFF_Stinger.xml, FFF_LightLoiter.xml), drawn at 1.33.
-    "AdvancedLight":     (1.63, "Things/Missile/Hellfire/skyFaller_incoming", ["DMSE_Incoming_AdvancedLightMissile", "DMSE_Missile_AdvancedLight"], ["Things/Missile/Hellfire/ammo"]),
+    # In FFF: the Stinger (1.52 m) and the light loitering munition, drawn at 1.33 (FFF_Stinger.xml, FFF_LightLoiter.xml); the Hellfire (1.63 m), drawn at 2.21 (FFF_Hellfire.xml).
     "Maverick":          (2.49 * 482 / 347, "Things/Missile/AGM65/skyFaller", ["DMSE_Incoming_Maverick", "DMSE_Missile_Maverick"], ["Things/Missile/AGM65/skyFaller_incoming", "Things/Missile/AGM65/ammo"]),
     "Light":             (2.56, "Things/Missile/Grison/skyFaller", ["DMSE_SkyFaller_LightMissile", "DMSE_Incoming_LightMissile", "DMSE_SkyFaller_Interceptor", "DMSE_Missile_Grison", "DMSE_InterceptorMissile"], ["Things/Missile/Grison/ammo"]),
     "Sparrow":           (3.66, "Things/Missile/Aim120/skyFaller", ["DMSE_Incoming_Sparrow", "DMSE_Missile_Sparrow"], ["Things/Missile/Aim120/ammo"]),
@@ -50,13 +49,15 @@ MODELS = {
     "LegacyBallistic":   (14.0, "Things/Missile/V2/skyFaller_incoming", ["DMSE_Incoming_LegacyBallisticMissile"], []),
     "AdvancedBallistic": (18.2, "Things/Missile/Minuteman/skyFaller_incoming", ["DMSE_Incoming_AdvancedBallisticMissile"], []),
 }
+# Lengths (m) of the models whose defs are in FFF and are sized there; for render_missile_reference.py.
+FFF_LENGTHS = {"Stinger": 1.52, "Hellfire": 1.63}
 OUTLINE_REFERENCE = "LegacyLoiter"  # V1
 # Sizes set by hand instead of by the length formula (Volna: 2026-12-20; the formula gives about 2.8).
 SIZE_OVERRIDES = {"Volna": 3.25}
 
 
 def texture_path(tex):
-    """The picture file, in this mod or in FFF (which holds the Stinger)."""
+    """The picture file, in this mod or in FFF (which holds the Stinger and the Hellfire)."""
     for folder in (TEX, os.path.join(ROOT, "..", "_Fortified-Framework", "1.7", "Missiles", "Textures")):
         for suffix in (".png", "_north.png"):
             p = os.path.join(folder, tex + suffix)

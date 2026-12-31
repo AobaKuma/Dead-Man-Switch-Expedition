@@ -4,8 +4,6 @@
 
 
 
-  <DMSE_MissileBody_AdvancedLight.label>先進通用導彈彈體</DMSE_MissileBody_AdvancedLight.label>
-  <DMSE_MissileBody_AdvancedLight.description>一種小型多用途導彈彈體。小到能裝上攜行式與車載發射器，精度與載重卻都勝過舊式輕型導彈。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_AdvancedLight.description>
 
   <DMSE_MissileBody_AdvancedBallistic.label>先進彈道導彈彈體</DMSE_MissileBody_AdvancedBallistic.label>
   <DMSE_MissileBody_AdvancedBallistic.description>一種多級推進的固態燃料戰略導彈。在發射後會爬升到太空邊緣然後釋放彈頭再入大氣層投向目標。\n\n直接在發射塔或發射井上裝配。</DMSE_MissileBody_AdvancedBallistic.description>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 先進通用導彈（地獄火級）與它的專用零件在 FFF（1.7/Missiles/Defs/Missile/FFF_Hellfire.xml）。
+       這裡是 DMSE 的部分：製作條件、材料、買賣、裝配介面、耐久衰減、零件研究、圖示與點火音效。
+       .source/Tools/check_missile_content.py 會套用本檔再檢查；只用 Add／Replace／Remove。 -->
+
+  <!-- 製作 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <li>DMS_TableMachinePrinter</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>DMSE_IntegratedCircuits</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- 已含預設零件（串聯成型裝藥、自動影像尋標器）的材料。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/costList</xpath>
+    <value>
+      <costList>
+        <Chemfuel>170</Chemfuel>
+        <DMSE_TantastenAlloy>19</DMSE_TantastenAlloy>
+        <DMSE_Graphene>24</DMSE_Graphene>
+        <ComponentSpacer>3</ComponentSpacer>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/statBases/WorkToMake</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/statBases</xpath>
+    <value>
+      <MarketValue>1900</MarketValue>
+    </value>
+  </Operation>
+
+  <!-- 買賣 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/tradeability</xpath>
+    <value>
+      <tradeability>Sellable</tradeability>
+    </value>
+  </Operation>
+
+  <!-- 裝配介面（取代固定構型）、買賣標籤與耐久衰減 -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]/modExtensions/li[@Class="Fortified.MissileItemExtension"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Hellfire"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <ThingDef>DMSE_Building_LightMissileLauncher</ThingDef>
+        <ThingDef>DMSE_Building_LightMissileVLS</ThingDef>
+        <ThingDef>DMSE_Building_NLOSLauncher</ThingDef>
+        <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
+      </descriptionHyperlinks>
+      <tradeTags>
+        <li>ExoticMisc</li>
+      </tradeTags>
+      <healthAffectsPrice>false</healthAffectsPrice>
+      <tickerType>Rare</tickerType>
+      <comps>
+        <li Class="Fortified.CompProperties_Renameable" />
+        <li Class="Fortified.CompProperties_MissileConfig">
+          <defaultBody>FFF_MissileBody_Hellfire</defaultBody>
+        </li>
+        <li Class="Fortified.CompProperties_DurabilityDecay">
+          <hitPointsPerDay>5</hitPointsPerDay>
+          <destroyWhenDepleted>true</destroyWhenDepleted>
+          <shelterBuildings>
+            <li>DMSE_MissileAssemblyBench</li>
+            <li>DMSE_Building_LightMissileLauncher</li>
+            <li>DMSE_Building_LightMissileVLS</li>
+            <li>DMSE_Building_NLOSLauncher</li>
+            <li>DMSE_Building_RotaryLauncher</li>
+            <li>DMSE_MissileRack</li>
+          </shelterBuildings>
+        </li>
+      </comps>
+      <inspectorTabs>
+        <li>Fortified.ITab_MissileAssembly</li>
+      </inspectorTabs>
+    </value>
+  </Operation>
+
+  <!-- 零件：材料 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Warhead_HEAT"]/costList/Plasteel</xpath>
+    <value>
+      <DMSE_TantastenAlloy>6</DMSE_TantastenAlloy>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Warhead_Thermobaric"]/costList/Plasteel</xpath>
+    <value>
+      <DMSE_TantastenAlloy>8</DMSE_TantastenAlloy>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Warhead_Kinetic"]/costList/Plasteel</xpath>
+    <value>
+      <DMSE_TantastenAlloy>10</DMSE_TantastenAlloy>
+    </value>
+  </Operation>
+
+  <!-- 零件：研究 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Warhead_HEAT" or defName="FFF_Hellfire_Warhead_BlastFrag" or defName="FFF_Hellfire_Warhead_Thermobaric" or defName="FFF_Hellfire_Warhead_Kinetic" or defName="FFF_Hellfire_Guidance_Imaging" or defName="FFF_Hellfire_Payload_FragSleeve"]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>DMSE_IntegratedCircuits</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Guidance_IIR"]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>DMSE_IntegratedAirDefense</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Guidance_Laser" or defName="FFF_Hellfire_Payload_Chaff"]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>DMSE_FireControlNetwork</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Guidance_MMW"]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>DMSE_RadarNetwork</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Payload_HE"]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>DMSE_LoiteringMunitions</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+
+  <!-- 自動影像尋標器也給對地攻擊導彈（小牛）用，是它的預設導引。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissilePartDef[defName="FFF_Hellfire_Guidance_Imaging"]/compatibleBodies</xpath>
+    <value>
+      <li>DMSE_MissileBody_Maverick</li>
+    </value>
+  </Operation>
+
+  <!-- 圖示、命名與點火音效 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="FFF_MissileBody_Hellfire"]</xpath>
+    <value>
+      <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_AGM65</expandingIconPath>
+      <namer>DMSE_Namer_AdvancedLight</namer>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Launch_Hellfire"]/comps/li[@Class="Fortified.CompProperties_EffecterHotLaunch"]/ignitionSound</xpath>
+    <value>
+      <ignitionSound>DMSE_Missile_Flight</ignitionSound>
+    </value>
+  </Operation>
+</Patch>

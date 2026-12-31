@@ -23,7 +23,7 @@
 
 	<!-- 反艦巡飛彈 32 → 82；對地攻擊導彈 32 → 82；輕型導彈 40 → 90；先進通用導彈 48 → 98 -->
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Loiter" or defName="DMSE_MissileBody_Maverick" or defName="DMSE_MissileBody_Light" or defName="DMSE_MissileBody_AdvancedLight"]/baseRange</xpath>
+		<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_Loiter" or defName="DMSE_MissileBody_Maverick" or defName="DMSE_MissileBody_Light" or defName="FFF_MissileBody_Hellfire"]/baseRange</xpath>
 		<value>
 			<baseRange>50</baseRange>
 		</value>

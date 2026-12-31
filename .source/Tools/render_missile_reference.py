@@ -21,10 +21,10 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file
 TEX = os.path.join(ROOT, "1.7", "Textures")
 sizes.TEX = TEX
 
-# (label, model key in sizes.MODELS, launch def, item def or None, class)
+# (label, model key in sizes.MODELS or sizes.FFF_LENGTHS, launch def, item def or None, class)
 ROWS = [
     ("Stinger", "Stinger", "FFF_Launch_Stinger", "FFF_Missile_Stinger", "Light"),
-    ("Hellfire", "AdvancedLight", "DMSE_Launch_AdvancedLight", "DMSE_Missile_AdvancedLight", "Light"),
+    ("Hellfire", "Hellfire", "FFF_Launch_Hellfire", "FFF_Missile_Hellfire", "Light"),
     ("AGM-65", "Maverick", "DMSE_Launch_Maverick", "DMSE_Missile_Maverick", "Light"),
     ("Grison", "Light", "DMSE_Launch_Light", "DMSE_Missile_Grison", "Light"),
     ("Sparrow", "Sparrow", "DMSE_Launch_Sparrow", "DMSE_Missile_Sparrow", "Light"),
@@ -46,10 +46,10 @@ PREVIEW_TEXTURES = {}
 
 
 def def_graphics():
-    """defName -> (texPath, drawSize) for every ThingDef in 1.7/Defs and in FFF's Stinger file."""
+    """defName -> (texPath, drawSize) for every ThingDef in 1.7/Defs and in FFF's Stinger and Hellfire files."""
     out = {}
     paths = glob.glob(os.path.join(ROOT, "1.7", "Defs", "**", "*.xml"), recursive=True)
-    paths.append(os.path.join(ROOT, "..", "_Fortified-Framework", "1.7", "Missiles", "Defs", "Missile", "FFF_Stinger.xml"))
+    paths += [os.path.join(ROOT, "..", "_Fortified-Framework", "1.7", "Missiles", "Defs", "Missile", name) for name in ("FFF_Stinger.xml", "FFF_Hellfire.xml")]
     for path in paths:
         text = open(path, encoding="utf-8").read()
         for m in re.finditer(r'<ThingDef (?:Name|ParentName|Class)[^>]*>.*?\n[ \t]*</ThingDef>', text, re.S):
@@ -126,7 +126,7 @@ def main():
             im = sprite(tex, size, PX)
             sheet.paste(im, (x + (colw - im.size[0]) // 2, base - im.size[1]), im)
             d.text((x + 2, y0 + 46), label, fill=(0, 0, 0), font=font)
-            d.text((x + 2, y0 + 62), "%.1fm  %.2f c" % (sizes.MODELS[model][0], size * frac), fill=(30, 30, 30), font=font)
+            d.text((x + 2, y0 + 62), "%.1fm  %.2f c" % (sizes.FFF_LENGTHS.get(model) or sizes.MODELS[model][0], size * frac), fill=(30, 30, 30), font=font)
             d.text((x + 2, y0 + 78), "outline %d%%" % round(outline * 100),
                    fill=(30, 30, 30) if abs(outline - 1) < 0.15 else (140, 20, 0), font=font)
             if note and r == 0:

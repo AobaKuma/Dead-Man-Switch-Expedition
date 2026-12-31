@@ -214,6 +214,7 @@ namespace DMSE_AutoTest
                 else if (only == "airdefense") { AirDefenseStep(step); if (finished) { return; } }
                 else if (only == "podaim") { PodAimStep(step); if (finished) { return; } }
                 else if (only == "lightloiter") { LightLoiterStep(step); if (finished) { return; } }
+                else if (only == "hellfire") { HellfireStep(step); if (finished) { return; } }
                 else if (only == "cebridge") { CEBridgeStep(step); if (finished) { return; } }
                 else if (only == "ceshelling") { CEShellingStep(step); if (finished) { return; } }
                 else if (only == "ceciws") { CECiwsStep(step); if (finished) { return; } }
@@ -603,7 +604,7 @@ namespace DMSE_AutoTest
             var expected = new Dictionary<string, string[]>
             {
                 { "DMSE_Warhead_Astrofuel", new[] { "Moskit", "Oniks", "Yj", "Tochka", "AdvancedCruise" } },
-                { "DMSE_Light_Warhead_Astrofuel", new[] { "Light", "Stinger", "Maverick", "Sparrow", "AdvancedLight" } },
+                { "DMSE_Light_Warhead_Astrofuel", new[] { "Light", "FFF_MissileBody_Stinger", "Maverick", "Sparrow", "FFF_MissileBody_Hellfire" } },
                 { "DMSE_Propulsion_Astrofuel", new[] { "Moskit", "Oniks", "Yj", "Tochka" } },
                 { "DMSE_AdvCruise_Propulsion_Astrofuel", new[] { "AdvancedCruise" } },
             };
@@ -617,7 +618,7 @@ namespace DMSE_AutoTest
                 }
                 List<string> unfit = entry.Value.Where(b =>
                 {
-                    Fortified.MissileBodyDef body = DefDatabase<Fortified.MissileBodyDef>.GetNamedSilentFail("DMSE_MissileBody_" + b);
+                    Fortified.MissileBodyDef body = DefDatabase<Fortified.MissileBodyDef>.GetNamedSilentFail(b.StartsWith("FFF_") ? b : "DMSE_MissileBody_" + b);
                     return body == null || !part.CompatibleWith(body);
                 }).ToList();
                 Check(unfit.Count == 0, entry.Key + " fits " + string.Join("/", entry.Value), string.Join(", ", unfit));

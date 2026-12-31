@@ -55,26 +55,6 @@
   <DMSE_Ballistic_Payload_Antigrain.description>作为二次装药携带的一整枚反物质弹头。命中时释放与原版弹头相同的巨大反物质爆炸，并在目标周围引发火灾。\n\n必须以一枚真正的反物质弹头制作。</DMSE_Ballistic_Payload_Antigrain.description>
   <DMSE_Ballistic_Payload_Nuclear.label>核弹酬载</DMSE_Ballistic_Payload_Nuclear.label>
   <DMSE_Ballistic_Payload_Nuclear.description>一枚裂变—聚变装置。引爆时先是热闪光，烧伤所有位于露天且在视线内的人并点燃地面；同时释放瞬发辐射毒害活体组织，屋顶能减半，厚岩顶能完全挡住。接着是火球、电磁脉冲、冲击波与随之而来的火风暴。\n\n目标地图会笼罩在放射性落尘与电磁停摆之下，烟尘还可能带来核冬天。</DMSE_Ballistic_Payload_Nuclear.description>
-  <DMSE_AdvLight_Warhead_HEAT.label>串联成型装药弹头</DMSE_AdvLight_Warhead_HEAT.label>
-  <DMSE_AdvLight_Warhead_HEAT.description>一枚串联聚能弹头。前置的小装药先破除反应装甲，主装药再把伤害送进目标内部。爆炸范围小，但伤害集中。</DMSE_AdvLight_Warhead_HEAT.description>
-  <DMSE_AdvLight_Warhead_BlastFrag.label>破片杀伤弹头</DMSE_AdvLight_Warhead_BlastFrag.label>
-  <DMSE_AdvLight_Warhead_BlastFrag.description>一枚外壳厚重、预制破片的爆破杀伤弹头。牺牲穿透力，换取对步兵更有效的杀伤范围。</DMSE_AdvLight_Warhead_BlastFrag.description>
-  <DMSE_AdvLight_Warhead_Thermobaric.label>温压弹头</DMSE_AdvLight_Warhead_Thermobaric.label>
-  <DMSE_AdvLight_Warhead_Thermobaric.description>一枚以燃烧取代破片的温压弹头。爆炸范围小，但能有效杀伤室内及掩体内的敌人。</DMSE_AdvLight_Warhead_Thermobaric.description>
-  <DMSE_AdvLight_Warhead_Kinetic.label>动能刀刃弹头</DMSE_AdvLight_Warhead_Kinetic.label>
-  <DMSE_AdvLight_Warhead_Kinetic.description>一枚几乎不含炸药、会弹出刀片的惰性弹头。具有优秀的对人员杀伤能力。</DMSE_AdvLight_Warhead_Kinetic.description>
-  <DMSE_AdvLight_Guidance_Imaging.label>自动影像导引头</DMSE_AdvLight_Guidance_Imaging.label>
-  <DMSE_AdvLight_Guidance_Imaging.description>一种自动影像导引头，会锁定露天的敌方生物，优先选择威胁最大者，其次是体型最大者。会忽略屋顶下的目标；找不到目标时改用惯性制导。</DMSE_AdvLight_Guidance_Imaging.description>
-  <DMSE_AdvLight_Guidance_IIR.label>成像红外导引头</DMSE_AdvLight_Guidance_IIR.label>
-  <DMSE_AdvLight_Guidance_IIR.description>一种红外成像导引头。若有封闭房间比室外热至少 15°C，会锁定其中最热的一间；否则锁定目标地图上体型最大的生物。射后不理，不需要操作员、视线或激光。</DMSE_AdvLight_Guidance_IIR.description>
-  <DMSE_AdvLight_Guidance_MMW.label>毫米波雷达导引头</DMSE_AdvLight_Guidance_MMW.label>
-  <DMSE_AdvLight_Guidance_MMW.description>一种射后不理的毫米波雷达导引头。会锁定占地最大的敌方建筑；没有建筑时锁定体型最大的敌方生物。不需要标定器、操作员，也不怕坏天气。</DMSE_AdvLight_Guidance_MMW.description>
-  <DMSE_AdvLight_Payload_HE.label>次级高爆装药</DMSE_AdvLight_Payload_HE.label>
-  <DMSE_AdvLight_Payload_HE.description>在弹头之后引爆的小型第二道装药，能稍微扩大伤害半径。</DMSE_AdvLight_Payload_HE.description>
-  <DMSE_AdvLight_Payload_FragSleeve.label>破片套筒</DMSE_AdvLight_Payload_FragSleeve.label>
-  <DMSE_AdvLight_Payload_FragSleeve.description>一圈包在弹头外的预制破片套筒。会在落点洒出密集破片，重创暴露在外的步兵，但重量会让导弹射程少四分之一。</DMSE_AdvLight_Payload_FragSleeve.description>
-  <DMSE_AdvLight_Payload_Chaff.label>箔条投放器</DMSE_AdvLight_Payload_Chaff.label>
-  <DMSE_AdvLight_Payload_Chaff.description>一具箔条与雷达吸收丝带撒布器。每一束都能摆脱一次敌方火控锁定，但数量有限。</DMSE_AdvLight_Payload_Chaff.description>
   <DMSE_AdvCruise_Warhead_Unitary.label>单一穿透弹头</DMSE_AdvCruise_Warhead_Unitary.label>
   <DMSE_AdvCruise_Warhead_Unitary.description>一枚以轻量坚固外壳包覆的单一大型装药。威力胜过旧式射门手弹头，并能在引爆前贯穿屋顶。</DMSE_AdvCruise_Warhead_Unitary.description>
   <DMSE_AdvCruise_Warhead_Penetrator.label>硬目标穿透弹头</DMSE_AdvCruise_Warhead_Penetrator.label>

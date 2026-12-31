@@ -28,7 +28,7 @@
     <numberMax>99</numberMax>
   </Fortified.MissileNamerDef>
 
-  <!-- 先進通用彈體（地獄火級）：三位數編號。 -->
+  <!-- 先進通用彈體（地獄火級，在 FFF；由 Patch_FFF_Hellfire.xml 指定）：三位數編號。 -->
   <Fortified.MissileNamerDef>
     <defName>DMSE_Namer_AdvancedLight</defName>
     <designator>Hellfire</designator>

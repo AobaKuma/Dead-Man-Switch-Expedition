@@ -5,7 +5,6 @@
   <DMSE_Launch_Loiter.label>遊蕩彈藥（升空）</DMSE_Launch_Loiter.label>
   <DMSE_Launch_Shahed.label>長程巡飛彈（升空）</DMSE_Launch_Shahed.label>
   <DMSE_Launch_LegacyInterceptor.label>老式攔截巡飛彈（升空）</DMSE_Launch_LegacyInterceptor.label>
-  <DMSE_Launch_AdvancedLight.label>先進通用導彈（升空）</DMSE_Launch_AdvancedLight.label>
   <DMSE_Launch_AdvancedBallistic.label>先進彈道導彈（升空）</DMSE_Launch_AdvancedBallistic.label>
   <DMSE_Launch_AdvancedCruise.label>先進巡航導彈（升空）</DMSE_Launch_AdvancedCruise.label>
   <DMSE_Launch_Maverick.label>對地攻擊導彈（升空）</DMSE_Launch_Maverick.label>

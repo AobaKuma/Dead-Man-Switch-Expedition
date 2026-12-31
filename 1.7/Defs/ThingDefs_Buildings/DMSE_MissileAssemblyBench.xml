@@ -63,7 +63,7 @@
             <li>DMSE_Missile_Volna</li>
             <li>DMSE_Missile_Yj</li>
             <li>DMSE_Missile_Tochka</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
             <li>DMSE_Missile_AdvancedCruise</li>
             <li>DMSE_Missile_Shahed</li>
           </thingDefs>
@@ -82,7 +82,7 @@
             <li>DMSE_Missile_Volna</li>
             <li>DMSE_Missile_Yj</li>
             <li>DMSE_Missile_Tochka</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
             <li>DMSE_Missile_AdvancedCruise</li>
             <li>DMSE_Missile_Shahed</li>
           </thingDefs>

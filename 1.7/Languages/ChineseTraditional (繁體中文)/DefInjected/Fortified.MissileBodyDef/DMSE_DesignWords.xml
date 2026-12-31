@@ -2,7 +2,6 @@
 <LanguageData>
   <!-- 導彈設計名稱用的短詞（MissileDesignNamer）。 -->
   <DMSE_MissileBody_Light.designWord>輕型</DMSE_MissileBody_Light.designWord>
-  <DMSE_MissileBody_AdvancedLight.designWord>多用途</DMSE_MissileBody_AdvancedLight.designWord>
   <DMSE_MissileBody_AdvancedCruise.designWord>巡航</DMSE_MissileBody_AdvancedCruise.designWord>
   <DMSE_MissileBody_Maverick.designWord>對地</DMSE_MissileBody_Maverick.designWord>
   <DMSE_MissileBody_Sparrow.designWord>區域防空</DMSE_MissileBody_Sparrow.designWord>

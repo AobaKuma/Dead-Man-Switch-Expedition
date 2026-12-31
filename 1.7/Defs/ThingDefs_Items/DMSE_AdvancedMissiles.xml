@@ -2,88 +2,14 @@
 <Defs>
 
   <!-- ==================================================================
-       先進導彈物品（讓 AdvancedLight / AdvancedCruise 兩個彈體可取得）
-       Advanced missile items so the two previously unreachable bodies can be built.
+       先進巡航導彈物品（讓 AdvancedCruise 彈體可取得；先進通用導彈在 FFF 的 FFF_Hellfire.xml）
+       The advanced cruise missile item. The advanced general-purpose missile is in FFF (FFF_Hellfire.xml).
 
        每個物品的 costList 已包含「預設零件」的材料（見彈體 def 的 defaultParts）：
        建造完成時 CompMissileConfig 會直接帶入預設零件，不需要再搬一次料。
        The cost lists already include the materials of the default parts declared
        on the body defs, so a freshly built missile is ready to fire.
        ================================================================== -->
-
-  <ThingDef ParentName="DMSE_ResourceBase">
-    <defName>DMSE_Missile_AdvancedLight</defName>
-    <label>advanced general-purpose missile</label>
-    <description>A compact multi-role missile with excellent accuracy and payload.\n\nComes with a tandem shaped-charge warhead and an automatic imaging seeker. The parts can be changed in the assembly tab.</description>
-    <descriptionHyperlinks>
-      <ThingDef>DMSE_Building_LightMissileLauncher</ThingDef>
-      <ThingDef>DMSE_Building_LightMissileVLS</ThingDef>
-      <ThingDef>DMSE_Building_NLOSLauncher</ThingDef>
-      <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
-    </descriptionHyperlinks>
-    <graphicData>
-      <texPath>Things/Missile/Hellfire/ammo</texPath>
-      <drawSize>(2.21,2.21)</drawSize>
-      <drawOffset>(0,0,0.88)</drawOffset>
-      <graphicClass>Graphic_Single</graphicClass>
-    </graphicData>
-    <soundInteract>Metal_Drop</soundInteract>
-    <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>1</stackLimit>
-    <tickerType>Rare</tickerType>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <MarketValue>1900</MarketValue>
-      <Mass>220</Mass>
-      <Flammability>0.5</Flammability>
-      <DeteriorationRate>10.0</DeteriorationRate>
-    </statBases>
-    <costList>
-      <Chemfuel>170</Chemfuel>
-      <DMSE_TantastenAlloy>19</DMSE_TantastenAlloy>
-      <DMSE_Graphene>24</DMSE_Graphene>
-      <ComponentSpacer>3</ComponentSpacer>
-      <ComponentIndustrial>4</ComponentIndustrial>
-    </costList>
-    <recipeMaker>
-      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-      <workSkill>Crafting</workSkill>
-      <effectWorking>Smith</effectWorking>
-      <soundWorking>Recipe_Smith</soundWorking>
-      <recipeUsers Inherit="False">
-        <li>DMS_TableMachinePrinter</li>
-      </recipeUsers>
-      <researchPrerequisite>DMSE_IntegratedCircuits</researchPrerequisite>
-      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
-    </recipeMaker>
-    <modExtensions>
-      <!-- 對地與防空兩用：可列入世界打擊，未被打擊任務保留時也可被同容器的 SAM 取用。 -->
-      <li Class="Fortified.MissileRoleExtension">
-        <role>Dual</role>
-      </li>
-    </modExtensions>
-    <comps>
-      <li Class="Fortified.CompProperties_Renameable" />
-      <li Class="Fortified.CompProperties_MissileConfig">
-        <defaultBody>DMSE_MissileBody_AdvancedLight</defaultBody>
-      </li>
-      <li Class="Fortified.CompProperties_DurabilityDecay">
-        <hitPointsPerDay>5</hitPointsPerDay>
-        <destroyWhenDepleted>true</destroyWhenDepleted>
-        <shelterBuildings>
-          <li>DMSE_MissileAssemblyBench</li>
-          <li>DMSE_Building_LightMissileLauncher</li>
-          <li>DMSE_Building_LightMissileVLS</li>
-          <li>DMSE_Building_NLOSLauncher</li>
-          <li>DMSE_Building_RotaryLauncher</li>
-          <li>DMSE_MissileRack</li>
-        </shelterBuildings>
-      </li>
-    </comps>
-    <inspectorTabs>
-      <li>Fortified.ITab_MissileAssembly</li>
-    </inspectorTabs>
-  </ThingDef>
 
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_AdvancedCruise</defName>

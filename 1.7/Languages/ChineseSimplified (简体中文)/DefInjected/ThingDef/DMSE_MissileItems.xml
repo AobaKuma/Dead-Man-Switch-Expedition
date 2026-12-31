@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <DMSE_Missile_AdvancedLight.label>先进通用导弹</DMSE_Missile_AdvancedLight.label>
-  <DMSE_Missile_AdvancedLight.description>一种小型多用途导弹，精度与载重都十分优秀。\n\n出厂配备串联聚能弹头与自动影像导引头，可在装配分页更换部件。</DMSE_Missile_AdvancedLight.description>
   <DMSE_Missile_AdvancedCruise.label>先进巡航导弹</DMSE_Missile_AdvancedCruise.label>
   <DMSE_Missile_AdvancedCruise.description>一种沿地形低空飞行的隐身巡航导弹。\n\n出厂配备穿透弹头、地形匹配制导与涡轮风扇发动机，可在装配分页更换部件。</DMSE_Missile_AdvancedCruise.description>
 

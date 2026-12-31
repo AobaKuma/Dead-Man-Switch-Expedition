@@ -306,7 +306,7 @@
   <!-- 箔條／干擾絲（巡航版）：次數較多、強度較高。 -->
   <Fortified.MissilePartDef>
     <defName>DMSE_AdvCruise_Payload_Chaff</defName>
-    <sharedTextFrom>DMSE_AdvLight_Payload_Chaff</sharedTextFrom>
+    <sharedTextFrom>FFF_Hellfire_Payload_Chaff</sharedTextFrom>
     <category>Payload</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_AdvancedCruise</li>

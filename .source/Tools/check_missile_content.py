@@ -134,6 +134,8 @@ def get(name):
 apply_patch(root / '1.7/Patches/Patch_FFF_Stinger.xml')
 # The same for the light loitering munition: recipe, shelters, icon.
 apply_patch(root / '1.7/Patches/Patch_FFF_LightLoiter.xml')
+# And for the advanced general-purpose missile (Hellfire) and its parts.
+apply_patch(root / '1.7/Patches/Patch_FFF_Hellfire.xml')
 
 
 def tag(node):

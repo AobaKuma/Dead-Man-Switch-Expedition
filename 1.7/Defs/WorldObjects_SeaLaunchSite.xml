@@ -197,26 +197,26 @@
           <max>3</max>
         </missilesPerSalvo>
         <!-- 基本彈：先進通用導彈（地獄火，射程約 48 格），成像或紅外導引 -->
-        <missileBody>DMSE_MissileBody_AdvancedLight</missileBody>
+        <missileBody>FFF_MissileBody_Hellfire</missileBody>
         <partOptions>
           <li>
             <category>Warhead</category>
             <parts>
-              <li>DMSE_AdvLight_Warhead_HEAT</li>
-              <li>DMSE_AdvLight_Warhead_BlastFrag</li>
+              <li>FFF_Hellfire_Warhead_HEAT</li>
+              <li>FFF_Hellfire_Warhead_BlastFrag</li>
             </parts>
           </li>
           <li>
             <category>Guidance</category>
             <parts>
-              <li>DMSE_AdvLight_Guidance_Imaging</li>
-              <li>DMSE_AdvLight_Guidance_IIR</li>
+              <li>FFF_Hellfire_Guidance_Imaging</li>
+              <li>FFF_Hellfire_Guidance_IIR</li>
             </parts>
           </li>
           <li>
             <category>Payload</category>
             <parts>
-              <li>DMSE_AdvLight_Payload_None</li>
+              <li>FFF_Hellfire_Payload_None</li>
             </parts>
           </li>
         </partOptions>
@@ -231,24 +231,24 @@
             <li>
               <minEffective>2</minEffective>
               <chance>0.35</chance>
-              <missileBody>DMSE_MissileBody_AdvancedLight</missileBody>
+              <missileBody>FFF_MissileBody_Hellfire</missileBody>
               <partOptions>
                 <li>
                   <category>Warhead</category>
                   <parts>
-                    <li>DMSE_AdvLight_Warhead_HEAT</li>
+                    <li>FFF_Hellfire_Warhead_HEAT</li>
                   </parts>
                 </li>
                 <li>
                   <category>Guidance</category>
                   <parts>
-                    <li>DMSE_AdvLight_Guidance_MMW</li>
+                    <li>FFF_Hellfire_Guidance_MMW</li>
                   </parts>
                 </li>
                 <li>
                   <category>Payload</category>
                   <parts>
-                    <li>DMSE_AdvLight_Payload_Chaff</li>
+                    <li>FFF_Hellfire_Payload_Chaff</li>
                   </parts>
                 </li>
               </partOptions>
@@ -348,8 +348,8 @@
               <!-- 平台 C 的彈藥庫：供輕型垂直發射單元 -->
               <rack>DMSE_FieldStructure_AmmoStorage</rack>
               <missiles>
-                <li>DMSE_Missile_AdvancedLight</li>
-                <li>DMSE_Missile_AdvancedLight</li>
+                <li>FFF_Missile_Hellfire</li>
+                <li>FFF_Missile_Hellfire</li>
                 <li>DMSE_Missile_AdvancedCruise</li>
                 <li>DMSE_Missile_Grison</li>
               </missiles>
@@ -357,8 +357,8 @@
             <li>
               <rack>DMSE_Building_LightMissileLauncher</rack>
               <missiles>
-                <li>DMSE_Missile_AdvancedLight</li>
-                <li>DMSE_Missile_AdvancedLight</li>
+                <li>FFF_Missile_Hellfire</li>
+                <li>FFF_Missile_Hellfire</li>
                 <li>DMSE_Missile_AdvancedCruise</li>
                 <li>DMSE_Missile_Grison</li>
               </missiles>
@@ -366,7 +366,7 @@
             <li>
               <rack>DMSE_Building_LightMissileVLS</rack>
               <missiles>
-                <li>DMSE_Missile_AdvancedLight</li>
+                <li>FFF_Missile_Hellfire</li>
                 <li>DMSE_Missile_AdvancedCruise</li>
                 <li>DMSE_Missile_AdvancedCruise</li>
                 <li>DMSE_Missile_Grison</li>
@@ -375,8 +375,8 @@
             <li>
               <rack>DMSE_MissileRack</rack>
               <missiles>
-                <li>DMSE_Missile_AdvancedLight</li>
-                <li>DMSE_Missile_AdvancedLight</li>
+                <li>FFF_Missile_Hellfire</li>
+                <li>FFF_Missile_Hellfire</li>
                 <li>DMSE_Missile_Grison</li>
               </missiles>
             </li>

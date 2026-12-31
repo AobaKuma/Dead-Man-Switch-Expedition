@@ -164,19 +164,6 @@
 					</li>
 				</value>
 			</li>
-			<!-- 先進通用彈體（JAGM／Brimstone 級多用途戰鬥部）：約 9～11 kg，炸藥估約 5 kg。穿甲 48×√5=107；彈片 20×√6≈49 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_AdvancedLight"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<armorPenetration>107</armorPenetration>
-						<fragments>
-							<Fragment_Large>16</Fragment_Large>
-							<Fragment_Small>33</Fragment_Small>
-						</fragments>
-					</li>
-				</value>
-			</li>
 			<!-- 先進匿蹤巡弋飛彈（JASSM 級）：WDU-42/B 450 kg 穿透戰鬥部，炸藥 109 kg AFX-757。穿甲 48×√109=501→上限 320；彈片 20×√340≈369 -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/Fortified.MissileBodyDef[defName="DMSE_MissileBody_AdvancedCruise"]</xpath>
@@ -298,37 +285,6 @@
 				<value>
 					<li Class="FortifiedCE.ModExtension_CEExplosion">
 						<fragmentScale>0.5</fragmentScale>
-					</li>
-				</value>
-			</li>
-
-			<!-- 溫壓戰鬥部：靠壓力與燃燒，不丟彈片。 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvLight_Warhead_Thermobaric"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<fragmentScale>0</fragmentScale>
-					</li>
-				</value>
-			</li>
-
-			<!-- 動能刀刃戰鬥部：刀刃是精確殺傷（直接傷害，銳器 mm RHA），主爆炸彈片減半。 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvLight_Warhead_Kinetic"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<directArmorPenetration>20</directArmorPenetration>
-						<fragmentScale>0.5</fragmentScale>
-					</li>
-				</value>
-			</li>
-
-			<!-- 鎢針破片套筒：每發鎢針是直接傷害（銳器 mm RHA，約等於 CE 的 AP 步槍彈）。 -->
-			<li Class="PatchOperationAddModExtension">
-				<xpath>Defs/Fortified.MissilePartDef[defName="DMSE_AdvLight_Payload_FragSleeve"]</xpath>
-				<value>
-					<li Class="FortifiedCE.ModExtension_CEExplosion">
-						<directArmorPenetration>12</directArmorPenetration>
 					</li>
 				</value>
 			</li>

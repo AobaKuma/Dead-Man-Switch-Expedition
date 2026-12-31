@@ -11,7 +11,7 @@
          DMSE_MissileBody_LegacyLoiter       ← V1（Fi 103，脈衝噴射巡飛彈）← 旋轉發射架／軌道發射架
          DMSE_MissileBody_LegacyBallistic    ← V2（A4，液態燃料彈道火箭）← 塔式發射架／戰略導彈發射井
          DMSE_MissileBody_LegacyInterceptor  ← 萊茵女兒（Rheintochter）← 旋轉發射架／軌道發射架
-         DMSE_MissileBody_AdvancedLight      ← 地獄火（AGM-114） ← 輕型導彈
+         FFF_MissileBody_Hellfire            ← 地獄火（AGM-114） ← 輕型導彈（在 FFF：FFF_Hellfire.xml）
          DMSE_MissileBody_AdvancedBallistic  ← 民兵三型（LGM-30G）← 彈道導彈發射井
          DMSE_MissileBody_AdvancedCruise     ← 戰斧（BGM-109）   ← 輕型（小型）導彈
 
@@ -45,49 +45,6 @@
 
 
 
-
-
-  <!-- ══════════════════════════════════════════════════════════════
-       四、先進通用導彈（地獄火）— 輕型階
-       ══════════════════════════════════════════════════════════════ -->
-  <Fortified.MissileBodyDef>
-    <defName>DMSE_MissileBody_AdvancedLight</defName>
-    <label>advanced general-purpose missile body</label>
-    <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_AGM65</expandingIconPath>
-    <designWord>Multirole</designWord>
-    <namer>DMSE_Namer_AdvancedLight</namer>
-    <description>A compact multi-role missile airframe. It is small enough for portable and vehicle launchers, yet more accurate and able to carry more than older light missiles.\n\nHas slots for a warhead, guidance and payload.</description>
-    <sizeClass>Light</sizeClass>
-    <launchMode>Both</launchMode>
-    <customizeLocation>Item</customizeLocation>
-    <!-- N = 4：高於現役輕型（N=3），低於先進巡航（N=6） -->
-    <payloadCapacity>4</payloadCapacity>
-    <baseExplosionRadius>4.5</baseExplosionRadius>
-    <baseDamageDef>Bomb</baseDamageDef>
-    <baseDamageAmount>100</baseDamageAmount>
-    <baseScatter>2</baseScatter>
-    <baseWorldSpeedFactor>0.9</baseWorldSpeedFactor>
-    <!-- 射程：80 * 2.8 * 0.2143 ≈ 48 格（以洲際彈道導彈＝民兵三型 500 格為錨點分級） -->
-    <baseRange>0</baseRange>
-    <terminalUpdates>2</terminalUpdates>
-    <baseFuel>80</baseFuel>
-    <baseSpecificImpulse>2.8</baseSpecificImpulse>
-    <rangePerFuelImpulse>0.2143</rangePerFuelImpulse>
-    <assembleWorkAmount>900</assembleWorkAmount>
-    <incomingSkyfaller>DMSE_Incoming_AdvancedLightMissile</incomingSkyfaller>
-    <launchProjectile>DMSE_Launch_AdvancedLight</launchProjectile>
-    <slots>
-      <li>Warhead</li>
-      <li>Guidance</li>
-      <li>Payload</li>
-    </slots>
-    <!-- 建造時自帶：材料已含在物品 costList 內。 -->
-    <defaultParts>
-      <li>DMSE_AdvLight_Warhead_HEAT</li>
-      <li>DMSE_AdvLight_Guidance_Imaging</li>
-      <li>DMSE_AdvLight_Payload_None</li>
-    </defaultParts>
-  </Fortified.MissileBodyDef>
 
 
   <!-- ══════════════════════════════════════════════════════════════
@@ -210,7 +167,7 @@
     <defaultParts>
       <li>FFF_Light_Warhead_HE</li>
       <!-- 物品描述為「電視與紅外線尋標器」：用光電影像尋標，而非單純熱源尋標。 -->
-      <li>DMSE_AdvLight_Guidance_Imaging</li>
+      <li>FFF_Hellfire_Guidance_Imaging</li>
       <li>DMSE_Light_Payload_None</li>
     </defaultParts>
   </Fortified.MissileBodyDef>
@@ -492,32 +449,6 @@
        故不設固定 explosionRadius/explosionDamage；
        BVRTargetProps 描述世界層雷達特性（世代越新＝越快、越難偵測）。
        ================================================================== -->
-
-  <!-- 地獄火：小、快、無隱身 -->
-  <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">
-    <defName>DMSE_Incoming_AdvancedLightMissile</defName>
-    <label>advanced light missile (incoming)</label>
-    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
-    <graphicData>
-      <texPath>Things/Missile/Hellfire/skyFaller_incoming</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2.21</drawSize>
-    </graphicData>
-    <size>(1,1)</size>
-    <modExtensions>
-      <li Class="Fortified.MissileFlightExtension">
-        <shadowSize>(2, 2)</shadowSize>
-        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
-        <speed>1</speed>
-      </li>
-      <li Class="Fortified.AirTargetExtension">
-        <distanceLevel>1.2</distanceLevel>
-        <stealthLevel>0</stealthLevel>
-        <speed>24</speed>
-        <altitude>150</altitude>
-      </li>
-    </modExtensions>
-  </ThingDef>
 
   <!-- 民兵三型：極高速再入（等離子鞘使雷達可見），窗口最短 -->
   <ThingDef ParentName="DMSE_MissileIncomingProjectileBase">

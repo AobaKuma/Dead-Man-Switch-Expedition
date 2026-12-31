@@ -61,7 +61,7 @@
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
             <li>DMSE_Missile_Volna</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
           </thingDefs>
         </filter>
       </fixedStorageSettings>
@@ -79,7 +79,7 @@
             <li>DMSE_Missile_Maverick</li>
             <li>DMSE_Missile_Sparrow</li>
             <li>DMSE_Missile_Volna</li>
-            <li>DMSE_Missile_AdvancedLight</li>
+            <li>FFF_Missile_Hellfire</li>
           </thingDefs>
         </filter>
       </defaultStorageSettings>
