@@ -51,7 +51,7 @@ namespace DMSE_AutoTest
             var full = DefDatabase<ThingDef>.GetNamed("DMSE_FireControlRadar").GetCompProperties<CompProperties_FireControlRadar>();
             var compact = control.GetCompProperties<CompProperties_FireControlRadar>();
             var sight = crSight.GetCompProperties<CompProperties_FireControlRadar>();
-            Check(search.size == new IntVec2(1, 3) && control.size == new IntVec2(2, 2) && crSearch.size == IntVec2.One && crSight.size == IntVec2.One, "Sizes are 1x3, 2x2, 1x1, 1x1");
+            Check(search.size == new IntVec2(3, 1) && control.size == new IntVec2(2, 2) && crSearch.size == IntVec2.One && crSight.size == IntVec2.One, "Sizes are 3x1, 2x2, 1x1, 1x1");
             Check(compact.maxTargets == 4 && compact.lockOnTicks == Mathf.RoundToInt(full.lockOnTicks * 1.5f), "Compact fire control: 4 channels, 1.5x lock time", compact.lockOnTicks + " vs " + full.lockOnTicks);
             Check(compact.supportsStrikeGuidance && sight.supportsStrikeGuidance, "Both fire controls can guide strike missiles");
             Check(sight.maxTargets == 1 && crSight.HasComp(typeof(CompMannable)), "The sight has one channel and needs an operator");

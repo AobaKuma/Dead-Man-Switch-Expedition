@@ -4,7 +4,7 @@
   <!-- 緊湊雷達與步兵雷達：數值設計見 docs/緊湊與步兵雷達_數值設計.md。
        貼圖 Things/Building/CompactRadar/ 由 .source/Art/krita_compact_radars.py 畫出，頭部一律朝北。 -->
 
-  <!-- ==================== 緊湊搜索雷達（1x3）====================
+  <!-- ==================== 緊湊搜索雷達（3x1）====================
        搜索雷達的一半價格與耗電；反隱身 0：隱身目標的偵測距離與預警窗口只剩四成。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_CompactSearchRadar</defName>
@@ -14,9 +14,9 @@
     <graphicData>
       <texPath>Things/Building/CompactRadar/CompactSearchBase</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,4)</drawSize>
+      <drawSize>(4,4)</drawSize>
       <damageData>
-        <rect>(0,0,1,3)</rect>
+        <rect>(0,0,3,1)</rect>
       </damageData>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
@@ -35,7 +35,7 @@
       <Mass>110</Mass>
       <Flammability>0.25</Flammability>
     </statBases>
-    <size>(1,3)</size>
+    <size>(3,1)</size>
     <costList>
       <Steel>80</Steel>
       <Tungsteel>50</Tungsteel>
