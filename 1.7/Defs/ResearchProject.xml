@@ -51,7 +51,7 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_Carbohydrate</defName>
     <label>Carbon synthesis</label>
-    <description>Industrial-scale organic reactions can convert carbon dioxide and water into organic biomass. This "turn air into food" technology reached commercial viability before World War III, with energy conversion efficiency roughly eight to thirty times that of traditional agriculture.\n\nThis research unlocks construction of a bioreactor that consumes electricity and graphene to synthesize carbohydrates composed of starches, sugars, and other organic compounds.</description>
+    <description>Industrial-scale organic reactions can convert carbon dioxide and water into organic biomass. This "turn air into food" technology reached commercial viability before World War III, with energy conversion efficiency roughly eight to thirty times that of traditional agriculture.</description>
     <baseCost>3000</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <techLevel>Industrial</techLevel>
@@ -66,7 +66,7 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_Microgravity</defName>
     <label>Microgravity Manufacturing</label>
-    <description>Additive manufacturing in microgravity can achieve complexity and precision far beyond what is possible under gravity. Once gravity is removed as a constant constraint, many fundamental assumptions in materials science and manufacturing are significantly altered.\n\nThis research unlocks construction of a large assembly machine for producing items in microgravity.</description>
+    <description>Additive manufacturing in microgravity can achieve complexity and precision far beyond what is possible under gravity. Once gravity is removed as a constant constraint, many fundamental assumptions in materials science and manufacturing are significantly altered.</description>
     <baseCost>1000</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <techLevel>Industrial</techLevel>
@@ -81,7 +81,7 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_Aerospace</defName>
     <label>Aerospace Applications</label>
-    <description>By scaling up Tantasteel and graphene production and exploring the key applications of these specialty materials in aerospace and microelectronics, this research unlocks nuclear thermal propulsion engines and orbital electronic-warfare stealth equipment for gravships and orbital starships.</description>
+    <description>Scales up Tantasteel and graphene production and explores the key applications of these specialty materials in aerospace and microelectronics.</description>
     <baseCost>1500</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <techLevel>Industrial</techLevel>
@@ -189,7 +189,7 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_IntegratedCircuits</defName>
     <label>advanced missile engineering</label>
-    <description>Unlocks core precision guidance, light and tactical missiles, compact launchers, the Scorer cruise-missile system, and the strike command center. Specialized seekers, cruise payloads, and countermeasures are unlocked through their corresponding radar, fire-control, integrated air-defence, strategic, and anti-ship research. Autonomous seekers do not need a fire-control channel; command-guided and semi-active missiles do.</description>
+    <description>Unlocks core precision guidance, light and tactical missiles, compact launchers, the Scorer cruise-missile system, and the strike command center.</description>
     <baseCost>4000</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <techLevel>Industrial</techLevel>
@@ -229,7 +229,7 @@
   <ResearchProjectDef ParentName="DMS_BaseTech">
     <defName>DMSE_IntegratedAirDefense</defName>
     <label>phased-array and integrated air defence</label>
-    <description>Unlocks the phased-array radar, the highest-capacity integrated air-defence systems, imaging infrared and electromagnetic-signal seekers, and graphite-filament payloads for electrical attacks. This military electronics branch requires a radar detection network and fire-control network; Aerospace is only needed by equipment that actually consumes its specialist materials.</description>
+    <description>Unlocks the phased-array radar, the highest-capacity integrated air-defence systems, imaging infrared and electromagnetic-signal seekers, and graphite-filament payloads for electrical attacks.</description>
     <baseCost>6000</baseCost>
     <requiredResearchBuilding Inherit="False" />
     <techLevel>Industrial</techLevel>

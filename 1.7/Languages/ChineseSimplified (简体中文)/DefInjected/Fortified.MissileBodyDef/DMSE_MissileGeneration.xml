@@ -6,25 +6,25 @@
 
 
   <DMSE_MissileBody_AdvancedBallistic.label>先进弹道导弹弹体</DMSE_MissileBody_AdvancedBallistic.label>
-  <DMSE_MissileBody_AdvancedBallistic.description>一种现代多级战略导弹。它会爬升到太空边缘再把弹头投向单一建筑。\n\n直接在战略发射井或发射塔上装配。</DMSE_MissileBody_AdvancedBallistic.description>
+  <DMSE_MissileBody_AdvancedBallistic.description>一种现代多级战略导弹。它会爬升到太空边缘再把弹头投向单一建筑。</DMSE_MissileBody_AdvancedBallistic.description>
 
   <DMSE_MissileBody_AdvancedCruise.label>先进巡航导弹弹体</DMSE_MissileBody_AdvancedCruise.label>
-  <DMSE_MissileBody_AdvancedCruise.description>一种现代隐身巡航导弹弹体。沿地形低空飞行，精度远胜旧式的射门手导弹。\n\n可装配弹头、制导、推进与载荷。</DMSE_MissileBody_AdvancedCruise.description>
+  <DMSE_MissileBody_AdvancedCruise.description>一种现代隐身巡航导弹弹体。沿地形低空飞行，精度远胜旧式的射门手导弹。</DMSE_MissileBody_AdvancedCruise.description>
 
   <DMSE_MissileBody_Maverick.label>对地攻击导弹弹体</DMSE_MissileBody_Maverick.label>
-  <DMSE_MissileBody_Maverick.description>一种轻型对地攻击导弹弹体，用来把重型弹头准确送到单一目标上。\n\n可装配弹头、制导与载荷。</DMSE_MissileBody_Maverick.description>
+  <DMSE_MissileBody_Maverick.description>一种轻型对地攻击导弹弹体，用来把重型弹头准确送到单一目标上。</DMSE_MissileBody_Maverick.description>
   <DMSE_MissileBody_Sparrow.label>先进防空导弹弹体</DMSE_MissileBody_Sparrow.label>
-  <DMSE_MissileBody_Sparrow.description>一种细长的半主动雷达制导导弹。即使在急转弯时也能持续跟随火控雷达的信号，拦截命中率远高于旧式导弹。\n\n可装配弹头、制导与载荷。</DMSE_MissileBody_Sparrow.description>
+  <DMSE_MissileBody_Sparrow.description>一种细长的半主动雷达制导导弹。即使在急转弯时也能持续跟随火控雷达的信号，拦截命中率远高于旧式导弹。</DMSE_MissileBody_Sparrow.description>
   <DMSE_MissileBody_Volna.label>中型防空导弹弹体</DMSE_MissileBody_Volna.label>
-  <DMSE_MissileBody_Volna.description>一种带有大型固体助推器的两级式防空导弹，由火控雷达以无线电指令制导。重型弹头弥补了制导的粗糙，接战距离也比多数轻型导弹更远。\n\n可装配弹头与推进。制导为内置，无法更换。</DMSE_MissileBody_Volna.description>
+  <DMSE_MissileBody_Volna.description>一种带有大型固体助推器的两级式防空导弹，由火控雷达以无线电指令制导。重型弹头弥补了制导的粗糙，接战距离也比多数轻型导弹更远。\n\n制导为内置，无法更换。</DMSE_MissileBody_Volna.description>
   <DMSE_MissileBody_Moskit.label>超音速反舰导弹弹体</DMSE_MissileBody_Moskit.label>
-  <DMSE_MissileBody_Moskit.description>一种冲压发动机推进的超音速反舰导弹。末段贴着海面飞行，近防系统只剩几秒钟能反应。\n\n可装配弹头、制导、推进与载荷，出厂时配备反舰雷达导引头。</DMSE_MissileBody_Moskit.description>
+  <DMSE_MissileBody_Moskit.description>一种冲压发动机推进的超音速反舰导弹。末段贴着海面飞行，近防系统只剩几秒钟能反应。</DMSE_MissileBody_Moskit.description>
   <DMSE_MissileBody_Oniks.label>先进反舰巡航导弹弹体</DMSE_MissileBody_Oniks.label>
-  <DMSE_MissileBody_Oniks.description>一种以火箭助推、冲压发动机巡航的先进反舰巡航导弹。比旧式超音速导弹更快、更难探测、射程也更远，倾斜发射架与垂直发射井都能发射。\n\n可装配弹头、制导、推进与载荷，出厂时配备反舰雷达导引头。</DMSE_MissileBody_Oniks.description>
+  <DMSE_MissileBody_Oniks.description>一种以火箭助推、冲压发动机巡航的先进反舰巡航导弹。比旧式超音速导弹更快、更难探测、射程也更远，倾斜发射架与垂直发射井都能发射。</DMSE_MissileBody_Oniks.description>
   <DMSE_MissileBody_Yj.label>高超音速反舰导弹弹体</DMSE_MissileBody_Yj.label>
-  <DMSE_MissileBody_Yj.description>一种以火箭助推、冲压发动机巡航的高超音速反舰导弹。雷达信号小、末段飞得极低，防御方几乎没有反应时间。\n\n可装配弹头、制导、推进与载荷，出厂时配备反舰雷达导引头。</DMSE_MissileBody_Yj.description>
+  <DMSE_MissileBody_Yj.description>一种以火箭助推、冲压发动机巡航的高超音速反舰导弹。雷达信号小、末段飞得极低，防御方几乎没有反应时间。</DMSE_MissileBody_Yj.description>
   <DMSE_MissileBody_Tochka.label>战术弹道导弹弹体</DMSE_MissileBody_Tochka.label>
-  <DMSE_MissileBody_Tochka.description>一种固体燃料战术弹道导弹。比早期火箭更准、准备也快得多，但射程远不及战略导弹。\n\n可装配弹头、制导、推进与载荷，出厂时配备惯性制导。</DMSE_MissileBody_Tochka.description>
+  <DMSE_MissileBody_Tochka.description>一种固体燃料战术弹道导弹。比早期火箭更准、准备也快得多，但射程远不及战略导弹。</DMSE_MissileBody_Tochka.description>
   <!-- EN: re-entry vehicle -->
   <DMSE_MissileBody_ReentryVehicle.label>重返载具</DMSE_MissileBody_ReentryVehicle.label>
   <DMSE_MissileBody_ReentryVehicle.description>从战略导弹的弹头母舱释放的单枚弹头。沿弹道落下，带着运载它的导弹的战斗部与制导。</DMSE_MissileBody_ReentryVehicle.description>

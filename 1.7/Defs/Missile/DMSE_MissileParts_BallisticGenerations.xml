@@ -76,7 +76,7 @@
     <defName>DMSE_AdvBallistic_Guidance_Stellar</defName>
     <label>stellar-inertial guidance</label>
     <designWord>Stellar</designWord>
-    <description>Inertial guidance corrected by star sightings during flight, cutting dispersion to almost nothing. It has no terminal seeker, so a moving target is still missed. Impacts scatter around the center of the target map. It does not lock onto buildings or creatures.</description>
+    <description>Inertial guidance corrected by star sightings during flight, cutting dispersion to almost nothing. It has no terminal seeker, so it always lands near the center of the target map.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_AdvancedBallistic</li>

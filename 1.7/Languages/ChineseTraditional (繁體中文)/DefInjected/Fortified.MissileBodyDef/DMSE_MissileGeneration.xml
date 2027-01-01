@@ -6,25 +6,25 @@
 
 
   <DMSE_MissileBody_AdvancedBallistic.label>先進彈道導彈彈體</DMSE_MissileBody_AdvancedBallistic.label>
-  <DMSE_MissileBody_AdvancedBallistic.description>一種多級推進的固態燃料戰略導彈。在發射後會爬升到太空邊緣然後釋放彈頭再入大氣層投向目標。\n\n直接在發射塔或發射井上裝配。</DMSE_MissileBody_AdvancedBallistic.description>
+  <DMSE_MissileBody_AdvancedBallistic.description>一種多級推進的固態燃料戰略導彈。在發射後會爬升到太空邊緣然後釋放彈頭再入大氣層投向目標。</DMSE_MissileBody_AdvancedBallistic.description>
 
   <DMSE_MissileBody_AdvancedCruise.label>先進巡航導彈彈體</DMSE_MissileBody_AdvancedCruise.label>
-  <DMSE_MissileBody_AdvancedCruise.description>一種先進的匿蹤巡航導彈。能夠透過對地探測器來沿著地形低空飛行，精度優秀且能夠避開雷達的搜索。\n\n可裝配彈頭、導引、推進與酬載。</DMSE_MissileBody_AdvancedCruise.description>
+  <DMSE_MissileBody_AdvancedCruise.description>一種先進的匿蹤巡航導彈。能夠透過對地探測器來沿著地形低空飛行，精度優秀且能夠避開雷達的搜索。</DMSE_MissileBody_AdvancedCruise.description>
 
   <DMSE_MissileBody_Maverick.label>對地攻擊導彈彈體</DMSE_MissileBody_Maverick.label>
-  <DMSE_MissileBody_Maverick.description>一種輕型對地攻擊導彈彈體，用來把重型彈頭準確送到單一目標上。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_Maverick.description>
+  <DMSE_MissileBody_Maverick.description>一種輕型對地攻擊導彈彈體，用來把重型彈頭準確送到單一目標上。</DMSE_MissileBody_Maverick.description>
   <DMSE_MissileBody_Sparrow.label>先進防空導彈彈體</DMSE_MissileBody_Sparrow.label>
-  <DMSE_MissileBody_Sparrow.description>一種細長的半主動雷達導引導彈。即使在急轉彎時也能持續追隨火控雷達的訊號，攔截命中率遠高於舊式導彈。\n\n可裝配彈頭、導引與酬載。</DMSE_MissileBody_Sparrow.description>
+  <DMSE_MissileBody_Sparrow.description>一種細長的半主動雷達導引導彈。即使在急轉彎時也能持續追隨火控雷達的訊號，攔截命中率遠高於舊式導彈。</DMSE_MissileBody_Sparrow.description>
   <DMSE_MissileBody_Volna.label>中型防空導彈彈體</DMSE_MissileBody_Volna.label>
-  <DMSE_MissileBody_Volna.description>一種帶有大型固體助推器的兩節式防空導彈，由火控雷達以無線電指令導引。重型彈頭彌補了導引的粗糙，接戰距離也比多數輕型導彈更遠。\n\n可裝配彈頭與推進。導引為內建，無法更換。</DMSE_MissileBody_Volna.description>
+  <DMSE_MissileBody_Volna.description>一種帶有大型固體助推器的兩節式防空導彈，由火控雷達以無線電指令導引。重型彈頭彌補了導引的粗糙，接戰距離也比多數輕型導彈更遠。\n\n導引為內建，無法更換。</DMSE_MissileBody_Volna.description>
   <DMSE_MissileBody_Moskit.label>超音速反艦導彈彈體</DMSE_MissileBody_Moskit.label>
-  <DMSE_MissileBody_Moskit.description>一種衝壓引擎推進的超音速反艦導彈。末段貼著海面飛行，近迫防禦只剩幾秒鐘能反應。\n\n可裝配彈頭、導引、推進與酬載，出廠時配備反艦雷達尋標器。</DMSE_MissileBody_Moskit.description>
+  <DMSE_MissileBody_Moskit.description>一種衝壓引擎推進的超音速反艦導彈。末段貼著海面飛行，近迫防禦只剩幾秒鐘能反應。</DMSE_MissileBody_Moskit.description>
   <DMSE_MissileBody_Oniks.label>先進反艦巡航導彈彈體</DMSE_MissileBody_Oniks.label>
-  <DMSE_MissileBody_Oniks.description>一種以火箭助推、衝壓引擎巡航的先進反艦巡航導彈。比舊式超音速導彈更快、更難偵測、射程也更遠，傾斜發射架與垂直發射井都能發射。\n\n可裝配彈頭、導引、推進與酬載，出廠時配備反艦雷達尋標器。</DMSE_MissileBody_Oniks.description>
+  <DMSE_MissileBody_Oniks.description>一種以火箭助推、衝壓引擎巡航的先進反艦巡航導彈。比舊式超音速導彈更快、更難偵測、射程也更遠，傾斜發射架與垂直發射井都能發射。</DMSE_MissileBody_Oniks.description>
   <DMSE_MissileBody_Yj.label>高超音速反艦導彈彈體</DMSE_MissileBody_Yj.label>
-  <DMSE_MissileBody_Yj.description>一種以火箭助推、衝壓引擎巡航的高超音速反艦導彈。雷達訊號小、末段飛得極低，防禦方幾乎沒有反應時間。\n\n可裝配彈頭、導引、推進與酬載，出廠時配備反艦雷達尋標器。</DMSE_MissileBody_Yj.description>
+  <DMSE_MissileBody_Yj.description>一種以火箭助推、衝壓引擎巡航的高超音速反艦導彈。雷達訊號小、末段飛得極低，防禦方幾乎沒有反應時間。</DMSE_MissileBody_Yj.description>
   <DMSE_MissileBody_Tochka.label>戰術彈道導彈彈體</DMSE_MissileBody_Tochka.label>
-  <DMSE_MissileBody_Tochka.description>一種固態燃料戰術彈道導彈。比早期火箭更準、準備也快得多，但射程遠不及戰略導彈。\n\n可裝配彈頭、導引、推進與酬載，出廠時配備慣性導引。</DMSE_MissileBody_Tochka.description>
+  <DMSE_MissileBody_Tochka.description>一種固態燃料戰術彈道導彈。比早期火箭更準、準備也快得多，但射程遠不及戰略導彈。</DMSE_MissileBody_Tochka.description>
   <!-- EN: re-entry vehicle -->
   <DMSE_MissileBody_ReentryVehicle.label>重返載具</DMSE_MissileBody_ReentryVehicle.label>
   <DMSE_MissileBody_ReentryVehicle.description>從戰略導彈的彈頭匯流排釋放的單枚彈頭。沿彈道落下，帶著運載它的導彈的戰鬥部與導引。</DMSE_MissileBody_ReentryVehicle.description>

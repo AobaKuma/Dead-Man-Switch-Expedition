@@ -8,7 +8,7 @@
   <DMSE_Warhead_EMP.label>EMP 彈頭</DMSE_Warhead_EMP.label>
   <DMSE_Warhead_EMP.description>一枚電磁脈衝彈頭，能在大範圍內癱瘓機械體與電子設備，但不會造成致命爆炸。</DMSE_Warhead_EMP.description>
   <DMSE_Guidance_Inertial.label>慣性導引</DMSE_Guidance_Inertial.label>
-  <DMSE_Guidance_Inertial.description>沒有目標辨識、也沒有末端導引的慣性導引。落點散布在目標地圖中央附近，不會鎖定建築或生物。</DMSE_Guidance_Inertial.description>
+  <DMSE_Guidance_Inertial.description>沒有目標辨識、也沒有末端導引的慣性導引。落點散布在目標地圖中央附近。</DMSE_Guidance_Inertial.description>
   <DMSE_Guidance_Precision.label>電視制導</DMSE_Guidance_Precision.label>
   <DMSE_Guidance_Precision.description>一種透過資料鏈由操作員操控的電視尋標器。導彈抵達目標地圖時遊戲會暫停並可選擇落點，散布也大幅縮小。</DMSE_Guidance_Precision.description>
   <DMSE_Guidance_EMSignal.label>電磁訊號導引頭</DMSE_Guidance_EMSignal.label>
@@ -60,7 +60,7 @@
   <DMSE_AdvCruise_Warhead_Penetrator.label>硬目標穿透彈頭</DMSE_AdvCruise_Warhead_Penetrator.label>
   <DMSE_AdvCruise_Warhead_Penetrator.description>一種高密度鎢製穿透體，能貫穿厚頂與上方山體後在內部引爆。</DMSE_AdvCruise_Warhead_Penetrator.description>
   <DMSE_AdvCruise_Guidance_TerrainMatch.label>地形比對導引</DMSE_AdvCruise_Guidance_TerrainMatch.label>
-  <DMSE_AdvCruise_Guidance_TerrainMatch.description>把下方地形與預存地圖比對的導引方式，落點散布非常小。飛行中無法更改目標，也沒有末端導引，目標一旦移動就會落空。落點散布在目標中心附近。</DMSE_AdvCruise_Guidance_TerrainMatch.description>
+  <DMSE_AdvCruise_Guidance_TerrainMatch.description>把下方地形與預存地圖比對的導引方式，落點散布非常小。飛行中無法更改目標，也沒有末端導引，目標一旦移動就會落空。</DMSE_AdvCruise_Guidance_TerrainMatch.description>
   <DMSE_AdvCruise_Guidance_Datalink.label>雙向資料鏈</DMSE_AdvCruise_Guidance_Datalink.label>
   <DMSE_AdvCruise_Guidance_Datalink.description>一套雙向衛星資料鏈。抵達目標地圖時能夠讓你選擇末端落點。精度非常高但需要額外的火控通道占用。</DMSE_AdvCruise_Guidance_Datalink.description>
   <DMSE_AdvCruise_Propulsion_Turbofan.label>渦輪扇續航引擎</DMSE_AdvCruise_Propulsion_Turbofan.label>
@@ -76,7 +76,7 @@
   <DMSE_AdvBallistic_Warhead_LowYield.label>低當量彈頭</DMSE_AdvBallistic_Warhead_LowYield.label>
   <DMSE_AdvBallistic_Warhead_LowYield.description>一枚縮小成戰術用途的核彈頭。在核火球產生之後，高溫衝擊波會夷平周圍區域，短暫的延燒再把它點燃。輻射落塵幾乎可以忽略不計。</DMSE_AdvBallistic_Warhead_LowYield.description>
   <DMSE_AdvBallistic_Guidance_Stellar.label>星光慣性導引</DMSE_AdvBallistic_Guidance_Stellar.label>
-  <DMSE_AdvBallistic_Guidance_Stellar.description>飛行途中以觀星修正的慣性導引，幾乎沒有落點散布。但沒有末端尋標器，目標一旦移動仍會落空。落點散布在目標地圖中央附近，不會鎖定建築或生物。</DMSE_AdvBallistic_Guidance_Stellar.description>
+  <DMSE_AdvBallistic_Guidance_Stellar.description>飛行途中以觀星修正的慣性導引，幾乎沒有落點散布。但沒有末端尋標器，只會落在目標地圖中央附近。</DMSE_AdvBallistic_Guidance_Stellar.description>
   <DMSE_AdvBallistic_Payload_Penaids.label>突防誘餌</DMSE_AdvBallistic_Payload_Penaids.label>
   <DMSE_AdvBallistic_Payload_Penaids.description>隨彈頭一起釋放的箔條、雷達誘餌與匿蹤罩。導彈在來襲途中看起來小得多，敵方雷達發現得更晚，反應時間也更短。</DMSE_AdvBallistic_Payload_Penaids.description>
   <DMSE_AdvBallistic_Payload_MIRV.label>多彈頭重返載具</DMSE_AdvBallistic_Payload_MIRV.label>
@@ -87,7 +87,7 @@
   <DMSE_Light_Guidance_SemiActive.label>半主動雷達導引頭</DMSE_Light_Guidance_SemiActive.label>
   <DMSE_Light_Guidance_SemiActive.description>一種追蹤火控雷達照射目標反射波的半主動雷達尋標器。專為攔截設計；對地攻擊時改用散布很小的慣性導引。</DMSE_Light_Guidance_SemiActive.description>
   <DMSE_Guidance_ActiveRadar.label>主動雷達尋標器</DMSE_Guidance_ActiveRadar.label>
-  <DMSE_Guidance_ActiveRadar.description>一種射後不理的主動雷達尋標器。會鎖定佔地最大的敵方建築；沒有建築時鎖定體型最大的敵方生物，都找不到則改用慣性導引。具備末端導引能力。</DMSE_Guidance_ActiveRadar.description>
+  <DMSE_Guidance_ActiveRadar.description>一種射後不理的主動雷達尋標器。會鎖定佔地最大的敵方建築；沒有建築時鎖定體型最大的敵方生物，都找不到則改用慣性導引。</DMSE_Guidance_ActiveRadar.description>
   <DMSE_Ballistic_Payload_BunkerBuster.label>反碉堡酬載</DMSE_Ballistic_Payload_BunkerBuster.label>
   <DMSE_Ballistic_Payload_BunkerBuster.description>一種強化外殼、延時引信的穿透裝藥。能鑽穿厚岩頂後在內部引爆，摧毀附近的建築。\n\n沒有它或穿透彈頭時，擊中山體的導彈只會在岩石表面爆炸，尋標器也會忽略厚頂之下的目標。</DMSE_Ballistic_Payload_BunkerBuster.description>
   <!-- EN: MIRV with decoys -->

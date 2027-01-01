@@ -6,7 +6,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Shahed</expandingIconPath>
     <designWord>Loiter</designWord>
     <namer>DMSE_Namer_Shahed</namer>
-    <description>A cheap delta-wing attack drone with a piston engine. It is slow and carries a small warhead, but it can fly a very long way.\n\nWithout a TV guidance module, it strikes somewhere around the center of the target map. The module lets you pick the impact point, but uses an extra fire-control channel. Cannot track moving targets.</description>
+    <description>A cheap delta-wing attack drone with a piston engine. It is slow and carries a small warhead, but it can fly a very long way.</description>
     <sizeClass>Loitering</sizeClass>
     <launchMode>Tilt</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -137,7 +137,7 @@
     <defName>DMSE_Shahed_Guidance_Inertial</defName>
     <label>inertial guidance</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>Standard inertial guidance with no target recognition or terminal guidance. Uses one fire-control channel. Impacts scatter around the center of the target map. It does not lock onto buildings or creatures.</description>
+    <description>Standard inertial guidance with no target recognition or terminal guidance. Impacts scatter around the center of the target map.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Shahed</li>
@@ -148,7 +148,7 @@
     <defName>DMSE_Shahed_Guidance_TV</defName>
     <label>TV guidance</label>
     <designWord>TV</designWord>
-    <description>An optional TV guidance module. When the drone reaches the target map, you choose the impact point. Uses two fire-control channels instead of one. Enemy drones with this module use inertial guidance instead.</description>
+    <description>An optional TV guidance module. When the drone reaches the target map, you choose the impact point. Uses two fire-control channels. Enemy drones with this module use inertial guidance instead.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Shahed</li>
@@ -165,7 +165,7 @@
     <defName>DMSE_Shahed_Guidance_RadarHoming</defName>
     <label>radar-homing seeker</label>
     <designWord>Radar</designWord>
-    <description>A passive seeker that homes on radar emissions only. It locks onto the most powerful enemy radar that is switched on; if there is no radar to lock, it reports no target instead of falling back to a power grid. Combine it with a loiter flight control to keep the drone waiting overhead until a radar comes on. Passive acoustic mirrors are invisible to it.</description>
+    <description>A passive seeker that locks onto the most powerful enemy radar that is switched on. If there is no radar to lock, it does not pick another target. Combine it with a loiter flight control to keep the drone waiting overhead until a radar comes on.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Shahed</li>

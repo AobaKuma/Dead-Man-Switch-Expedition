@@ -9,7 +9,7 @@
   <DMSE_Building_UAVLauncher.label>無人機發射軌</DMSE_Building_UAVLauncher.label>
   <DMSE_Building_UAVLauncher.description>彈射輕型固定翼無人機、並在兩次出擊之間整補它的傾斜發射軌。前方的格子與上空必須淨空。</DMSE_Building_UAVLauncher.description>
   <DMSE_UAVGroundStation.label>無人機地面控制站</DMSE_UAVGroundStation.label>
-  <DMSE_UAVGroundStation.description>控制飛行中固定翼無人機的資料鏈終端，能同時與 6 個世界格內的兩架無人機保持聯繫。\n\n同地圖上每台通電的戰情終端多提供一個控制通道。</DMSE_UAVGroundStation.description>
+  <DMSE_UAVGroundStation.description>控制飛行中固定翼無人機的資料鏈終端，能同時與 16 個世界格內的兩架無人機保持聯繫。\n\n同地圖上每台通電的戰情終端多提供一個控制通道。</DMSE_UAVGroundStation.description>
   <DMSE_Landing_UAVLight_Net.label>輕型固定翼無人機（撞網回收中）</DMSE_Landing_UAVLight_Net.label>
   <DMSE_Building_UAVRecoveryNet.label>無人機回收網</DMSE_Building_UAVRecoveryNet.label>
   <DMSE_Building_UAVRecoveryNet.description>架在兩根桅桿上的高網，用來接住返航的輕型固定翼無人機。前方的進場走廊必須淨空。</DMSE_Building_UAVRecoveryNet.description>

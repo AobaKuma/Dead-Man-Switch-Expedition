@@ -5,7 +5,7 @@
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_LegacyLoiter</defName>
     <label>legacy loitering munition</label>
-    <description>An early pulsejet loitering munition flown along a preset heading by a clockwork autopilot. It is slow, loud and inaccurate, but simple enough to build from little more than steel and fuel.\n\nFired from a launch rail. Comes in a fixed configuration.</description>
+    <description>An early pulsejet loitering munition flown along a preset heading by a clockwork autopilot. It is slow, loud and inaccurate, but simple enough to build from little more than steel and fuel.</description>
     <descriptionHyperlinks>
       <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
       <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>
@@ -69,7 +69,7 @@
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_Rheintochter</defName>
     <label>legacy interceptor loitering munition</label>
-    <description>An early guided interceptor with four oversized fins and a radio command link. After launch it circles over the target area until an operator steers it onto an incoming threat. It is slow and rarely hits, but it is a true guided interceptor.\n\nFired by the fire-control network. Comes in a fixed configuration.</description>
+    <description>An early guided interceptor with four oversized fins and a radio command link. After launch it circles over the target area until an operator steers it onto an incoming threat. It is slow and rarely hits, but it is a true guided interceptor.\n\nFired by the fire-control network.</description>
     <descriptionHyperlinks>
       <ThingDef>DMSE_Building_LoiteringLauncher</ThingDef>
       <ThingDef>DMSE_Building_RotaryLauncher</ThingDef>

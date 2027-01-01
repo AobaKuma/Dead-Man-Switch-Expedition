@@ -8,7 +8,7 @@
   <RecipeDef ParentName="DMSE_MicroGrav_Recipe">
     <defName>DMSE_Make_Graphene_Chemfuel</defName>
     <label>Make Graphene with Chemfuel</label>
-    <description>Producing a small amount of graphene materials using Chemfuel and wood.</description>
+    <description>Producing a small amount of graphene materials using Chemfuel.</description>
     <jobString>Producing.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
@@ -47,7 +47,7 @@
   <RecipeDef ParentName="DMSE_MicroGrav_Recipe">
     <defName>DMSE_Make_GrapheneMass_Chemfuel</defName>
     <label>Make Graphene with Chemfuel x4</label>
-    <description>Producing a large amount of graphene materials using Chemfuel and wood.</description>
+    <description>Producing a large amount of graphene materials using Chemfuel.</description>
     <jobString>Producing.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
@@ -86,7 +86,7 @@
   <RecipeDef ParentName="DMSE_MicroGrav_Recipe">
     <defName>DMSE_Make_Graphene_WoodLog</defName>
     <label>Make graphene with wood</label>
-    <description>Producing a small amount of graphene materials using Chemfuel and wood.</description>
+    <description>Producing a small amount of graphene materials using wood.</description>
     <jobString>Producing.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
@@ -125,7 +125,7 @@
   <RecipeDef ParentName="DMSE_MicroGrav_Recipe">
     <defName>DMSE_Make_GrapheneMass_WoodLog</defName>
     <label>Make graphene with wood x4</label>
-    <description>Producing a large amount of graphene materials using Chemfuel and wood.</description>
+    <description>Producing a large amount of graphene materials using wood.</description>
     <jobString>Producing.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>

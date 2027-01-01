@@ -14,7 +14,7 @@
   <ThingDef ParentName="DMSE_ResourceBase">
     <defName>DMSE_Missile_AdvancedCruise</defName>
     <label>advanced cruise missile</label>
-    <description>A stealthy cruise missile that hugs the terrain at low altitude.\n\nComes with a penetrating warhead, terrain-matching guidance and a turbofan engine. The parts can be changed in the assembly tab.</description>
+    <description>A stealthy cruise missile that hugs the terrain at low altitude.</description>
     <descriptionHyperlinks>
       <ThingDef>DMSE_Building_Scorer</ThingDef>
       <ThingDef>DMSE_CruiseMissileRack</ThingDef>

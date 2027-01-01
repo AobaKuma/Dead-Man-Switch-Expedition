@@ -5,7 +5,7 @@
   <DMSE_Tips.tips.2>导弹发射架需要装填导弹才能使用。</DMSE_Tips.tips.2>
   <DMSE_Tips.tips.3>近防系统是殖民地防御的最后一道防线，只在目标进入末端窗口后才开火，留给它的时间并不多。</DMSE_Tips.tips.3>
   <DMSE_Tips.tips.4>部分老旧的雷达与发射系统需要人工操作；虽然还能用，但还是尽早淘汰为好。</DMSE_Tips.tips.4>
-  <DMSE_Tips.tips.5>相隔 600 ticks 内抵达的目标会合并；目标越多，预警越短。</DMSE_Tips.tips.5>
+  <DMSE_Tips.tips.5>相隔 10 秒 内抵达的目标会合并；目标越多，预警越短。</DMSE_Tips.tips.5>
   <DMSE_Tips.tips.6>火炮在超视距打击时会借用火控通道来跟踪修正弹道，因此大规模炮击会占用火控通道。</DMSE_Tips.tips.6>
   <DMSE_Tips.tips.7>开机中的雷达会产生明显的电磁信号，因而被反辐射导弹锁定；平时最好关闭你的主要雷达。</DMSE_Tips.tips.7>
   <DMSE_Tips.tips.8>导弹的干扰箔条不需要额外装填。</DMSE_Tips.tips.8>

@@ -2,7 +2,7 @@
 <LanguageData>
 
   <DMSE_Missile_AdvancedCruise.label>先進巡航導彈</DMSE_Missile_AdvancedCruise.label>
-  <DMSE_Missile_AdvancedCruise.description>一種沿地形低空飛行的匿蹤巡航導彈。\n\n出廠配備穿透彈頭、地形匹配導引與渦輪扇引擎，可在裝配分頁更換部件。</DMSE_Missile_AdvancedCruise.description>
+  <DMSE_Missile_AdvancedCruise.description>一種沿地形低空飛行的匿蹤巡航導彈。</DMSE_Missile_AdvancedCruise.description>
 
   <DMSE_Missile_Maverick.label>對地攻擊導彈</DMSE_Missile_Maverick.label>
   <DMSE_Missile_Maverick.description>一種配備電視與紅外線尋標器的輕型對地攻擊導彈。適合用於摧毀單一特定目標。</DMSE_Missile_Maverick.description>

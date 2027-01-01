@@ -2,7 +2,7 @@
 <LanguageData>
 
   <DMSE_Missile_AdvancedCruise.label>先进巡航导弹</DMSE_Missile_AdvancedCruise.label>
-  <DMSE_Missile_AdvancedCruise.description>一种沿地形低空飞行的隐身巡航导弹。\n\n出厂配备穿透弹头、地形匹配制导与涡轮风扇发动机，可在装配分页更换部件。</DMSE_Missile_AdvancedCruise.description>
+  <DMSE_Missile_AdvancedCruise.description>一种沿地形低空飞行的隐身巡航导弹。</DMSE_Missile_AdvancedCruise.description>
 
   <DMSE_Missile_Maverick.label>对地攻击导弹</DMSE_Missile_Maverick.label>
   <DMSE_Missile_Maverick.description>一种配备电视与红外导引头的轻型对地攻击导弹。適合用於摧毁单一特定目标。</DMSE_Missile_Maverick.description>

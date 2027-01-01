@@ -6,7 +6,6 @@
   <DMSE.MissileBase.LocalMonitoring>Position detected</DMSE.MissileBase.LocalMonitoring>
   <DMSE.MissileBase.RelocationIn>Position relocating in: {0}</DMSE.MissileBase.RelocationIn>
   <DMSE.MissileBase.ReentryBlockedIn>Ground access denied: enemy regrouping ({0})</DMSE.MissileBase.ReentryBlockedIn>
-  <DMSE.MissileBase.SiteDesc>A mobile tactical ballistic missile launch position equipped with fire control radar and missile launchers. The position will relocate after completing its mission.</DMSE.MissileBase.SiteDesc>
 
 
 
@@ -24,52 +23,32 @@
   <!-- Building rename (button drawn by Patch_InspectPaneRename; uses vanilla Dialog_Rename) -->
 
 
-  <DMSE.Cannot.Reason.Null>Cannot transfer: ship state invalid.</DMSE.Cannot.Reason.Null>
-  <DMSE.Cannot.Reason.NotInSpace>Cannot transfer: must be in space.</DMSE.Cannot.Reason.NotInSpace>
-  <DMSE.Cannot.Reason.TransferThruster>Cannot transfer: transfer thrusters {0}/{1}.</DMSE.Cannot.Reason.TransferThruster>
-  <DMSE.Cannot.Reason.NoFusionCore>Cannot transfer: no Fusion core connected.</DMSE.Cannot.Reason.NoFusionCore>
-  <DMSE.Cannot.Reason.NoFuel>Cannot transfer: no fuel.</DMSE.Cannot.Reason.NoFuel>
-
-  <DMSE.Disabled.DestinationOccupied>Cannot transfer: destination occupied.</DMSE.Disabled.DestinationOccupied>
-  <DMSE.Disabled.TargetedSurface>Cannot transfer: destination must be in space.</DMSE.Disabled.TargetedSurface>
 
 
-  <DMSE_ShipWarmUpBegin>Fusion core heating up. Launching procedure in 6...</DMSE_ShipWarmUpBegin>
+
 
   <DMSE.Impact.Ending.Intro>The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact.</DMSE.Impact.Ending.Intro>
-  <DMSE.Impact.Ending.Outro>Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world.</DMSE.Impact.Ending.Outro>
   <DMSE.Impact.Ending.Aboard>We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact.</DMSE.Impact.Ending.Aboard>
 
   <DMSE.Impact.Ending.FleetFailed.Outro>After assessing the damage, colonial fleet command could only evacuate surface survivors. The projected terraforming cost forced the fleet to abandon development of this planet. Whatever the purpose behind it, both the fleet and this world will remember this impact forever.</DMSE.Impact.Ending.FleetFailed.Outro>
 
-  <DMSE.Impact.Planetkiller.Ending.Intro>The gravship cut across the sky, every thermonuclear engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface.</DMSE.Impact.Planetkiller.Ending.Intro>
-  <DMSE.Impact.Planetkiller.Ending.Outro>This was heavenly fire, a supreme judgment said in sacred texts to belong only to gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years.</DMSE.Impact.Planetkiller.Ending.Outro>
-  <DMSE.Impact.Planetkiller.Ending.Aboard>No one could survive a cataclysm of this scale.</DMSE.Impact.Planetkiller.Ending.Aboard>
 
   <DMSE_Crater>{0} Crater</DMSE_Crater>
   <DMSE.Impact.TimelineDisturbed>Records speak of {0}, but in this timeline that impact never happened.</DMSE.Impact.TimelineDisturbed>
   
-  <DMS_Exist>Map visible countdown:{0}</DMS_Exist>
-
-
-
-  <DMSE.BVR.Settings.InterceptFxDensity0>Low</DMSE.BVR.Settings.InterceptFxDensity0>
-  <DMSE.BVR.Settings.InterceptFxDensity1>Medium</DMSE.BVR.Settings.InterceptFxDensity1>
-  <DMSE.BVR.Settings.InterceptFxDensity2>High</DMSE.BVR.Settings.InterceptFxDensity2>
 
 
 
 
-  <DMSE.MissileInventory.Pending>assembly pending</DMSE.MissileInventory.Pending>
+
+
+
 
   <!-- ==================== Ballistic silo (CompMissileLauncher_Ballistic) ==================== -->
 
   <!-- ==================== Artillery strike (CompArtilleryStrike) ==================== -->
   <!-- Disabled / error reasons -->
-  <DMSE.Artillery.TooClose>Target is too close: minimum range is {0} cells.</DMSE.Artillery.TooClose>
-  <DMSE.Artillery.NoFireControl>No fire control radar with a free guidance channel available.</DMSE.Artillery.NoFireControl>
   <!-- Inspect strings -->
-  <DMSE.Artillery.Ready>Artillery: ready to fire</DMSE.Artillery.Ready>
 
   <!-- PlaceWorker -->
 

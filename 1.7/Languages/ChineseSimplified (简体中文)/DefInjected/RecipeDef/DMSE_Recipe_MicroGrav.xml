@@ -18,28 +18,28 @@
   <!-- EN: Make Graphene with Chemfuel -->
   <DMSE_Make_Graphene_Chemfuel.label>使用化学燃料制作石墨烯</DMSE_Make_Graphene_Chemfuel.label>
   <!-- EN: Producing a small amount of graphene materials using Chemfuel and wood. -->
-  <DMSE_Make_Graphene_Chemfuel.description>使用化学燃料与木材生产少量石墨烯材料。</DMSE_Make_Graphene_Chemfuel.description>
+  <DMSE_Make_Graphene_Chemfuel.description>使用化学燃料生产少量石墨烯材料。</DMSE_Make_Graphene_Chemfuel.description>
   <!-- EN: Producing. -->
   <DMSE_Make_Graphene_Chemfuel.jobString>正在生产石墨烯</DMSE_Make_Graphene_Chemfuel.jobString>
   
   <!-- EN: Make graphene with wood -->
   <DMSE_Make_Graphene_WoodLog.label>使用木材制作石墨烯</DMSE_Make_Graphene_WoodLog.label>
   <!-- EN: Producing a small amount of graphene materials using Chemfuel and wood. -->
-  <DMSE_Make_Graphene_WoodLog.description>使用化学燃料与木材生产少量石墨烯材料。</DMSE_Make_Graphene_WoodLog.description>
+  <DMSE_Make_Graphene_WoodLog.description>使用木材生产少量石墨烯材料。</DMSE_Make_Graphene_WoodLog.description>
   <!-- EN: Producing. -->
   <DMSE_Make_Graphene_WoodLog.jobString>正在生产石墨烯</DMSE_Make_Graphene_WoodLog.jobString>
   
   <!-- EN: Make Graphene with Chemfuel x4 -->
   <DMSE_Make_GrapheneMass_Chemfuel.label>使用化学燃料制作石墨烯x4</DMSE_Make_GrapheneMass_Chemfuel.label>
   <!-- EN: Producing a large amount of graphene materials using Chemfuel and wood. -->
-  <DMSE_Make_GrapheneMass_Chemfuel.description>使用化学燃料与木材生产大量石墨烯材料。</DMSE_Make_GrapheneMass_Chemfuel.description>
+  <DMSE_Make_GrapheneMass_Chemfuel.description>使用化学燃料生产大量石墨烯材料。</DMSE_Make_GrapheneMass_Chemfuel.description>
   <!-- EN: Producing. -->
   <DMSE_Make_GrapheneMass_Chemfuel.jobString>正在生产石墨烯</DMSE_Make_GrapheneMass_Chemfuel.jobString>
   
   <!-- EN: Make graphene with wood x4 -->
   <DMSE_Make_GrapheneMass_WoodLog.label>使用木材制作石墨烯x4</DMSE_Make_GrapheneMass_WoodLog.label>
   <!-- EN: Producing a large amount of graphene materials using Chemfuel and wood. -->
-  <DMSE_Make_GrapheneMass_WoodLog.description>使用化学燃料与木材生产大量石墨烯材料。</DMSE_Make_GrapheneMass_WoodLog.description>
+  <DMSE_Make_GrapheneMass_WoodLog.description>使用木材生产大量石墨烯材料。</DMSE_Make_GrapheneMass_WoodLog.description>
   <!-- EN: Producing. -->
   <DMSE_Make_GrapheneMass_WoodLog.jobString>正在生产石墨烯</DMSE_Make_GrapheneMass_WoodLog.jobString>
   

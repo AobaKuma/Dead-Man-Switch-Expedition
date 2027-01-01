@@ -14,7 +14,7 @@
   <!-- EN: structural anchor pile -->
   <DMSE_StructuralPileVacuum.label>结构固定桩</DMSE_StructuralPileVacuum.label>
   <!-- EN: see 1.6/Defs/ThingDefs_Buildings/DMSE_TransferFlight.xml -->
-  <DMSE_StructuralPileVacuum.description>一种大型金属强化结构，用来确保在移动小行星及轨道平台等天体结构的过程中不会因为受力变化而产生大规模崩塌。每个固定桩都能够将半径内的地板结构固定，并能够通过钢架结构连结相邻范围的固定桩来形成一个可被大型推进器移动的结构网络，通过这种方式能够有效且安全地将小行星及轨道平台重新部署到新的位置上。也能够将其作为轨道上的移动基地。\n\n只能建造在太空中。</DMSE_StructuralPileVacuum.description>
+  <DMSE_StructuralPileVacuum.description>一种大型金属强化结构，用来确保在移动小行星及轨道平台等天体结构的过程中不会因为受力变化而产生大规模崩塌。每个固定桩都能够将半径内的地板结构固定，并能够通过钢架结构连结相邻范围的固定桩来形成一个可被大型推进器移动的结构网络，也能作为轨道上的移动基地。\n\n只能建造在太空中。</DMSE_StructuralPileVacuum.description>
 
   <!-- EN: chemical transfer engine -->
   <DMSE_ChemicalTransferEngine.label>化学转移引擎</DMSE_ChemicalTransferEngine.label>

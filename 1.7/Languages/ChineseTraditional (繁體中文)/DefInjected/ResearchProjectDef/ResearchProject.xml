@@ -3,15 +3,15 @@
   
   <!-- EN: Aerospace Applications -->
   <DMSE_Aerospace.label>航太應用</DMSE_Aerospace.label>
-  <DMSE_Aerospace.description>透過規模化生產鉭鎢合金與石墨烯，並研究這些特種材料在航太與微電子領域的應用。\n\n解鎖重力船與軌道星艦使用的核熱推進引擎及軌道電子戰隱蔽設備。</DMSE_Aerospace.description>
+  <DMSE_Aerospace.description>透過規模化生產鉭鎢合金與石墨烯，並研究這些特種材料在航太與微電子領域的應用。</DMSE_Aerospace.description>
   
   <!-- EN: Carbon synthesis -->
   <DMSE_Carbohydrate.label>碳合成</DMSE_Carbohydrate.label>
-  <DMSE_Carbohydrate.description>透過工業規模的有機反應來將二氧化碳與水轉換為有機生物質，這樣相當於把空氣變成糧食的技術早在第三次世界大戰前便已經達到商業化運行的水平，其能量轉換效率相當於傳統農業的八到三十倍。\n\n透過該研究解鎖建造生物反應器，能夠透過消耗電能與石墨烯來合成澱粉與醣類等有機物質組成的碳水化合物。</DMSE_Carbohydrate.description>
+  <DMSE_Carbohydrate.description>透過工業規模的有機反應來將二氧化碳與水轉換為有機生物質，這樣相當於把空氣變成糧食的技術早在第三次世界大戰前便已經達到商業化運行的水平，其能量轉換效率相當於傳統農業的八到三十倍。</DMSE_Carbohydrate.description>
   
   <!-- EN: Microgravity Manufacturing -->
   <DMSE_Microgravity.label>微重力生產</DMSE_Microgravity.label>
-  <DMSE_Microgravity.description>在微重力環境下的增材打印能夠做到遠比重力環境下所能做的還要複雜與精確。脫離了重力這個人類習以為常的影響因素，人類對於各類材料學與加工製造業的許多基本認知也受到了極大的影響。\n\n透過該研究解鎖建造一種在微重力環境下加工生產物品的大型組裝機。</DMSE_Microgravity.description>
+  <DMSE_Microgravity.description>在微重力環境下的增材打印能夠做到遠比重力環境下所能做的還要複雜與精確。脫離了重力這個人類習以為常的影響因素，人類對於各類材料學與加工製造業的許多基本認知也受到了極大的影響。</DMSE_Microgravity.description>
   
   <!-- EN: orbital dynamics -->
   <DMSE_OrbitalDynamics.label>軌道動力學</DMSE_OrbitalDynamics.label>
@@ -29,7 +29,7 @@
   <DMSE_Ballistics.description>解鎖先進彈道導彈及其配套部件。這種導彈能夠橫跨整片大陸來實施超遠距離打擊，但通常當各大勢力守中都有著這樣的超級武器來保證催毀對方時，也代表他們大概在跟艦隊尋求或自行探索對應的反制技術了。</DMSE_Ballistics.description>
 
   <DMSE_IntegratedCircuits.label>進階導彈工程</DMSE_IntegratedCircuits.label>
-  <DMSE_IntegratedCircuits.description>解鎖以真空管與電晶體元件控制的輕型及戰術導彈、導彈發射系統、打擊指揮中心，以及巡航導彈發射系統。紅外線、雷射、主動雷達、毫米波、電磁訊號與反艦尋標器。</DMSE_IntegratedCircuits.description>
+  <DMSE_IntegratedCircuits.description>解鎖以真空管與電晶體元件控制的輕型及戰術導彈、導彈發射系統、打擊指揮中心，以及巡航導彈發射系統。</DMSE_IntegratedCircuits.description>
  
   <DMSE_StrategicSystems.label>先進導彈工程</DMSE_StrategicSystems.label>
   <DMSE_StrategicSystems.description>解鎖戰略發射井、垂直發射系統、先進巡航導彈及其地形比對與雙向資料鏈導引，並解鎖子彈藥與反碉堡載荷、高超音速反艦武器、主動防空攔截彈及熱核彈頭。</DMSE_StrategicSystems.description>

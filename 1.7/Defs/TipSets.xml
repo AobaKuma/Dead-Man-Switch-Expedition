@@ -9,7 +9,7 @@
       <li>Missile launchers need missiles loaded before they can fire.</li>
       <li>CIWS is the colony's last line of defence. It only opens fire once a target reaches the terminal window, so it has very little time.</li>
       <li>Some older radars and launchers need a colonist at the post. They still work, but replace them when you can.</li>
-      <li>Targets arriving within 600 ticks of each other merge into one wave. The more targets, the shorter the warning.</li>
+      <li>Targets arriving within 10 seconds of each other merge into one wave. The more targets, the shorter the warning.</li>
       <li>Over-the-horizon artillery borrows fire-control channels to track and correct its shells, so a long bombardment ties up your air defence.</li>
       <li>A running radar is a loud electromagnetic beacon, and anti-radiation missiles will home on it. Keep your main radar switched off when you can.</li>
       <li>Missile chaff decoys need no extra reloading.</li>

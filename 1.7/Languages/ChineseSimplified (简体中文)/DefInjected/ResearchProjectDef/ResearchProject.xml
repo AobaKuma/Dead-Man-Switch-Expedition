@@ -3,15 +3,15 @@
   
   <!-- EN: Aerospace Applications -->
   <DMSE_Aerospace.label>航太应用</DMSE_Aerospace.label>
-  <DMSE_Aerospace.description>透过规模化生产钽钨合金与石墨烯，并研究这些特种材料在航天与微电子领域的应用。\n\n解锁逆重船与轨道星舰使用的核热推进引擎及轨道电子战隐蔽设备。</DMSE_Aerospace.description>
+  <DMSE_Aerospace.description>透过规模化生产钽钨合金与石墨烯，并研究这些特种材料在航天与微电子领域的应用。</DMSE_Aerospace.description>
   
   <!-- EN: Carbon synthesis -->
   <DMSE_Carbohydrate.label>碳合成</DMSE_Carbohydrate.label>
-  <DMSE_Carbohydrate.description>透过工业规模的有机反应来将二氧化碳与水转换为有机生物质，这样相当於把空气变成粮食的技术早在第三次世界大战前便已经达到商业化运行的水平，其能量转换效率相当於传统农业的八到三十倍。\n\n透过该研究解锁建造生物反应器，能够透过消耗电能与石墨烯来合成淀粉与醣类等有机物质组成的碳水化合物。</DMSE_Carbohydrate.description>
+  <DMSE_Carbohydrate.description>透过工业规模的有机反应来将二氧化碳与水转换为有机生物质，这样相当於把空气变成粮食的技术早在第三次世界大战前便已经达到商业化运行的水平，其能量转换效率相当於传统农业的八到三十倍。</DMSE_Carbohydrate.description>
   
   <!-- EN: Microgravity Manufacturing -->
   <DMSE_Microgravity.label>微重力生产</DMSE_Microgravity.label>
-  <DMSE_Microgravity.description>在微重力环境下的增材打印能够做到远比重力环境下所能做的还要复杂与精确。脱离了重力这个人类习以为常的影响因素，人类对於各类材料学与加工制造业的许多基本认知也受到了极大的影响。\n\n透过该研究解锁建造一种在微重力环境下加工生产物品的大型组装机。</DMSE_Microgravity.description>
+  <DMSE_Microgravity.description>在微重力环境下的增材打印能够做到远比重力环境下所能做的还要复杂与精确。脱离了重力这个人类习以为常的影响因素，人类对於各类材料学与加工制造业的许多基本认知也受到了极大的影响。</DMSE_Microgravity.description>
   
   <!-- EN: orbital dynamics -->
   <DMSE_OrbitalDynamics.label>轨道动力学</DMSE_OrbitalDynamics.label>
@@ -27,7 +27,7 @@
   <DMSE_Ballistics.label>弹道平台研究</DMSE_Ballistics.label>
   <DMSE_Ballistics.description>解锁民兵三型级先进弹道导弹弹体及其专属部件：低当量弹头、星光导引、突防诱饵与诱饵弹头。直接在战略发射井与塔式发射架内装配。</DMSE_Ballistics.description>
   <DMSE_IntegratedCircuits.label>进阶导弹工程</DMSE_IntegratedCircuits.label>
-  <DMSE_IntegratedCircuits.description>解锁核心精确制导、轻型与战术导弹、紧凑型发射平台、Scorer 巡航导弹系统及打击指挥中心。红外、激光、主动雷达、毫米波、电磁信号与反舰寻标器，巡航导弹载荷和干扰装置分别由雷达、火控、整合防空、战略及反舰科技解锁。自主寻标弹不占火控通道；指令制导与半主动制导弹需要外部支援。</DMSE_IntegratedCircuits.description>
+  <DMSE_IntegratedCircuits.description>解锁核心精确制导、轻型与战术导弹、紧凑型发射平台、Scorer 巡航导弹系统及打击指挥中心。</DMSE_IntegratedCircuits.description>
   <DMSE_StrategicSystems.label>先进导弹工程</DMSE_StrategicSystems.label>
   <DMSE_StrategicSystems.description>解锁战略发射井、垂直发射系统、先进巡航导弹及其地形匹配与双向数据链制导，并解锁子弹药与钻地载荷、高超音速反舰武器、先进拦截弹和热核弹头。</DMSE_StrategicSystems.description>
 
@@ -36,7 +36,7 @@
   <DMSE_FireControlNetwork.label>火控与拦截制导</DMSE_FireControlNetwork.label>
   <DMSE_FireControlNetwork.description>解锁独立火控雷达、多通道防空发射器、现代拦截导弹、激光指示器与寻标器，以及可打断敌方火控锁定的导弹箔条载荷。搜索雷达负责发现与追踪；火控雷达负责锁定并支援需要外部制导的拦截弹。</DMSE_FireControlNetwork.description>
   <DMSE_IntegratedAirDefense.label>相控阵与整合防空</DMSE_IntegratedAirDefense.label>
-  <DMSE_IntegratedAirDefense.description>解锁相控阵雷达、最高容量的整合防空系统、红外成像与电磁信号寻标器，以及可攻击电网的石墨纤维载荷。需要雷达探测网与火控网；只有实际使用航天特种材料的装备才需要航天应用研究。</DMSE_IntegratedAirDefense.description>
+  <DMSE_IntegratedAirDefense.description>解锁相控阵雷达、最高容量的整合防空系统、红外成像与电磁信号寻标器，以及可攻击电网的石墨纤维载荷。</DMSE_IntegratedAirDefense.description>
 
   <DMSE_AntishipMissiles.label>反舰导弹</DMSE_AntishipMissiles.label>
   <DMSE_AntishipMissiles.description>解锁反舰巡飞弹，以及用于追踪世界地图移动目标的反舰主动雷达寻标器。超音速反舰导弹另需进阶导弹工程，先进反舰巡航导弹另需进阶导弹工程及相控阵与整合防空，高超音速反舰导弹另需先进导弹工程。</DMSE_AntishipMissiles.description>

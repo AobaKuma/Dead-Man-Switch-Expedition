@@ -260,7 +260,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_SearchRadar</defName>
     <label>search radar</label>
-    <description>A search radar that sweeps for air targets with a mechanically scanned antenna. It gives early warning and tracks incoming threats for the whole air-defense network, but cannot guide interceptors.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <description>A search radar that sweeps for air targets with a mechanically scanned antenna. It gives early warning and tracks incoming threats for the whole air-defense network, but cannot guide interceptors.</description>
     <uiIconPath>Things/Building/Icon_Radar_EW</uiIconPath>
     <graphicData>
       <texPath>Things/Building/FacilityBase_Green</texPath>
@@ -344,7 +344,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_FireControlRadar</defName>
     <label>fire control radar</label>
-    <description>A fire-control radar for locking onto targets. It guides surface-to-air missiles up to intercept them.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <description>A fire-control radar for locking onto targets. It guides surface-to-air missiles up to intercept them.</description>
     <uiIconPath>Things/Building/icon_Radar_FC</uiIconPath>
     <graphicData>
       <texPath>Things/Building/FacilityBase_Green</texPath>
@@ -543,7 +543,7 @@
     <defName>DMSE_Building_MediumSurfaceVLS</defName>
     <rotatable>true</rotatable>
     <label>surface vertical launcher</label>
-    <description>A vertical launch unit that holds four medium missiles. Because it stands above ground, it takes up more room and is easier to damage. It needs less research and fewer advanced materials than a vertical launch silo.\n\nDetonates when badly damaged while loaded.\n\nCannot be built on a gravship.</description>
+    <description>A vertical launch unit that holds four medium missiles. Because it stands above ground, it takes up more room and is easier to damage.\n\nDetonates when badly damaged while loaded.\n\nCannot be built on a gravship.</description>
     <thingClass>Fortified.Building_MissileRack</thingClass>
     <uiIconPath>Things/Building/MissileSilo_Medium_Surface/icon</uiIconPath>
     <graphicData>

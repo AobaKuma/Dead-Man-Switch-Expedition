@@ -6,7 +6,7 @@
   <DMSE.BVRIntro.Banner>属于实验性的超视距作战（BVR）内容。</DMSE.BVRIntro.Banner>
   <DMSE.BVRIntro.BannerDependent>前置研究包含实验性的超视距作战（BVR）科技。</DMSE.BVRIntro.BannerDependent>
   <DMSE.BVRIntro.Entry.Title>启用超视距作战内容？</DMSE.BVRIntro.Entry.Title>
-  <DMSE.BVRIntro.Entry.Text>DMSE实验性添加了能在超视距外发起攻击与防御的BVR内容。由于它会极大影响原版战斗的体验，如果你不希望启用，可以选择不研究导弹相关的科技。\n\n完成这项研究后：\n‧敌对派系可能在殖民地附近架设导弹阵地，从世界地图上打击你。完成后至少15天内不会出现。\n‧普通的围墙与炮塔挡不住导弹，你需要建立防空系统。\n‧后续的导弹科技会带来更强的敌方导弹。\n\n不研究时，DMSE的敌方导弹阵地不会出现，太空与转移船内容不受影响。研究完成后无法复原。</DMSE.BVRIntro.Entry.Text>
+  <DMSE.BVRIntro.Entry.Text>这会大幅改变原版的战斗体验。\n\n完成这项研究后：\n‧敌对派系可能在殖民地附近架设导弹阵地，从世界地图上打击你。完成后至少15天内不会出现。\n‧普通的围墙与炮塔挡不住导弹，你需要建立防空系统。\n‧后续的导弹科技会带来更强的敌方导弹。\n\n不研究时，DMSE的敌方导弹阵地不会出现，太空与转移船内容不受影响。研究完成后无法复原。</DMSE.BVRIntro.Entry.Text>
   <DMSE.BVRIntro.Network.Title>扩大超视距作战？</DMSE.BVRIntro.Network.Title>
   <DMSE.BVRIntro.Network.Text>完成这项研究后：\n‧敌方会部署野战发射场与海上发射站，火力高于旧式阵地。\n‧敌对据点会探测并拦截你的导弹，也可能封锁空域，影响空投舱与穿梭机。\n\n建议先有一套能运作的防空系统。研究完成后无法复原。</DMSE.BVRIntro.Network.Text>
   <DMSE.BVRIntro.Ballistics.Title>进入战略导弹阶段？</DMSE.BVRIntro.Ballistics.Title>

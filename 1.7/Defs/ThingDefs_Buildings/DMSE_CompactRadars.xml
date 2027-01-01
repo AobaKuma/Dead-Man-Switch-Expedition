@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_CompactSearchRadar</defName>
     <label>compact search radar</label>
-    <description>A mechanically scanned radar built for small escort ships and civilian sea platforms. It takes up little space but has practically no ability to resist jamming or detect stealthy targets. It cannot guide missiles.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <description>A mechanically scanned radar built for small escort ships and civilian sea platforms. It takes up little space but has practically no ability to resist jamming or detect stealthy targets. It cannot guide missiles.</description>
     <uiIconPath>Things/Building/CompactRadar/CompactSearchIcon</uiIconPath>
     <graphicData>
       <texPath>Things/Building/CompactRadar/CompactSearchBase</texPath>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_CompactFireControlRadar</defName>
     <label>compact fire control radar</label>
-    <description>A compact system meant for mobile deployment and flexible pairing with launchers. Its radio beam and infrared sight can guide surface-to-air or strike missiles from launch to the locked target. It guides as many missiles at once as a full-size fire control radar, but takes longer to lock on. It cannot direct artillery.\n\nThe radar's emissions can be tracked by anti-radiation missiles while it operates.</description>
+    <description>A compact system meant for mobile deployment and flexible pairing with launchers. Its radio beam and infrared sight can guide surface-to-air or strike missiles from launch to the locked target. It guides as many missiles at once as a full-size fire control radar, but takes longer to lock on. It cannot direct artillery.</description>
     <uiIconPath>Things/Building/CompactRadar/CompactFireControlIcon</uiIconPath>
     <graphicData>
       <texPath>Things/Building/FacilityBase_Green</texPath>

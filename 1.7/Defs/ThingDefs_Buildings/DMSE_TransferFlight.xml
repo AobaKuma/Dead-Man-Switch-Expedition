@@ -139,7 +139,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_StructuralPileVacuum</defName>
     <label>structural anchor pile</label>
-    <description>A large reinforced metal structure that keeps celestial structures such as asteroids and orbital platforms from collapsing on a massive scale under shifting loads while they are being moved. Each anchor pile secures the floor structure within its radius, and can be joined to anchor piles in neighboring ranges by steel framework to form a structural network that large thrusters can move. This allows asteroids and orbital platforms to be redeployed to new positions effectively and safely, or even used as a mobile base in orbit.\n\nCan only be built in space.</description>
+    <description>A large reinforced metal structure that keeps celestial structures such as asteroids and orbital platforms from collapsing on a massive scale under shifting loads while they are being moved. Each anchor pile secures the floor structure within its radius, and can be joined to anchor piles in neighboring ranges by steel framework to form a structural network that large thrusters can move. It can also serve as a mobile base in orbit.\n\nCan only be built in space.</description>
     <graphicData>
       <texPath>Things/Building/StructuralPile/building</texPath>
       <graphicClass>Graphic_Single</graphicClass>

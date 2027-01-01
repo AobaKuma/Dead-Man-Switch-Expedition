@@ -8,7 +8,7 @@
     <defName>DMSE_MissileBody_LegacyLoiter</defName>
     <label>legacy loitering munition</label>
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_V1</expandingIconPath>
-    <description>An early pulsejet loitering munition flown along a preset heading by a clockwork autopilot. It is slow, loud and inaccurate, but simple enough to build from little more than steel and fuel.\n\nComes in a fixed configuration and cannot be customized.</description>
+    <description>An early pulsejet loitering munition flown along a preset heading by a clockwork autopilot. It is slow, loud and inaccurate, but simple enough to build from little more than steel and fuel.</description>
     <sizeClass>Loitering</sizeClass>
     <launchMode>Tilt</launchMode>
     <!-- 與現役巡飛彈相同：無裝配槽，固定構型 -->
@@ -38,7 +38,7 @@
     <defName>DMSE_MissileBody_LegacyInterceptor</defName>
     <label>legacy interceptor loitering munition</label>
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Shahed</expandingIconPath>
-    <description>An early guided interceptor with four oversized fins and a radio command link. After launch it circles over the target area until an operator steers it onto an incoming threat. It is slow, short-ranged and inaccurate, but it is a true guided interceptor.\n\nComes in a fixed configuration and cannot be customized.</description>
+    <description>An early guided interceptor with four oversized fins and a radio command link. After launch it circles over the target area until an operator steers it onto an incoming threat. It is slow, short-ranged and inaccurate, but it is a true guided interceptor.</description>
     <!-- 巡飛階：與巡飛彈發射軌／旋轉架的 sizeClass 相容；它不是輕型防空彈，而是滯空攔截彈 -->
     <sizeClass>Loitering</sizeClass>
     <!-- 巡飛平台是傾斜發射軌，沒有垂直發射單元 -->

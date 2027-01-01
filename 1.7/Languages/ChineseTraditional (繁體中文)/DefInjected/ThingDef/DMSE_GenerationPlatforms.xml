@@ -10,9 +10,9 @@
   <DMSE_Gun_FieldAirDefense.description>一對裝在野戰防空系統導彈發射筒旁的 30 毫米自動機砲。</DMSE_Gun_FieldAirDefense.description>
   <DMSE_Bullet_FieldAirDefense.label>30 毫米砲彈</DMSE_Bullet_FieldAirDefense.label>
   <DMSE_SearchRadar.label>搜索雷達</DMSE_SearchRadar.label>
-  <DMSE_SearchRadar.description>一座透過機械掃描天線搜索空中目標的搜索雷達。能為整個防空網預警並追蹤來襲目標，但無法導引攔截彈。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_SearchRadar.description>
+  <DMSE_SearchRadar.description>一座透過機械掃描天線搜索空中目標的搜索雷達。能為整個防空網預警並追蹤來襲目標，但無法導引攔截彈。</DMSE_SearchRadar.description>
   <DMSE_FireControlRadar.label>火控雷達</DMSE_FireControlRadar.label>
-  <DMSE_FireControlRadar.description>一座用於鎖定目標的火控雷達。能引導防空導彈升空攔截目標。\n\n雷達工作時產生的訊號會被反輻射導彈追蹤。</DMSE_FireControlRadar.description>
+  <DMSE_FireControlRadar.description>一座用於鎖定目標的火控雷達。能引導防空導彈升空攔截目標。</DMSE_FireControlRadar.description>
   <DMSE_Building_MediumVLS.label>垂直發射井</DMSE_Building_MediumVLS.label>
   <DMSE_Building_MediumVLS.description>一座能裝載四枚中型導彈的垂直發射單元。導彈會先被高壓氣體推出發射管後點火，內建的導焰槽可承受反覆發射。\n\n井體裝甲與洩壓設計讓裝填的導彈在幾乎全毀前都不會殉爆，殉爆威力也受到抑制。\n\n無法建造在逆重船上。</DMSE_Building_MediumVLS.description>
 
@@ -20,5 +20,5 @@
   <DMSE_Gun_FieldAirDefense.verbs.Verb_Shoot.label>雙聯 30 毫米機砲</DMSE_Gun_FieldAirDefense.verbs.Verb_Shoot.label>
 
   <DMSE_Building_MediumSurfaceVLS.label>地面垂直發射架</DMSE_Building_MediumSurfaceVLS.label>
-  <DMSE_Building_MediumSurfaceVLS.description>一座能裝載四枚中型導彈的垂直發射單元。豎立在地面因此占地較大也更容易被打壞。所需研究與高級材料都比垂直發射井少。\n\n裝有彈藥時若嚴重受損會殉爆。\n\n無法建造在逆重船上。</DMSE_Building_MediumSurfaceVLS.description>
+  <DMSE_Building_MediumSurfaceVLS.description>一座能裝載四枚中型導彈的垂直發射單元。豎立在地面因此占地較大也更容易被打壞。\n\n裝有彈藥時若嚴重受損會殉爆。\n\n無法建造在逆重船上。</DMSE_Building_MediumSurfaceVLS.description>
 </LanguageData>

@@ -10,11 +10,11 @@
   <DMSE_Gun_FieldAirDefense.description>一对装在野战防空系统导弹发射筒旁的 30 毫米自动机炮。</DMSE_Gun_FieldAirDefense.description>
   <DMSE_Bullet_FieldAirDefense.label>30 毫米炮弹</DMSE_Bullet_FieldAirDefense.label>
   <DMSE_SearchRadar.label>搜索雷达</DMSE_SearchRadar.label>
-  <DMSE_SearchRadar.description>一座通过机械扫描天线搜索空中目标的搜索雷达。能为整个防空网预警并追踪来袭目标，但无法制导拦截弹。\n\n雷达工作时产生的信号会被反辐射导弹追踪。</DMSE_SearchRadar.description>
+  <DMSE_SearchRadar.description>一座通过机械扫描天线搜索空中目标的搜索雷达。能为整个防空网预警并追踪来袭目标，但无法制导拦截弹。</DMSE_SearchRadar.description>
   <DMSE_FireControlRadar.label>火控雷达</DMSE_FireControlRadar.label>
-  <DMSE_FireControlRadar.description>一座用于锁定目标的火控雷达。能引导防空导弹升空拦截目标。\n\n雷达工作时产生的信号会被反辐射导弹追踪。</DMSE_FireControlRadar.description>
+  <DMSE_FireControlRadar.description>一座用于锁定目标的火控雷达。能引导防空导弹升空拦截目标。</DMSE_FireControlRadar.description>
   <DMSE_Building_MediumVLS.label>垂直发射井</DMSE_Building_MediumVLS.label>
   <DMSE_Building_MediumVLS.description>一座能装载四枚中型导弹的垂直发射单元。导弹会先被高压气体推出发射管后再点火，内建的导焰槽可承受反复发射。\n\n井体装甲与泄压设计让装填的导弹在几乎全毁前都不会殉爆，殉爆威力也受到抑制。\n\n无法建造在逆重船上。</DMSE_Building_MediumVLS.description>
   <DMSE_Building_MediumSurfaceVLS.label>地面垂直发射架</DMSE_Building_MediumSurfaceVLS.label>
-  <DMSE_Building_MediumSurfaceVLS.description>一座能装载四枚中型导弹的垂直发射单元。由于竖立在地面上，占地较大，也更容易被打坏。所需研究与高级材料都比垂直发射井少。\n\n装有弹药时若严重受损会殉爆。\n\n无法建造在逆重船上。</DMSE_Building_MediumSurfaceVLS.description>
+  <DMSE_Building_MediumSurfaceVLS.description>一座能装载四枚中型导弹的垂直发射单元。由于竖立在地面上，占地较大，也更容易被打坏。\n\n装有弹药时若严重受损会殉爆。\n\n无法建造在逆重船上。</DMSE_Building_MediumSurfaceVLS.description>
 </LanguageData>

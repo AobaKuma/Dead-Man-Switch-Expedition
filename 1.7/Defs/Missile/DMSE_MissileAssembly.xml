@@ -71,7 +71,7 @@
     <defName>DMSE_Guidance_Inertial</defName>
     <label>inertial guidance</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>Inertial guidance with no target recognition and no terminal guidance. Impacts scatter around the center of the target map. It does not lock onto buildings or creatures.</description>
+    <description>Inertial guidance with no target recognition and no terminal guidance. Impacts scatter around the center of the target map.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_Moskit</li>
@@ -87,7 +87,7 @@
     <defName>DMSE_Guidance_ActiveRadar</defName>
     <label>active radar seeker</label>
     <designWord>ARH</designWord>
-    <description>A fire-and-forget active radar seeker. It targets the largest enemy building, or the largest enemy creature if there are no buildings, and falls back to inertial guidance if it finds nothing. Provides terminal guidance.</description>
+    <description>A fire-and-forget active radar seeker. It targets the largest enemy building, or the largest enemy creature if there are no buildings, and falls back to inertial guidance if it finds nothing.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>DMSE_MissileBody_AdvancedBallistic</li>

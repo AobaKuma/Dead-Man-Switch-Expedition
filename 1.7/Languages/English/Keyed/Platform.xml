@@ -3,6 +3,6 @@
 
 
   <DMSE.Platform.Settings.SpaceTraversal>Allow walking on open space (restart required)</DMSE.Platform.Settings.SpaceTraversal>
-  <DMSE.Platform.Settings.SpaceTraversalDesc>Enable the patch that makes vanilla open space passable. Disabled by default. Changes take effect after restarting the game. Other mods may also change space passability.</DMSE.Platform.Settings.SpaceTraversalDesc>
+  <DMSE.Platform.Settings.SpaceTraversalDesc>Makes vanilla open space passable. Disabled by default. Other mods may also change space passability.</DMSE.Platform.Settings.SpaceTraversalDesc>
 
 </LanguageData>

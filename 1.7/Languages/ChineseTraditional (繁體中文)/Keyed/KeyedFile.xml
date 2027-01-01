@@ -15,8 +15,6 @@
 If you withdraw while a fire-control radar still stands, the enemy regroups: the position stays on the world map and keeps firing, your return is blocked for a while, and it is fully rebuilt on your next visit.
 
 Click to cycle through the remaining targets. -->
-  <!-- EN: A mobile tactical ballistic missile launch position equipped with fire control radar and missile launchers. The position will relocate after completing its mission. -->
-  <DMSE.MissileBase.SiteDesc>一處配備火控雷達與導彈發射架的機動戰術彈道導彈陣地。陣地會在完成任務後轉移，以躲避反制。</DMSE.MissileBase.SiteDesc>
 
 
 
@@ -42,61 +40,29 @@ Click to cycle through the remaining targets. -->
   <!-- Building rename (button drawn by Patch_InspectPaneRename; uses vanilla Dialog_Rename) -->
 
 
-  <!-- EN: Cannot transfer: ship state invalid. -->
-  <DMSE.Cannot.Reason.Null>無法轉移：船艦狀態無效。</DMSE.Cannot.Reason.Null>
-  <!-- EN: Cannot transfer: must be in space. -->
-  <DMSE.Cannot.Reason.NotInSpace>無法轉移：目的地必須位於太空。</DMSE.Cannot.Reason.NotInSpace>
-  <!-- EN: Cannot transfer: transfer thrusters {0}/{1}. -->
-  <DMSE.Cannot.Reason.TransferThruster>無法轉移：轉移推進器數量不足（{0}/{1}）。</DMSE.Cannot.Reason.TransferThruster>
-  <!-- EN: Cannot transfer: no Fusion core connected. -->
-  <DMSE.Cannot.Reason.NoFusionCore>無法轉移：未連接聚變核心。</DMSE.Cannot.Reason.NoFusionCore>
-  <!-- EN: Cannot transfer: no fuel. -->
-  <DMSE.Cannot.Reason.NoFuel>無法轉移：燃料不足。</DMSE.Cannot.Reason.NoFuel>
-
-  <!-- EN: Cannot transfer: destination occupied. -->
-  <DMSE.Disabled.DestinationOccupied>無法轉移：目標位置已有世界物件。</DMSE.Disabled.DestinationOccupied>
-  <!-- EN: Cannot transfer: destination must be in space. -->
-  <DMSE.Disabled.TargetedSurface>無法轉移：目的地必須位於太空。</DMSE.Disabled.TargetedSurface>
 
 
-  <!-- EN: Fusion core heating up. Launching procedure in 6... -->
-  <DMSE_ShipWarmUpBegin>聚變核心正在提升功率. 推進器點火倒數: 6</DMSE_ShipWarmUpBegin>
+
 
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
   <DMSE.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</DMSE.Impact.Ending.Intro>
-  <!-- EN: Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world. -->
-  <DMSE.Impact.Ending.Outro>所幸這並不是核熱引擎所能發揮得最大功率，在災害平息後地表上的大部分人類都得以倖存。無論其背後的目的如何，這顆星球的歷史都將永遠記住這一場撞擊。</DMSE.Impact.Ending.Outro>
   <!-- EN: We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact. -->
   <DMSE.Impact.Ending.Aboard>我們無法得知逆重船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊煙飛灰滅。</DMSE.Impact.Ending.Aboard>
 
   <!-- EN: After assessing the damage, colonial fleet command could only evacuate surface survivors. The projected terraforming cost forced the fleet to abandon development of this planet. Whatever the purpose behind it, both the fleet and this world will remember this impact forever. -->
   <DMSE.Impact.Ending.FleetFailed.Outro>殖民艦隊本部在評估災情後只能夠撤離地面上倖存的人員，可預估的星球改造成本使得殖民艦隊不得不中止對這顆星球的開發。無論其背後的目的如何，殖民艦隊與這顆星球的歷史都將永遠記住這一場撞擊。</DMSE.Impact.Ending.FleetFailed.Outro>
 
-  <!-- EN: The gravship cut across the sky, every thermonuclear engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface. -->
-  <DMSE.Impact.Planetkiller.Ending.Intro>逆重船拖著長長的軌跡劃過天際，每一具熱核引擎都在噴湧著蓬勃的推力，攜帶著巨大的質量沒入大地，在地平線上升起了一面由地殼升起的牆，隨之而來的是劇烈的高溫衝擊波化作火海席捲了整顆星球的地表。</DMSE.Impact.Planetkiller.Ending.Intro>
-  <!-- EN: This was heavenly fire, a supreme judgment said in sacred texts to belong only to gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years. -->
-  <DMSE.Impact.Planetkiller.Ending.Outro>這是天火，這是遠超神明的力量在這顆星球上降下的天災。\n\n無論其背後的目的如何，這顆星球或許在百年內都無法重現生機。</DMSE.Impact.Planetkiller.Ending.Outro>
-  <!-- EN: No one could survive a cataclysm of this scale. -->
-  <DMSE.Impact.Planetkiller.Ending.Aboard>沒有人能夠在這樣的天災下保全性命。</DMSE.Impact.Planetkiller.Ending.Aboard>
 
   <!-- EN: {0} Crater -->
   <DMSE_Crater>{0}撞擊坑</DMSE_Crater>
   <DMSE.Impact.TimelineDisturbed>記錄中曾有{0}，但在這條時間線上，那次撞擊從未發生。</DMSE.Impact.TimelineDisturbed>
   
-  <!-- EN: Map visible countdown:{0} -->
-  <DMS_Exist>地圖可見計時:{0}</DMS_Exist>
   <!-- Alerts_Exist tooltip and end-observation dialog -->
 
   <!-- Alerts_PlayerMissiles: player attacking, enemy BVR tracking our missiles -->
   <!-- {0}=missile label, {1}=col, {2}=row, {3}=intercept status -->
 
 
-  <!-- EN: Low -->
-  <DMSE.BVR.Settings.InterceptFxDensity0>低</DMSE.BVR.Settings.InterceptFxDensity0>
-  <!-- EN: Medium -->
-  <DMSE.BVR.Settings.InterceptFxDensity1>中</DMSE.BVR.Settings.InterceptFxDensity1>
-  <!-- EN: High -->
-  <DMSE.BVR.Settings.InterceptFxDensity2>高</DMSE.BVR.Settings.InterceptFxDensity2>
 
   <!-- 導引頭選目標 -->
 
@@ -104,8 +70,6 @@ Click to cycle through the remaining targets. -->
 
   <!-- ITab_MissileInventory: building-level missile management tab -->
   <!-- {0} = blast radius, {1} = damage -->
-  <!-- EN: assembly pending -->
-  <DMSE.MissileInventory.Pending>裝配待定</DMSE.MissileInventory.Pending>
 
   <!-- ==================== Ballistic silo (CompMissileLauncher_Ballistic) ==================== -->
   <!-- Gizmo: fire button -->
@@ -116,14 +80,8 @@ Click to cycle through the remaining targets. -->
   <!-- Gizmo -->
   <!-- Fire mode (ranging / fire for effect) -->
   <!-- Disabled / error reasons -->
-  <!-- EN: Target is too close: minimum range is {0} cells. -->
-  <DMSE.Artillery.TooClose>目標距離太近，最小射程為 {0} 格。</DMSE.Artillery.TooClose>
-  <!-- EN: No fire control radar with a free guidance channel available. -->
-  <DMSE.Artillery.NoFireControl>沒有具備空閒引導通道的火控雷達。</DMSE.Artillery.NoFireControl>
   <!-- State strings (used in StopDesc) -->
   <!-- Inspect strings -->
-  <!-- EN: Artillery: ready to fire -->
-  <DMSE.Artillery.Ready>火砲：可發射</DMSE.Artillery.Ready>
 
   <!-- PlaceWorker -->
 

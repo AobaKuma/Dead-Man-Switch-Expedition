@@ -273,7 +273,7 @@ In air above 0°C it melts away, leaving puddles and chipped ice while the boili
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->[discoveryMethod] the location of an icy asteroid orbiting the planet. Its grey-white crust is ancient ice of water, methane, ammonia and carbon dioxide, which can be mined and refined into chemfuel. You do not detect any signs of life.\n\nYou can reach the asteroid with transport pods, shuttles, or a gravship. Equip your colonists with sufficient orbital apparel before departing.</li>
+        <li>questDescription->[discoveryMethod] the location of an icy asteroid orbiting the planet. Its grey-white crust is ancient ice of water, methane, ammonia and carbon dioxide, which can be mined and refined into chemfuel. You do not detect any signs of life.\n\nYou can reach the asteroid with transport pods, shuttles, or a gravship.</li>
       </rulesStrings>
     </questDescriptionRules>
     <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>

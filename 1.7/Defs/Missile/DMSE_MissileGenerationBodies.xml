@@ -56,7 +56,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Strategic</designWord>
     <namer>DMSE_Namer_AdvancedBallistic</namer>
-    <description>A modern multi-stage strategic missile. It climbs to the edge of space, then drops its warhead onto a single building rather than a whole district.\n\nAssembled directly in a strategic silo or on a launch tower, and never exists as an item.</description>
+    <description>A modern multi-stage strategic missile. It climbs to the edge of space, then drops its warhead onto a single building rather than a whole district.</description>
     <sizeClass>Ballistic</sizeClass>
     <launchMode>Vertical</launchMode>
     <customizeLocation>Launcher</customizeLocation>
@@ -95,7 +95,7 @@
     <label>advanced cruise missile body</label>
     <designWord>Cruise</designWord>
     <namer>DMSE_Namer_AdvancedCruise</namer>
-    <description>A modern stealthy cruise missile airframe. It hugs the terrain on the way in and is far more accurate than the older Scorer missile.\n\nHas slots for a warhead, guidance, propulsion and payload.</description>
+    <description>A modern stealthy cruise missile airframe. It hugs the terrain on the way in and is far more accurate than the older Scorer missile.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -140,7 +140,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_AGM65</expandingIconPath>
     <designWord>Strike</designWord>
     <namer>DMSE_Namer_Maverick</namer>
-    <description>A light ground-attack missile airframe, built to put a heavy warhead on a single target.\n\nHas slots for a warhead, guidance and payload.</description>
+    <description>A light ground-attack missile airframe, built to put a heavy warhead on a single target.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -182,7 +182,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Area SAM</designWord>
     <namer>DMSE_Namer_Sparrow</namer>
-    <description>A slender semi-active radar-homing missile. It keeps following the fire-control radar's signal even through hard turns, making it a much more accurate interceptor than older missiles.\n\nHas slots for a warhead, guidance and payload.</description>
+    <description>A slender semi-active radar-homing missile. It keeps following the fire-control radar's signal even through hard turns, making it a much more accurate interceptor than older missiles.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -229,7 +229,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Medium SAM</designWord>
     <namer>DMSE_Namer_Volna</namer>
-    <description>A two-stage anti-air missile with a large solid-fuel booster, steered by radio command from a fire-control radar. Its heavy warhead makes up for the crude guidance, and it engages farther out than most light missiles.\n\nHas slots for a warhead and propulsion. Guidance is built in and cannot be changed.</description>
+    <description>A two-stage anti-air missile with a large solid-fuel booster, steered by radio command from a fire-control radar. Its heavy warhead makes up for the crude guidance, and it engages farther out than most light missiles.\n\nGuidance is built in and cannot be changed.</description>
     <sizeClass>Medium</sizeClass>
     <!-- 掛在發射軌上射出，沒有垂直發射型 -->
     <launchMode>Tilt</launchMode>
@@ -275,7 +275,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Supersonic</designWord>
     <namer>DMSE_Namer_Moskit</namer>
-    <description>A ramjet-powered supersonic anti-ship missile. It skims the sea on its final approach, leaving close-in defenses only seconds to react.\n\nHas slots for a warhead, guidance, propulsion and payload. Comes with an anti-ship radar seeker.</description>
+    <description>A ramjet-powered supersonic anti-ship missile. It skims the sea on its final approach, leaving close-in defenses only seconds to react.</description>
     <sizeClass>Medium</sizeClass>
     <launchMode>Tilt</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -318,7 +318,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Sea-Skimming</designWord>
     <namer>DMSE_Namer_Oniks</namer>
-    <description>An advanced anti-ship cruise missile with a rocket booster and a ramjet cruise stage. It is faster, harder to detect and longer-ranged than older supersonic designs, and it fires from inclined launchers and vertical launch silos alike.\n\nHas slots for a warhead, guidance, propulsion and payload. Comes with an anti-ship radar seeker.</description>
+    <description>An advanced anti-ship cruise missile with a rocket booster and a ramjet cruise stage. It is faster, harder to detect and longer-ranged than older supersonic designs, and it fires from inclined launchers and vertical launch silos alike.</description>
     <sizeClass>Medium</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -361,7 +361,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Hypersonic</designWord>
     <namer>DMSE_Namer_Yj</namer>
-    <description>A hypersonic anti-ship missile with a rocket booster and a ramjet cruise stage. Its small radar signature and very low final approach give defenders little time to respond.\n\nHas slots for a warhead, guidance, propulsion and payload. Comes with an anti-ship radar seeker.</description>
+    <description>A hypersonic anti-ship missile with a rocket booster and a ramjet cruise stage. Its small radar signature and very low final approach give defenders little time to respond.</description>
     <sizeClass>Medium</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -405,7 +405,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Tactical</designWord>
     <namer>DMSE_Namer_Tochka</namer>
-    <description>A solid-fuel tactical ballistic missile. It is more accurate and much quicker to prepare than early rockets, but its range falls well short of a strategic missile.\n\nHas slots for a warhead, guidance, propulsion and payload. Comes with inertial guidance.</description>
+    <description>A solid-fuel tactical ballistic missile. It is more accurate and much quicker to prepare than early rockets, but its range falls well short of a strategic missile.</description>
     <sizeClass>Medium</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
@@ -697,7 +697,7 @@
     <expandingIconPath>UI/DMSE/TravelingMissile_Expanding_Ballistic</expandingIconPath>
     <designWord>Legacy</designWord>
     <namer>DMSE_Namer_LegacyBallistic</namer>
-    <description>An early liquid-fueled ballistic rocket. It is slow to prepare and wildly inaccurate, but it can be built from industrial materials long before modern guidance exists.\n\nAssembled directly on a launch tower or in a silo.</description>
+    <description>An early liquid-fueled ballistic rocket. It is slow to prepare and wildly inaccurate, but it can be built from industrial materials long before modern guidance exists.</description>
     <sizeClass>Ballistic</sizeClass>
     <!-- 與現役彈道彈體相同：只能垂直發射、在發射架上直接裝配（無物品型態） -->
     <launchMode>Vertical</launchMode>

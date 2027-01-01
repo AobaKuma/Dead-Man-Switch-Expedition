@@ -432,7 +432,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>DMSE_UAVGroundStation</defName>
     <label>UAV ground control station</label>
-    <description>A data link terminal that controls fixed-wing UAVs in flight, keeping two of them in contact out to 6 world tiles.
+    <description>A data link terminal that controls fixed-wing UAVs in flight, keeping two of them in contact out to 16 world tiles.
 
 Each powered war room console on the same map adds one more control channel.</description>
     <graphicData>
